@@ -1567,3 +1567,565 @@ td {
     gap: 12px;
     font-size: 13px;
 }
+
+/* ==========================================
+   KCE - Mobile Responsive Improvements
+   ========================================== */
+
+/* جلوگیری از بیرون‌زدگی صفحه */
+html,
+body {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: hidden;
+}
+
+img,
+svg {
+    max-width: 100%;
+}
+
+button,
+input,
+select,
+textarea {
+    font-family: inherit;
+}
+
+/* Tablet */
+@media (max-width: 900px) {
+
+    .main-content,
+    .projects-main {
+        padding: 20px;
+    }
+
+    .stats-grid,
+    .project-stats {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .charts-grid,
+    .bottom-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .projects-toolbar {
+        flex-wrap: wrap;
+    }
+
+    .projects-toolbar input {
+        flex-basis: 100%;
+    }
+
+    .project-stat-card {
+        min-width: 0;
+    }
+
+    .project-stat-card strong {
+        font-size: 22px;
+        overflow-wrap: anywhere;
+    }
+}
+
+/* Mobile */
+@media (max-width: 750px) {
+
+    /* عمومی */
+    body {
+        font-size: 13px;
+    }
+
+    .dashboard,
+    .app-layout {
+        display: flex;
+        flex-direction: column;
+        width: 100%;
+        min-height: 100vh;
+    }
+
+    /* سایدبار صفحات */
+    .projects-page .sidebar,
+    .dashboard > .sidebar {
+        width: 100%;
+        min-width: 0;
+        min-height: auto;
+        padding: 14px;
+        flex-shrink: 0;
+    }
+
+    .sidebar-brand,
+    .brand {
+        padding: 5px 0 15px;
+    }
+
+    .sidebar-brand h2,
+    .brand h2 {
+        font-size: 18px;
+    }
+
+    .sidebar-brand p,
+    .brand p {
+        font-size: 11px;
+    }
+
+    .brand-icon {
+        margin-bottom: 5px;
+    }
+
+    .sidebar-menu {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 8px;
+        padding-top: 12px;
+    }
+
+    .sidebar-menu a,
+    .menu-item {
+        display: flex;
+        align-items: center;
+        justify-content: flex-start;
+        gap: 8px;
+        min-width: 0;
+        height: auto;
+        min-height: 43px;
+        padding: 10px;
+        overflow: visible;
+        font-size: 12px !important;
+        white-space: normal;
+    }
+
+    .sidebar-menu a svg,
+    .menu-item svg {
+        width: 18px;
+        height: 18px;
+        flex-shrink: 0;
+    }
+
+    .sidebar-footer {
+        display: none;
+    }
+
+    /* محتوای اصلی */
+    .main-content,
+    .projects-main {
+        width: 100%;
+        min-width: 0;
+        padding: 17px 13px;
+    }
+
+    .projects-page {
+        padding: 0;
+    }
+
+    /* هدر */
+    .top-header,
+    .projects-header,
+    .page-header {
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 14px;
+        margin-bottom: 20px;
+    }
+
+    .page-title h1,
+    .projects-header h1 {
+        font-size: 19px;
+    }
+
+    .page-title p,
+    .projects-header p {
+        font-size: 11px;
+        line-height: 1.9;
+    }
+
+    .header-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        width: 100%;
+    }
+
+    .user-profile {
+        font-size: 12px;
+    }
+
+    .header-user {
+        align-self: flex-start;
+    }
+
+    .last-update {
+        font-size: 10px;
+    }
+
+    .refresh-button {
+        min-height: 42px;
+    }
+
+    /* کارت‌های آماری */
+    .stats-grid,
+    .project-stats {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+        margin-bottom: 16px;
+    }
+
+    .stat-card,
+    .project-stat-card {
+        min-width: 0;
+        min-height: 110px;
+        padding: 13px;
+        border-radius: 10px;
+    }
+
+    .stat-top {
+        font-size: 10px;
+        gap: 5px;
+    }
+
+    .stat-icon svg {
+        width: 21px;
+        height: 21px;
+    }
+
+    .stat-card h2 {
+        font-size: 16px;
+        overflow-wrap: anywhere;
+        margin-top: 12px;
+    }
+
+    .stat-card p {
+        font-size: 9px;
+    }
+
+    .project-stat-card span {
+        font-size: 11px;
+    }
+
+    .project-stat-card strong {
+        font-size: 19px;
+        overflow-wrap: anywhere;
+    }
+
+    /* پنل‌ها */
+    .panel {
+        padding: 14px;
+        border-radius: 10px;
+        min-width: 0;
+    }
+
+    .charts-grid,
+    .bottom-grid {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 13px;
+        margin-bottom: 15px;
+    }
+
+    .panel-header {
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-bottom: 17px;
+    }
+
+    .panel-header h3 {
+        font-size: 12px;
+    }
+
+    .chart-legend {
+        flex-wrap: wrap;
+        gap: 9px;
+        font-size: 10px;
+    }
+
+    /* نمودار میله‌ای */
+    .bar-chart {
+        min-height: 210px;
+        height: 210px;
+        gap: 5px;
+        padding: 15px 4px 8px;
+    }
+
+    .chart-group {
+        min-width: 0;
+        gap: 7px;
+    }
+
+    .bars {
+        height: 150px;
+        gap: 3px;
+    }
+
+    .bar {
+        width: 13px;
+    }
+
+    .chart-group > span {
+        font-size: 9px;
+    }
+
+    /* نمودار دایره‌ای */
+    .share-content {
+        gap: 20px;
+        padding: 12px 0;
+    }
+
+    .donut-chart {
+        width: 145px;
+        height: 145px;
+        min-width: 145px;
+    }
+
+    .donut-chart::before {
+        width: 96px;
+        height: 96px;
+    }
+
+    .donut-center strong {
+        font-size: 21px;
+    }
+
+    .share-legend {
+        min-width: 115px;
+        gap: 12px;
+    }
+
+    .share-legend p {
+        font-size: 11px;
+    }
+
+    /* جدول‌ها */
+    .table-wrapper,
+    .table-responsive {
+        width: 100%;
+        max-width: 100%;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    .table-wrapper table {
+        min-width: 600px;
+    }
+
+    .projects-table {
+        min-width: 850px;
+    }
+
+    .table-wrapper th,
+    .table-wrapper td,
+    .projects-table th,
+    .projects-table td {
+        padding: 12px 10px;
+        font-size: 11px;
+    }
+
+    /* ابزار جستجو و فیلتر */
+    .projects-toolbar {
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        padding: 12px;
+        gap: 9px;
+    }
+
+    .projects-toolbar input,
+    .projects-toolbar select,
+    .projects-toolbar button {
+        width: 100%;
+        min-width: 0;
+        height: 44px;
+        flex: none;
+    }
+
+    /* صفحه‌بندی */
+    .projects-pagination {
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 12px;
+        padding: 13px;
+    }
+
+    .pagination-controls {
+        justify-content: center;
+        flex-wrap: wrap;
+    }
+
+    /* پنجره ورود اکسل */
+    .import-modal {
+        padding: 12px;
+        overflow-y: auto;
+    }
+
+    .import-card {
+        width: 100%;
+        max-width: 450px;
+        max-height: 90vh;
+        overflow-y: auto;
+        padding: 22px 16px;
+        border-radius: 13px;
+    }
+
+    .upload-area {
+        padding: 20px 12px;
+    }
+
+    .import-button,
+    .submit-import {
+        min-height: 44px;
+    }
+
+    /* کارت پروژه */
+    .projects-container {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 12px;
+    }
+
+    .project-item,
+    .project-card {
+        padding: 16px;
+    }
+
+    /* نکات و توضیحات */
+    .insight-item {
+        padding: 11px;
+    }
+
+    .insight-item p {
+        font-size: 11px;
+    }
+}
+
+/* Small Mobile */
+@media (max-width: 400px) {
+
+    .main-content,
+    .projects-main {
+        padding: 13px 9px;
+    }
+
+    .stats-grid,
+    .project-stats {
+        gap: 8px;
+    }
+
+    .stat-card,
+    .project-stat-card {
+        padding: 10px;
+        min-height: 100px;
+    }
+
+    .stat-card h2 {
+        font-size: 14px;
+    }
+
+    .project-stat-card strong {
+        font-size: 16px;
+    }
+
+    .sidebar-menu a,
+    .menu-item {
+        font-size: 11px !important;
+        padding: 9px 7px;
+    }
+
+    .donut-chart {
+        width: 130px;
+        height: 130px;
+        min-width: 130px;
+    }
+
+    .donut-chart::before {
+        width: 86px;
+        height: 86px;
+    }
+
+    .share-legend {
+        min-width: 105px;
+    }
+}
+
+@media (max-width: 750px) {
+    .dashboard > .sidebar {
+        background: #263746 !important;
+        color: #ffffff !important;
+    }
+
+    .dashboard > .sidebar .brand h2,
+    .dashboard > .sidebar .brand p,
+    .dashboard > .sidebar .sidebar-menu .menu-item,
+    .dashboard > .sidebar .sidebar-menu .menu-item span,
+    .dashboard > .sidebar .sidebar-footer h3,
+    .dashboard > .sidebar .sidebar-footer p {
+        color: #ffffff !important;
+        opacity: 1 !important;
+        visibility: visible !important;
+    }
+
+    .dashboard > .sidebar .sidebar-menu .menu-item {
+        display: flex !important;
+        align-items: center;
+        gap: 12px;
+        min-height: 46px;
+        padding: 12px 16px;
+        white-space: nowrap;
+    }
+
+    .dashboard > .sidebar .sidebar-menu .menu-item svg {
+        width: 21px;
+        height: 21px;
+        min-width: 21px;
+        stroke: #ffffff;
+        fill: none;
+    }
+
+    .dashboard > .sidebar .sidebar-menu .menu-item.active {
+        background: rgba(255, 255, 255, 0.14);
+    }
+}
+
+@media (max-width: 750px) {
+    .dashboard > .sidebar .sidebar-menu {
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: stretch !important;
+        width: 100% !important;
+        gap: 6px !important;
+    }
+
+    .dashboard > .sidebar .sidebar-menu .menu-item {
+        display: flex !important;
+        flex-direction: row !important;
+        align-items: center !important;
+        justify-content: flex-start !important;
+        width: 100% !important;
+        box-sizing: border-box !important;
+        white-space: nowrap !important;
+    }
+
+    .dashboard > .sidebar .sidebar-menu .menu-item span {
+        display: inline-block !important;
+        flex: 1;
+        text-align: right;
+    }
+}
+@media (max-width: 750px) {
+    .dashboard .header-start {
+        justify-content: flex-start;
+        flex: 1;
+        width: 100%;
+    }
+
+    .dashboard .top-header {
+        justify-content: space-between;
+    }
+
+    .dashboard .page-title {
+        text-align: right;
+        flex: 1;
+    }
+
+    .dashboard .mobile-menu-button {
+        margin: 0;
+    }
+}

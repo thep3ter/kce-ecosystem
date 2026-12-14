@@ -54,3 +54,14 @@ async def projects_page(request: Request):
         name="projects.html",
         context={"title": "مدیریت پروژه‌ها"}
     )
+
+@app.get("/projects/{project_id}", response_class=HTMLResponse)
+async def project_detail_page(request: Request, project_id: int):
+    return templates.TemplateResponse(
+        request=request,
+        name="project_detail.html",
+        context={
+            "title": "جزئیات پروژه",
+            "project_id": project_id
+        }
+    )
