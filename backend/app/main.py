@@ -5,8 +5,12 @@ from fastapi import FastAPI, Request
 from fastapi.staticfiles import StaticFiles
 from fastapi.templating import Jinja2Templates
 
-BASE_DIR = Path(__file__).resolve().parents[2]
-PROJECT_DIR = BASE_DIR.parent
+from .database.connection import init_db
+from .routes.projects import router as projects_router
+from fastapi.responses import HTMLResponse
+from .routes.import_excel import router as import_excel_router
+
+PROJECT_DIR = Path(__file__).resolve().parents[2]
 FRONTEND_DIR = PROJECT_DIR / "frontend"
 
 print("PROJECT_DIR:", PROJECT_DIR)
@@ -18,6 +22,9 @@ app = FastAPI(
     version="1.0.0"
 )
 
+init_db()
+app.include_router(projects_router)
+app.include_router(import_excel_router)
 app.mount(
     "/static",
     StaticFiles(directory=FRONTEND_DIR / "static"),
@@ -39,3 +46,11 @@ async def home(request: Request):
 @app.get("/health")
 def health_check():
     return {"status": "healthy"}
+
+@app.get("/projects", response_class=HTMLResponse)
+async def projects_page(request: Request):
+    return templates.TemplateResponse(
+        request=request,
+        name="projects.html",
+        context={"title": "مدیریت پروژه‌ها"}
+    )

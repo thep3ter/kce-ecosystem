@@ -1,0 +1,767 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مدیریت پروژه‌ها | KCE</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+
+    <style>
+        .projects-page {
+            min-height: 100vh;
+            padding: 0;
+        }
+
+        .projects-page .app-layout {
+            min-height: 100vh;
+        }
+
+        .projects-page .sidebar {
+            min-height: 100vh;
+        }
+
+        .projects-page .projects-main {
+            padding: 30px;
+        }
+
+        .projects-page .projects-header {
+            margin-bottom: 25px;
+        }
+
+        .projects-page .project-stat-card {
+            min-height: 125px;
+        }
+
+        .projects-page .projects-toolbar {
+            justify-content: space-between;
+        }
+
+        .projects-page .search-box {
+            flex: 1;
+            min-width: 180px;
+        }
+
+        .projects-page .import-button {
+            background: #16845B;
+            color: white;
+            border: none;
+            border-radius: 9px;
+            padding: 12px 18px;
+            font-family: inherit;
+            font-size: 12px;
+            cursor: pointer;
+            transition: .2s;
+            white-space: nowrap;
+        }
+
+        .projects-page .import-button:hover {
+            background: #116c49;
+        }
+
+        .projects-page .import-modal {
+            display: none;
+            position: fixed;
+            inset: 0;
+            z-index: 1000;
+            background: rgba(25, 39, 50, .55);
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .projects-page .import-modal.active {
+            display: flex;
+        }
+
+        .projects-page .import-card {
+            background: white;
+            width: 100%;
+            max-width: 480px;
+            border-radius: 16px;
+            padding: 28px;
+            position: relative;
+            box-shadow: 0 15px 50px rgba(0,0,0,.15);
+        }
+
+        .projects-page .import-card h2 {
+            font-size: 19px;
+            margin-bottom: 8px;
+        }
+
+        .projects-page .import-description {
+            color: #64748B;
+            font-size: 12px;
+            line-height: 2;
+            margin-bottom: 22px;
+        }
+
+        .projects-page .close-button {
+            position: absolute;
+            left: 18px;
+            top: 15px;
+            border: none;
+            background: #F1F4F6;
+            color: #64748B;
+            width: 32px;
+            height: 32px;
+            border-radius: 8px;
+            font-size: 21px;
+            cursor: pointer;
+        }
+
+        .projects-page .upload-area {
+            border: 2px dashed #C9D8D1;
+            background: #F8FBF9;
+            border-radius: 12px;
+            padding: 28px 15px;
+            text-align: center;
+            margin-bottom: 18px;
+        }
+
+        .projects-page .upload-area input {
+            display: none;
+        }
+
+        .projects-page .upload-area label {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+            cursor: pointer;
+        }
+
+        .projects-page .upload-icon {
+            font-size: 36px;
+        }
+
+        .projects-page .upload-area strong {
+            font-size: 13px;
+        }
+
+        .projects-page .upload-area small {
+            color: #64748B;
+            font-size: 11px;
+        }
+
+        .projects-page .submit-import {
+            width: 100%;
+            padding: 13px;
+            background: #16845B;
+            color: white;
+            border: none;
+            border-radius: 9px;
+            font-family: inherit;
+            font-size: 13px;
+            cursor: pointer;
+        }
+
+        .projects-page .submit-import:disabled {
+            opacity: .6;
+            cursor: wait;
+        }
+
+        .projects-page .import-result {
+            margin: 15px 0;
+            font-size: 12px;
+            line-height: 2;
+            max-height: 180px;
+            overflow-y: auto;
+        }
+
+        .projects-page .success-result {
+            background: #E8F7F0;
+            color: #16845B;
+            padding: 12px;
+            border-radius: 9px;
+        }
+
+        .projects-page .error-result {
+            background: #FCEAEA;
+            color: #D9534F;
+            padding: 12px;
+            border-radius: 9px;
+        }
+
+        .projects-page .error-list {
+            color: #D9534F;
+            margin-top: 10px;
+        }
+
+        .projects-page .empty-state {
+            text-align: center;
+            padding: 45px 15px;
+            color: #64748B;
+        }
+
+        .projects-page .loading-state {
+            text-align: center;
+            padding: 35px;
+            color: #64748B;
+        }
+
+        .projects-page .project-name {
+            font-weight: 700;
+            color: #263746;
+        }
+
+        .projects-page .amount {
+            font-weight: 700;
+        }
+
+        .projects-page .positive {
+            color: #16845B;
+        }
+
+        .projects-page .negative {
+            color: #D9534F;
+        }
+
+        .projects-page .refresh-projects {
+            height: 45px;
+            padding: 0 16px;
+            border: 1px solid #E0E5EB;
+            border-radius: 9px;
+            background: white;
+            font-family: inherit;
+            cursor: pointer;
+        }
+
+        @media (max-width: 750px) {
+            .projects-page .projects-main {
+                padding: 18px 12px;
+            }
+
+            .projects-page .projects-header {
+                align-items: flex-start;
+                gap: 15px;
+                flex-direction: column;
+            }
+
+            .projects-page .projects-toolbar {
+                flex-wrap: wrap;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="projects-page">
+    <div class="app-layout">
+
+        <!-- Sidebar -->
+        <aside class="sidebar">
+
+            <div class="sidebar-brand">
+                <div class="brand-icon">⬡</div>
+                <h2>KCE</h2>
+                <p>Knowledge Construction Ecosystem</p>
+            </div>
+
+            <nav class="sidebar-menu">
+                <a href="/" class="menu-item">
+                    <span>▦</span>
+                    داشبورد
+                </a>
+
+                <a href="/projects" class="menu-item active">
+                    <span>▤</span>
+                    پروژه‌ها
+                </a>
+            </nav>
+
+            <div class="sidebar-footer">
+                <div class="footer-icon">◈</div>
+                <strong>سیستم مدیریت KCE</strong>
+                <span>مدیریت هوشمند پروژه‌ها</span>
+            </div>
+
+        </aside>
+
+        <!-- Main Content -->
+        <main class="projects-main">
+
+            <!-- Header -->
+            <header class="projects-header">
+
+                <div>
+                    <h1>مدیریت پروژه‌ها</h1>
+                    <p>مدیریت و بررسی وضعیت مالی پروژه‌های مجموعه</p>
+                </div>
+
+                <div class="header-user">
+                    <div class="user-avatar">♙</div>
+                    <span>مدیر سیستم</span>
+                </div>
+
+            </header>
+
+            <!-- Statistics -->
+            <section class="project-stats">
+
+                <div class="project-stat-card">
+                    <span>کل پروژه‌ها</span>
+                    <strong id="totalProjects">۰</strong>
+                </div>
+
+                <div class="project-stat-card">
+                    <span>پروژه‌های سودده</span>
+                    <strong id="profitableProjects">۰</strong>
+                </div>
+
+                <div class="project-stat-card">
+                    <span>پروژه‌های زیان‌ده</span>
+                    <strong id="lossProjects">۰</strong>
+                </div>
+
+                <div class="project-stat-card">
+                    <span>پروژه‌های متعادل</span>
+                    <strong id="neutralProjects">۰</strong>
+                </div>
+
+            </section>
+
+            <!-- Toolbar -->
+            <section class="projects-toolbar">
+
+                <input
+                    type="text"
+                    id="projectSearch"
+                    class="search-box"
+                    placeholder="جستجوی نام پروژه..."
+                >
+
+                <select id="statusFilter">
+                    <option value="all">تمام وضعیت‌ها</option>
+                    <option value="profitable">سودده</option>
+                    <option value="loss">زیان‌ده</option>
+                    <option value="neutral">متعادل</option>
+                </select>
+
+                <button class="refresh-projects" onclick="loadProjects()">
+                    ↻ بروزرسانی
+                </button>
+
+                <button class="import-button" onclick="openImportModal()">
+                    ＋ ورود اطلاعات از اکسل
+                </button>
+
+            </section>
+
+            <!-- Projects Table -->
+            <section class="projects-table-section">
+
+                <div class="table-responsive">
+
+                    <table class="projects-table">
+
+                        <thead>
+                            <tr>
+                                <th>ردیف</th>
+                                <th>نام پروژه</th>
+                                <th>مجموع دریافتی</th>
+                                <th>مجموع هزینه‌ها</th>
+                                <th>سود / زیان</th>
+                                <th>وضعیت مالی</th>
+                                <th>وضعیت پروژه</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="projectsTableBody">
+
+                            <tr>
+                                <td colspan="7">
+                                    <div class="loading-state">
+                                        در حال دریافت اطلاعات...
+                                    </div>
+                                </td>
+                            </tr>
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+                <div class="projects-pagination">
+                    <span id="projectsCount">۰ پروژه</span>
+                    <span>واحد مبالغ: واحد پول ثابت سیستم</span>
+                </div>
+
+            </section>
+
+        </main>
+
+    </div>
+</div>
+
+<!-- Excel Import Modal -->
+<div class="import-modal" id="importModal">
+
+    <div class="import-card">
+
+        <button class="close-button" onclick="closeImportModal()">×</button>
+
+        <h2>ورود اطلاعات از اکسل</h2>
+
+        <p class="import-description">
+            فایل اکسل تراکنش‌های KCE را انتخاب کنید.
+            پروژه‌های جدید به‌صورت خودکار شناسایی و ایجاد می‌شوند.
+        </p>
+
+        <div class="upload-area">
+
+            <input
+                type="file"
+                id="excelFile"
+                accept=".xlsx"
+            >
+
+            <label for="excelFile">
+
+                <span class="upload-icon">📁</span>
+
+                <strong>برای انتخاب فایل کلیک کنید</strong>
+
+                <small id="fileName">
+                    فرمت مجاز XLSX
+                </small>
+
+            </label>
+
+        </div>
+
+        <div id="importResult" class="import-result"></div>
+
+        <button
+            class="submit-import"
+            id="submitImport"
+            onclick="uploadExcel()"
+        >
+            شروع ورود اطلاعات
+        </button>
+
+    </div>
+
+</div>
+
+<script>
+
+let allProjects = [];
+
+function toPersianNumber(value) {
+    return Number(value || 0).toLocaleString("fa-IR");
+}
+
+function escapeHtml(value) {
+    return String(value ?? "").replace(/[&<>"']/g, char => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#039;"
+    })[char]);
+}
+
+function openImportModal() {
+    document.getElementById("importModal").classList.add("active");
+}
+
+function closeImportModal() {
+    document.getElementById("importModal").classList.remove("active");
+}
+
+document.getElementById("excelFile").addEventListener("change", function () {
+
+    const file = this.files[0];
+
+    document.getElementById("fileName").textContent =
+        file ? file.name : "فرمت مجاز XLSX";
+
+    document.getElementById("importResult").innerHTML = "";
+
+});
+
+async function uploadExcel() {
+
+    const fileInput = document.getElementById("excelFile");
+    const result = document.getElementById("importResult");
+    const button = document.getElementById("submitImport");
+
+    if (!fileInput.files.length) {
+        result.innerHTML = `
+            <div class="error-result">
+                لطفاً ابتدا فایل اکسل را انتخاب کنید.
+            </div>
+        `;
+        return;
+    }
+
+    const file = fileInput.files[0];
+
+    if (!file.name.toLowerCase().endsWith(".xlsx")) {
+        result.innerHTML = `
+            <div class="error-result">
+                فقط فایل با فرمت XLSX مجاز است.
+            </div>
+        `;
+        return;
+    }
+
+    const formData = new FormData();
+    formData.append("file", file);
+
+    button.disabled = true;
+    button.textContent = "در حال پردازش...";
+
+    result.textContent = "لطفاً منتظر بمانید...";
+
+    try {
+
+        const response = await fetch("/api/import/excel", {
+            method: "POST",
+            body: formData
+        });
+
+        const data = await response.json();
+
+        if (!response.ok) {
+            throw new Error(data.detail || "خطا در ورود اطلاعات");
+        }
+
+        result.innerHTML = `
+            <div class="success-result">
+
+                <strong>ورود اطلاعات انجام شد.</strong>
+
+                <p>پروژه‌های جدید: ${toPersianNumber(data.created_projects)}</p>
+
+                <p>تراکنش‌های ثبت‌شده: ${toPersianNumber(data.imported_transactions)}</p>
+
+                <p>تراکنش‌های تکراری: ${toPersianNumber(data.skipped_transactions)}</p>
+
+                <p>ردیف‌های دارای خطا: ${toPersianNumber(data.errors.length)}</p>
+
+            </div>
+        `;
+
+        if (data.errors.length) {
+
+            result.innerHTML += `
+                <div class="error-list">
+                    <strong>خطاهای فایل:</strong>
+
+                    ${data.errors.map(error => `
+                        <p>
+                            ردیف ${toPersianNumber(error.row)}:
+                            ${escapeHtml(error.message)}
+                        </p>
+                    `).join("")}
+
+                </div>
+            `;
+
+        }
+
+        await loadProjects();
+
+    } catch (error) {
+
+        result.innerHTML = `
+            <div class="error-result">
+                ${escapeHtml(error.message)}
+            </div>
+        `;
+
+    } finally {
+
+        button.disabled = false;
+        button.textContent = "شروع ورود اطلاعات";
+
+    }
+
+}
+
+async function loadProjects() {
+
+    const tbody = document.getElementById("projectsTableBody");
+
+    tbody.innerHTML = `
+        <tr>
+            <td colspan="7">
+                <div class="loading-state">
+                    در حال دریافت اطلاعات...
+                </div>
+            </td>
+        </tr>
+    `;
+
+    try {
+
+        const response = await fetch("/api/projects/");
+
+        if (!response.ok) {
+            throw new Error("خطا در دریافت پروژه‌ها");
+        }
+
+        allProjects = await response.json();
+
+        updateStatistics();
+
+        renderProjects();
+
+    } catch (error) {
+
+        tbody.innerHTML = `
+            <tr>
+                <td colspan="7">
+                    <div class="empty-state">
+                        ${escapeHtml(error.message)}
+                    </div>
+                </td>
+            </tr>
+        `;
+
+    }
+
+}
+
+function updateStatistics() {
+
+    document.getElementById("totalProjects").textContent =
+        toPersianNumber(allProjects.length);
+
+    document.getElementById("profitableProjects").textContent =
+        toPersianNumber(allProjects.filter(p => p.financial_status === "profitable").length);
+
+    document.getElementById("lossProjects").textContent =
+        toPersianNumber(allProjects.filter(p => p.financial_status === "loss").length);
+
+    document.getElementById("neutralProjects").textContent =
+        toPersianNumber(allProjects.filter(p => p.financial_status === "neutral").length);
+
+    document.getElementById("projectsCount").textContent =
+        `${toPersianNumber(allProjects.length)} پروژه`;
+
+}
+
+function renderProjects() {
+
+    const tbody = document.getElementById("projectsTableBody");
+
+    const search = document.getElementById("projectSearch").value.trim().toLowerCase();
+
+    const filter = document.getElementById("statusFilter").value;
+
+    const filtered = allProjects.filter(project => {
+
+        const matchesSearch = project.name.toLowerCase().includes(search);
+
+        const matchesStatus = filter === "all" ||
+            project.financial_status === filter;
+
+        return matchesSearch && matchesStatus;
+
+    });
+
+    if (!filtered.length) {
+
+        tbody.innerHTML = `
+            <tr>
+                <td colspan="7">
+                    <div class="empty-state">
+                        پروژه‌ای برای نمایش وجود ندارد.
+                    </div>
+                </td>
+            </tr>
+        `;
+
+        return;
+
+    }
+
+    tbody.innerHTML = filtered.map((project, index) => {
+
+        const statusLabels = {
+            profitable: "سودده",
+            loss: "زیان‌ده",
+            neutral: "متعادل"
+        };
+
+        const profitClass = project.profit > 0
+            ? "positive"
+            : project.profit < 0
+                ? "negative"
+                : "";
+
+        const statusClass = project.financial_status || "neutral";
+
+        const projectStatus = project.status === "active"
+            ? "فعال"
+            : "غیرفعال";
+
+        return `
+            <tr>
+
+                <td>${toPersianNumber(index + 1)}</td>
+
+                <td class="project-name">
+                    ${escapeHtml(project.name)}
+                </td>
+
+                <td class="amount positive">
+                    ${toPersianNumber(project.total_income)}
+                </td>
+
+                <td class="amount negative">
+                    ${toPersianNumber(project.total_expenses)}
+                </td>
+
+                <td class="amount ${profitClass}">
+                    ${toPersianNumber(project.profit)}
+                </td>
+
+                <td>
+                    <span class="project-status ${statusClass}">
+                        ${statusLabels[statusClass] || "متعادل"}
+                    </span>
+                </td>
+
+                <td>
+                    <span class="status ${project.status === "active" ? "profitable" : "neutral"}">
+                        ${projectStatus}
+                    </span>
+                </td>
+
+            </tr>
+        `;
+
+    }).join("");
+
+}
+
+document.getElementById("projectSearch").addEventListener(
+    "input",
+    renderProjects
+);
+
+document.getElementById("statusFilter").addEventListener(
+    "change",
+    renderProjects
+);
+
+document.getElementById("importModal").addEventListener("click", function(event) {
+
+    if (event.target === this) {
+        closeImportModal();
+    }
+
+});
+
+loadProjects();
+
+</script>
+
+</body>
+</html>
