@@ -919,6 +919,26 @@
         font-size: 12px;
     }
 }
+.sidebar-logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 18px 20px;
+}
+
+.sidebar-logo img {
+    width: 42px;
+    height: 42px;
+    object-fit: contain;
+    flex-shrink: 0;
+}
+
+.sidebar-logo span {
+    color: #ffffff;
+    font-size: 20px;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
     </style>
 </head>
 
@@ -928,9 +948,7 @@
 
     <aside class="sidebar" id="dashboardSidebar">
         <div class="brand">
-            <div class="brand-icon">▥</div>
-            <h2>KCE</h2>
-            <p>Project Finance</p>
+            <img src="/static/images/logo.png" alt="KCE Logo">
         </div>
 
         <nav class="sidebar-menu">
