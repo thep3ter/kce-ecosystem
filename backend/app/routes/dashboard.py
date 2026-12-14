@@ -1,13 +1,8 @@
-
 from fastapi import APIRouter
 
 from ..database.connection import get_connection
 
-
-router = APIRouter(
-    prefix="/api/dashboard",
-    tags=["Dashboard"]
-)
+router = APIRouter(prefix="/api/dashboard", tags=["Dashboard"])
 
 
 @router.get("/summary")
@@ -54,8 +49,7 @@ def get_dashboard_summary():
         total_profit = total_income - total_expenses
 
         profit_percent = (
-            round((total_profit / total_expenses) * 100, 2)
-            if total_expenses > 0 else 0
+            round((total_profit / total_expenses) * 100, 2) if total_expenses > 0 else 0
         )
 
         # اطلاعات مالی هر پروژه
@@ -101,8 +95,7 @@ def get_dashboard_summary():
             profit = income - expenses
 
             project_profit_percent = (
-                round((profit / expenses) * 100, 2)
-                if expenses > 0 else 0
+                round((profit / expenses) * 100, 2) if expenses > 0 else 0
             )
 
             if profit > 0:
@@ -113,16 +106,17 @@ def get_dashboard_summary():
                 financial_status = "neutral"
 
             income_share = (
-                round((income / total_income) * 100, 2)
-                if total_income > 0 else 0
+                round((income / total_income) * 100, 2) if total_income > 0 else 0
             )
 
-            project.update({
-                "profit": profit,
-                "profit_percent": project_profit_percent,
-                "financial_status": financial_status,
-                "income_share": income_share
-            })
+            project.update(
+                {
+                    "profit": profit,
+                    "profit_percent": project_profit_percent,
+                    "financial_status": financial_status,
+                    "income_share": income_share,
+                }
+            )
 
             projects.append(project)
 
@@ -133,7 +127,7 @@ def get_dashboard_summary():
                 "project_name": project["name"],
                 "income": project["total_income"],
                 "expenses": project["total_expenses"],
-                "profit": project["profit"]
+                "profit": project["profit"],
             }
             for project in projects
         ]
@@ -144,7 +138,7 @@ def get_dashboard_summary():
                 "project_id": project["id"],
                 "project_name": project["name"],
                 "income": project["total_income"],
-                "percentage": project["income_share"]
+                "percentage": project["income_share"],
             }
             for project in projects
             if project["total_income"] > 0
@@ -152,23 +146,15 @@ def get_dashboard_summary():
 
         # پروژه دارای بیشترین سهم درآمد
         top_project = (
-            max(
-                projects,
-                key=lambda item: item["total_income"]
-            )
-            if projects else None
+            max(projects, key=lambda item: item["total_income"]) if projects else None
         )
 
         # تعداد پروژه‌های سودده و زیان‌ده
         profitable_projects = sum(
-            1 for p in projects
-            if p["financial_status"] == "profitable"
+            1 for p in projects if p["financial_status"] == "profitable"
         )
 
-        loss_projects = sum(
-            1 for p in projects
-            if p["financial_status"] == "loss"
-        )
+        loss_projects = sum(1 for p in projects if p["financial_status"] == "loss")
 
         insights = {
             "total_profit": total_profit,
@@ -179,23 +165,23 @@ def get_dashboard_summary():
                 {
                     "id": top_project["id"],
                     "name": top_project["name"],
-                    "income_share": top_project["income_share"]
+                    "income_share": top_project["income_share"],
                 }
                 if top_project and top_project["total_income"] > 0
                 else None
-            )
+            ),
         }
 
         return {
             "totals": {
                 **totals,
                 "total_profit": total_profit,
-                "profit_percent": profit_percent
+                "profit_percent": profit_percent,
             },
             "project_comparison": project_comparison,
             "income_shares": income_shares,
             "project_summaries": projects,
-            "insights": insights
+            "insights": insights,
         }
 
     finally:

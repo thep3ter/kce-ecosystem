@@ -1,4 +1,3 @@
-
 import re
 from datetime import date, datetime
 from decimal import Decimal, InvalidOperation
@@ -9,11 +8,7 @@ from openpyxl import load_workbook
 
 from ..database.connection import get_connection
 
-
-router = APIRouter(
-    prefix="/api/import",
-    tags=["Excel Import"]
-)
+router = APIRouter(prefix="/api/import", tags=["Excel Import"])
 
 REQUIRED_COLUMNS = {
     "Project Name",
@@ -30,10 +25,7 @@ MAX_ROWS = 20000
 def gregorian_to_jalali(gy, gm, gd):
     """Convert Gregorian date to Jalali date."""
 
-    g_days_in_month = [
-        0, 31, 59, 90, 120, 151,
-        181, 212, 243, 273, 304, 334
-    ]
+    g_days_in_month = [0, 31, 59, 90, 120, 151, 181, 212, 243, 273, 304, 334]
 
     gy2 = gy + 1 if gm > 2 else gy
 
@@ -72,13 +64,7 @@ def jalali_to_gregorian(jy, jm, jd):
 
     jy += 1595
 
-    days = (
-        -355668
-        + 365 * jy
-        + (jy // 33) * 8
-        + ((jy % 33 + 3) // 4)
-        + jd
-    )
+    days = -355668 + 365 * jy + (jy // 33) * 8 + ((jy % 33 + 3) // 4) + jd
 
     if jm < 7:
         days += (jm - 1) * 31
@@ -106,12 +92,17 @@ def jalali_to_gregorian(jy, jm, jd):
 
     month_days = [
         31,
-        29 if (
-            gy % 400 == 0 or
-            (gy % 4 == 0 and gy % 100 != 0)
-        ) else 28,
-        31, 30, 31, 30,
-        31, 31, 30, 31, 30, 31
+        29 if (gy % 400 == 0 or (gy % 4 == 0 and gy % 100 != 0)) else 28,
+        31,
+        30,
+        31,
+        30,
+        31,
+        31,
+        30,
+        31,
+        30,
+        31,
     ]
 
     gm = 1
@@ -128,10 +119,7 @@ def validate_jalali_date(value):
 
     value = str(value).strip()
 
-    match = re.fullmatch(
-        r"(\d{4})/(\d{1,2})/(\d{1,2})",
-        value
-    )
+    match = re.fullmatch(r"(\d{4})/(\d{1,2})/(\d{1,2})", value)
 
     if not match:
         raise ValueError("Date must use YYYY/MM/DD format")
@@ -164,20 +152,12 @@ def normalize_date(value):
     """Accept Jalali strings and Excel Gregorian date values."""
 
     if isinstance(value, datetime):
-        jy, jm, jd = gregorian_to_jalali(
-            value.year,
-            value.month,
-            value.day
-        )
+        jy, jm, jd = gregorian_to_jalali(value.year, value.month, value.day)
 
         return validate_jalali_date(f"{jy}/{jm}/{jd}")
 
     if isinstance(value, date):
-        jy, jm, jd = gregorian_to_jalali(
-            value.year,
-            value.month,
-            value.day
-        )
+        jy, jm, jd = gregorian_to_jalali(value.year, value.month, value.day)
 
         return validate_jalali_date(f"{jy}/{jm}/{jd}")
 
@@ -228,43 +208,28 @@ async def import_excel(file: UploadFile = File(...)):
     filename = file.filename or ""
 
     if not filename.lower().endswith(".xlsx"):
-        raise HTTPException(
-            status_code=400,
-            detail="Only .xlsx files are supported"
-        )
+        raise HTTPException(status_code=400, detail="Only .xlsx files are supported")
 
     try:
         content = await file.read(MAX_FILE_SIZE + 1)
 
         if not content:
-            raise HTTPException(
-                status_code=400,
-                detail="Uploaded file is empty"
-            )
+            raise HTTPException(status_code=400, detail="Uploaded file is empty")
 
         if len(content) > MAX_FILE_SIZE:
             raise HTTPException(
-                status_code=413,
-                detail="File size must not exceed 10 MB"
+                status_code=413, detail="File size must not exceed 10 MB"
             )
 
         try:
-            workbook = load_workbook(
-                BytesIO(content),
-                read_only=True,
-                data_only=True
-            )
+            workbook = load_workbook(BytesIO(content), read_only=True, data_only=True)
         except Exception:
-            raise HTTPException(
-                status_code=400,
-                detail="Invalid Excel file"
-            )
+            raise HTTPException(status_code=400, detail="Invalid Excel file")
 
         try:
             if "Transactions" not in workbook.sheetnames:
                 raise HTTPException(
-                    status_code=400,
-                    detail="Sheet 'Transactions' not found"
+                    status_code=400, detail="Sheet 'Transactions' not found"
                 )
 
             sheet = workbook["Transactions"]
@@ -273,20 +238,15 @@ async def import_excel(file: UploadFile = File(...)):
             headers = next(rows, None)
 
             if not headers:
-                raise HTTPException(
-                    status_code=400,
-                    detail="Excel file is empty"
-                )
+                raise HTTPException(status_code=400, detail="Excel file is empty")
 
             headers = [
-                str(value).strip() if value is not None else ""
-                for value in headers
+                str(value).strip() if value is not None else "" for value in headers
             ]
 
             if len(headers) != len(set(headers)):
                 raise HTTPException(
-                    status_code=400,
-                    detail="Excel file contains duplicate column names"
+                    status_code=400, detail="Excel file contains duplicate column names"
                 )
 
             missing = REQUIRED_COLUMNS - set(headers)
@@ -294,13 +254,10 @@ async def import_excel(file: UploadFile = File(...)):
             if missing:
                 raise HTTPException(
                     status_code=400,
-                    detail=f"Missing columns: {', '.join(sorted(missing))}"
+                    detail=f"Missing columns: {', '.join(sorted(missing))}",
                 )
 
-            indexes = {
-                name: headers.index(name)
-                for name in REQUIRED_COLUMNS
-            }
+            indexes = {name: headers.index(name) for name in REQUIRED_COLUMNS}
 
             connection = get_connection()
 
@@ -313,16 +270,14 @@ async def import_excel(file: UploadFile = File(...)):
                 for row_number, row in enumerate(rows, start=2):
 
                     if row_number > MAX_ROWS + 1:
-                        errors.append({
-                            "row": row_number,
-                            "message": "Maximum row limit exceeded"
-                        })
+                        errors.append(
+                            {"row": row_number, "message": "Maximum row limit exceeded"}
+                        )
                         break
 
                     try:
                         if not row or all(
-                            value is None or str(value).strip() == ""
-                            for value in row
+                            value is None or str(value).strip() == "" for value in row
                         ):
                             continue
 
@@ -339,9 +294,7 @@ async def import_excel(file: UploadFile = File(...)):
                         )
 
                         raw_date = (
-                            row[indexes["Date"]]
-                            if indexes["Date"] < len(row)
-                            else None
+                            row[indexes["Date"]] if indexes["Date"] < len(row) else None
                         )
 
                         raw_description = (
@@ -368,9 +321,7 @@ async def import_excel(file: UploadFile = File(...)):
 
                         transaction_date = normalize_date(raw_date)
 
-                        transaction_type = normalize_transaction_type(
-                            raw_type
-                        )
+                        transaction_type = normalize_transaction_type(raw_type)
 
                         if transaction_type is None:
                             raise ValueError(
@@ -389,7 +340,7 @@ async def import_excel(file: UploadFile = File(...)):
                             FROM projects
                             WHERE name = ? COLLATE NOCASE
                             """,
-                            (project_name,)
+                            (project_name,),
                         ).fetchone()
 
                         if project is None:
@@ -399,7 +350,7 @@ async def import_excel(file: UploadFile = File(...)):
                                 INSERT INTO projects (name)
                                 VALUES (?)
                                 """,
-                                (project_name,)
+                                (project_name,),
                             )
 
                             project_id = cursor.lastrowid
@@ -423,8 +374,8 @@ async def import_excel(file: UploadFile = File(...)):
                                 transaction_type,
                                 amount,
                                 transaction_date,
-                                description
-                            )
+                                description,
+                            ),
                         ).fetchone()
 
                         if duplicate:
@@ -449,18 +400,15 @@ async def import_excel(file: UploadFile = File(...)):
                                 description or "تراکنش واردشده از اکسل",
                                 amount,
                                 transaction_date,
-                                description
-                            )
+                                description,
+                            ),
                         )
 
                         imported_transactions += 1
 
                     except (ValueError, TypeError, IndexError) as error:
 
-                        errors.append({
-                            "row": row_number,
-                            "message": str(error)
-                        })
+                        errors.append({"row": row_number, "message": str(error)})
 
                 connection.commit()
 
@@ -475,10 +423,7 @@ async def import_excel(file: UploadFile = File(...)):
             except Exception:
                 connection.rollback()
 
-                raise HTTPException(
-                    status_code=500,
-                    detail="Excel import failed"
-                )
+                raise HTTPException(status_code=500, detail="Excel import failed")
 
             finally:
                 connection.close()

@@ -1,1148 +1,1053 @@
-
-<!DOCTYPE html>
+<!doctype html>
 <html lang="fa" dir="rtl">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="theme-color" content="#172F49">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#172F49" />
     <title>مدیریت پروژه‌ها | KCE</title>
 
-    <link rel="stylesheet" href="/static/css/style.css">
+    <link rel="stylesheet" href="/static/css/style.css" />
 
     <style>
-        :root {
-            --navy: #172F49;
-            --green: #119B75;
-            --blue: #287AC7;
-            --bg: #F3F6FA;
-            --muted: #718096;
-            --border: #E5EAF0;
+      body {
+        margin: 0;
+        background: var(--bg);
+        font-family: Vazirmatn, sans-serif;
+        color: #263746;
+      }
+
+      /* Main layout */
+
+      .projects-layout {
+        min-height: 100vh;
+        display: flex;
+      }
+
+      /* Sidebar */
+
+      .projects-sidebar {
+        width: 230px;
+        flex-shrink: 0;
+        background: var(--navy);
+        color: white;
+        padding: 24px 15px;
+        display: flex;
+        flex-direction: column;
+      }
+
+      .projects-brand {
+        text-align: center;
+        padding: 5px 0 35px;
+      }
+
+      .projects-brand-icon {
+        font-size: 42px;
+        color: #12c69a;
+      }
+
+      .projects-brand h2 {
+        font-size: 22px;
+        margin: 4px 0;
+        color: white;
+      }
+
+      .projects-brand p {
+        font-size: 10px;
+        color: #afc1d3;
+        margin: 0;
+      }
+
+      .projects-sidebar .sidebar-menu {
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 9px;
+        width: 100%;
+      }
+
+      .projects-sidebar .sidebar-menu a {
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        gap: 12px;
+        text-decoration: none;
+        color: #d8e3ef;
+        padding: 14px 12px;
+        border-radius: 10px;
+        font-size: 13px;
+        transition: 0.2s;
+      }
+
+      .projects-sidebar .sidebar-menu a:hover,
+      .projects-sidebar .sidebar-menu a.active {
+        background: var(--green);
+        color: white;
+      }
+
+      .projects-sidebar .sidebar-menu svg {
+        width: 20px;
+        height: 20px;
+        flex-shrink: 0;
+        fill: none;
+        stroke: currentColor;
+        stroke-width: 1.8;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+
+      /* Main content */
+
+      .projects-main {
+        flex: 1;
+        min-width: 0;
+        padding: 22px 26px;
+      }
+
+      /* Topbar */
+
+      .projects-topbar {
+        min-height: 48px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 22px;
+      }
+
+      /* Header */
+
+      .projects-header {
+        margin-bottom: 22px;
+      }
+
+      .projects-header h1 {
+        font-size: 21px;
+        margin: 0 0 7px;
+        font-weight: 800;
+      }
+
+      .projects-header p {
+        font-size: 12px;
+        color: var(--muted);
+        margin: 0;
+      }
+
+      /* Statistics */
+
+      .project-stats {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 13px;
+        margin-bottom: 18px;
+      }
+
+      .project-stat-card {
+        background: white;
+        border: 1px solid var(--border);
+        border-radius: 13px;
+        padding: 18px;
+        min-width: 0;
+        min-height: 125px;
+        box-shadow: 0 2px 8px rgba(20, 40, 60, 0.025);
+      }
+
+      .project-stat-card span {
+        display: block;
+        color: var(--muted);
+        font-size: 12px;
+        margin-bottom: 13px;
+      }
+
+      .project-stat-card strong {
+        display: block;
+        font-size: 23px;
+        font-weight: 800;
+        color: var(--navy);
+        overflow-wrap: anywhere;
+      }
+
+      /* Toolbar */
+
+      .projects-toolbar {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        justify-content: space-between;
+        background: white;
+        border: 1px solid var(--border);
+        border-radius: 13px;
+        padding: 15px;
+        margin-bottom: 15px;
+      }
+
+      .projects-toolbar input,
+      .projects-toolbar select {
+        height: 45px;
+        border: 1px solid var(--border);
+        border-radius: 9px;
+        padding: 0 12px;
+        background: white;
+        color: #263746;
+        font-size: 12px;
+        outline: none;
+      }
+
+      .projects-toolbar input:focus,
+      .projects-toolbar select:focus {
+        border-color: var(--green);
+      }
+
+      .search-box {
+        flex: 1;
+        min-width: 180px;
+      }
+
+      .refresh-projects {
+        height: 45px;
+        padding: 0 16px;
+        border: 1px solid var(--border);
+        border-radius: 9px;
+        background: white;
+        color: var(--navy);
+        font-size: 12px;
+        white-space: nowrap;
+      }
+
+      .import-button {
+        background: var(--green);
+        color: white;
+        border: none;
+        border-radius: 9px;
+        padding: 12px 18px;
+        height: 45px;
+        font-size: 12px;
+        white-space: nowrap;
+        transition: 0.2s;
+      }
+
+      .import-button:hover {
+        background: #0d8060;
+      }
+
+      /* Projects table */
+
+      .projects-table-section {
+        background: white;
+        border: 1px solid var(--border);
+        border-radius: 13px;
+        overflow: hidden;
+        box-shadow: 0 2px 8px rgba(20, 40, 60, 0.025);
+      }
+
+      .table-responsive {
+        width: 100%;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+      }
+
+      .projects-table {
+        width: 100%;
+        border-collapse: collapse;
+        white-space: nowrap;
+        font-size: 12px;
+      }
+
+      .projects-table th {
+        background: #f0f3f7;
+        color: #42546a;
+        padding: 15px 12px;
+        font-weight: 700;
+        text-align: center;
+      }
+
+      .projects-table td {
+        padding: 15px 12px;
+        border-bottom: 1px solid var(--border);
+        text-align: center;
+      }
+
+      .projects-table tbody tr:last-child td {
+        border-bottom: none;
+      }
+
+      .project-name {
+        font-weight: 700;
+        color: var(--navy);
+      }
+
+      .project-name a {
+        color: inherit;
+        text-decoration: none;
+      }
+
+      .project-name a:hover {
+        color: var(--green);
+      }
+
+      .amount {
+        font-weight: 700;
+      }
+
+      .positive {
+        color: var(--green);
+      }
+
+      .negative {
+        color: #d9534f;
+      }
+
+      .project-status,
+      .status {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        padding: 6px 11px;
+        border-radius: 20px;
+        font-size: 10px;
+        font-weight: 700;
+      }
+
+      .project-status.profitable,
+      .status.profitable {
+        background: #e5f6ef;
+        color: #119b75;
+      }
+
+      .project-status.loss {
+        background: #fceaea;
+        color: #d9534f;
+      }
+
+      .project-status.neutral,
+      .status.neutral {
+        background: #eef2f7;
+        color: #64748b;
+      }
+
+      .projects-pagination {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 15px;
+        color: var(--muted);
+        font-size: 11px;
+        border-top: 1px solid var(--border);
+      }
+
+      .empty-state,
+      .loading-state {
+        text-align: center;
+        padding: 40px 15px;
+        color: var(--muted);
+      }
+
+      /* Import modal */
+
+      .import-modal {
+        display: none;
+        position: fixed;
+        inset: 0;
+        z-index: 1100;
+        background: rgba(25, 39, 50, 0.55);
+        align-items: center;
+        justify-content: center;
+        padding: 20px;
+      }
+
+      .import-modal.active {
+        display: flex;
+      }
+
+      .import-card {
+        background: white;
+        width: 100%;
+        max-width: 480px;
+        border-radius: 16px;
+        padding: 28px;
+        position: relative;
+        box-shadow: 0 15px 50px rgba(0, 0, 0, 0.15);
+      }
+
+      .import-card h2 {
+        font-size: 19px;
+        margin: 0 0 8px;
+      }
+
+      .import-description {
+        color: var(--muted);
+        font-size: 12px;
+        line-height: 2;
+        margin-bottom: 22px;
+      }
+
+      .close-button {
+        position: absolute;
+        left: 18px;
+        top: 15px;
+        border: none;
+        background: #f1f4f6;
+        color: #64748b;
+        width: 32px;
+        height: 32px;
+        border-radius: 8px;
+        font-size: 21px;
+      }
+
+      .upload-area {
+        border: 2px dashed #c9d8d1;
+        background: #f8fbf9;
+        border-radius: 12px;
+        padding: 28px 15px;
+        text-align: center;
+        margin-bottom: 18px;
+      }
+
+      .upload-area input {
+        display: none;
+      }
+
+      .upload-area label {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 10px;
+        cursor: pointer;
+      }
+
+      .upload-icon {
+        font-size: 36px;
+      }
+
+      .upload-area strong {
+        font-size: 13px;
+      }
+
+      .upload-area small {
+        color: var(--muted);
+        font-size: 11px;
+      }
+
+      .submit-import {
+        width: 100%;
+        padding: 13px;
+        background: var(--green);
+        color: white;
+        border: none;
+        border-radius: 9px;
+        font-size: 13px;
+      }
+
+      .submit-import:disabled {
+        opacity: 0.6;
+        cursor: wait;
+      }
+
+      .import-result {
+        margin: 15px 0;
+        font-size: 12px;
+        line-height: 2;
+        max-height: 180px;
+        overflow-y: auto;
+      }
+
+      .success-result {
+        background: #e8f7f0;
+        color: #16845b;
+        padding: 12px;
+        border-radius: 9px;
+      }
+
+      .error-result {
+        background: #fceaea;
+        color: #d9534f;
+        padding: 12px;
+        border-radius: 9px;
+      }
+
+      .error-list {
+        color: #d9534f;
+        margin-top: 10px;
+      }
+
+      /* Tablet */
+
+      @media (max-width: 1100px) {
+        .project-stats {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
         }
 
-        * {
-            box-sizing: border-box;
+        .projects-toolbar {
+          flex-wrap: wrap;
         }
+      }
 
-        body {
-            margin: 0;
-            background: var(--bg);
-            font-family: Vazirmatn, sans-serif;
-            color: #263746;
-        }
+      /* Mobile */
 
-        button, input, select {
-            font-family: inherit;
-        }
-
-        button {
-            cursor: pointer;
-        }
-
-        /* Main layout */
-
-        .projects-layout {
-            min-height: 100vh;
-            display: flex;
-        }
-
-        /* Sidebar */
-
+      @media (max-width: 800px) {
         .projects-sidebar {
-            width: 230px;
-            flex-shrink: 0;
-            background: var(--navy);
-            color: white;
-            padding: 24px 15px;
-            display: flex;
-            flex-direction: column;
+          position: fixed;
+          top: 0;
+          right: 0;
+          bottom: 0;
+          width: 270px;
+          max-width: 85vw;
+          z-index: 1002;
+          padding: 22px 15px;
+          overflow-y: auto;
+          transform: translateX(110%);
+          transition: transform 0.25s ease;
+          box-shadow: -8px 0 30px rgba(0, 0, 0, 0.15);
         }
 
-        .projects-brand {
-            text-align: center;
-            padding: 5px 0 35px;
-        }
-
-        .projects-brand-icon {
-            font-size: 42px;
-            color: #12C69A;
+        .projects-sidebar.is-open {
+          transform: translateX(0);
         }
 
         .projects-brand h2 {
-            font-size: 22px;
-            margin: 4px 0;
-            color: white;
-        }
-
-        .projects-brand p {
-            font-size: 10px;
-            color: #AFC1D3;
-            margin: 0;
-        }
-
-        .projects-sidebar .sidebar-menu {
-            display: flex;
-            flex-direction: column;
-            align-items: stretch;
-            gap: 9px;
-            width: 100%;
+          font-size: 22px;
         }
 
         .projects-sidebar .sidebar-menu a {
-            display: flex;
-            flex-direction: row;
-            align-items: center;
-            gap: 12px;
-            text-decoration: none;
-            color: #D8E3EF;
-            padding: 14px 12px;
-            border-radius: 10px;
-            font-size: 13px;
-            transition: .2s;
-        }
-
-        .projects-sidebar .sidebar-menu a:hover,
-        .projects-sidebar .sidebar-menu a.active {
-            background: var(--green);
-            color: white;
-        }
-
-        .projects-sidebar .sidebar-menu svg {
-            width: 20px;
-            height: 20px;
-            flex-shrink: 0;
-            fill: none;
-            stroke: currentColor;
-            stroke-width: 1.8;
-            stroke-linecap: round;
-            stroke-linejoin: round;
-        }
-
-        .sidebar-note {
-            margin-top: auto;
-            border: 1px solid #31506C;
-            border-radius: 12px;
-            padding: 18px 10px;
-            text-align: center;
-            color: #C6D5E4;
-            font-size: 12px;
-            line-height: 2;
-        }
-
-        /* Main content */
-
-        .projects-main {
-            flex: 1;
-            min-width: 0;
-            padding: 22px 26px;
-        }
-
-        /* Topbar */
-
-        .projects-topbar {
-            min-height: 48px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            gap: 12px;
-            margin-bottom: 22px;
-        }
-
-        .topbar-title {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            font-size: 19px;
-            font-weight: 800;
-        }
-
-        .topbar-user {
-            color: var(--muted);
-            font-size: 12px;
+          text-align: right;
+          font-size: 13px;
+          padding: 14px 12px;
         }
 
         .mobile-menu-button {
-            display: none;
-            width: 42px;
-            height: 42px;
-            flex-shrink: 0;
-            border: 1px solid var(--border);
-            border-radius: 10px;
-            background: white;
-            color: var(--navy);
-            font-size: 22px;
+          display: inline-flex;
+          align-items: center;
+          justify-content: center;
         }
 
         .mobile-menu-overlay {
-            display: none;
+          display: block;
+          position: fixed;
+          inset: 0;
+          background: rgba(12, 25, 40, 0.45);
+          z-index: 1001;
+          opacity: 0;
+          visibility: hidden;
+          transition: 0.2s;
         }
 
-        /* Header */
+        .mobile-menu-overlay.is-visible {
+          opacity: 1;
+          visibility: visible;
+        }
+
+        .projects-main {
+          width: 100%;
+          padding: 15px 12px;
+        }
+
+        .projects-topbar {
+          margin-bottom: 16px;
+        }
+
+        .topbar-title {
+          font-size: 16px;
+          gap: 8px;
+        }
 
         .projects-header {
-            margin-bottom: 22px;
+          margin-bottom: 17px;
         }
 
         .projects-header h1 {
-            font-size: 21px;
-            margin: 0 0 7px;
-            font-weight: 800;
+          font-size: 18px;
         }
 
         .projects-header p {
-            font-size: 12px;
-            color: var(--muted);
-            margin: 0;
+          font-size: 11px;
+          line-height: 1.8;
         }
 
-        /* Statistics */
-
         .project-stats {
-            display: grid;
-            grid-template-columns: repeat(4, minmax(0, 1fr));
-            gap: 13px;
-            margin-bottom: 18px;
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+          gap: 9px;
+          margin-bottom: 15px;
         }
 
         .project-stat-card {
-            background: white;
-            border: 1px solid var(--border);
-            border-radius: 13px;
-            padding: 18px;
-            min-width: 0;
-            min-height: 125px;
-            box-shadow: 0 2px 8px rgba(20,40,60,.025);
+          min-height: 105px;
+          padding: 13px;
+          border-radius: 10px;
         }
 
         .project-stat-card span {
-            display: block;
-            color: var(--muted);
-            font-size: 12px;
-            margin-bottom: 13px;
+          font-size: 11px;
         }
 
         .project-stat-card strong {
-            display: block;
-            font-size: 23px;
-            font-weight: 800;
-            color: var(--navy);
-            overflow-wrap: anywhere;
+          font-size: 20px;
         }
 
-        /* Toolbar */
-
         .projects-toolbar {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            justify-content: space-between;
-            background: white;
-            border: 1px solid var(--border);
-            border-radius: 13px;
-            padding: 15px;
-            margin-bottom: 15px;
+          flex-direction: column;
+          align-items: stretch;
+          gap: 9px;
+          padding: 12px;
+          margin-bottom: 13px;
         }
 
         .projects-toolbar input,
-        .projects-toolbar select {
-            height: 45px;
-            border: 1px solid var(--border);
-            border-radius: 9px;
-            padding: 0 12px;
-            background: white;
-            color: #263746;
-            font-size: 12px;
-            outline: none;
-        }
-
-        .projects-toolbar input:focus,
-        .projects-toolbar select:focus {
-            border-color: var(--green);
+        .projects-toolbar select,
+        .projects-toolbar button {
+          width: 100%;
+          min-width: 0;
+          height: 44px;
+          flex: none;
+          font-size: 12px;
         }
 
         .search-box {
-            flex: 1;
-            min-width: 180px;
-        }
-
-        .refresh-projects {
-            height: 45px;
-            padding: 0 16px;
-            border: 1px solid var(--border);
-            border-radius: 9px;
-            background: white;
-            color: var(--navy);
-            font-size: 12px;
-            white-space: nowrap;
-        }
-
-        .import-button {
-            background: var(--green);
-            color: white;
-            border: none;
-            border-radius: 9px;
-            padding: 12px 18px;
-            height: 45px;
-            font-size: 12px;
-            white-space: nowrap;
-            transition: .2s;
-        }
-
-        .import-button:hover {
-            background: #0D8060;
-        }
-
-        /* Projects table */
-
-        .projects-table-section {
-            background: white;
-            border: 1px solid var(--border);
-            border-radius: 13px;
-            overflow: hidden;
-            box-shadow: 0 2px 8px rgba(20,40,60,.025);
-        }
-
-        .table-responsive {
-            width: 100%;
-            overflow-x: auto;
-            -webkit-overflow-scrolling: touch;
+          min-width: 0;
         }
 
         .projects-table {
-            width: 100%;
-            border-collapse: collapse;
-            white-space: nowrap;
-            font-size: 12px;
+          min-width: 850px;
         }
 
-        .projects-table th {
-            background: #F0F3F7;
-            color: #42546A;
-            padding: 15px 12px;
-            font-weight: 700;
-            text-align: center;
-        }
-
+        .projects-table th,
         .projects-table td {
-            padding: 15px 12px;
-            border-bottom: 1px solid var(--border);
-            text-align: center;
-        }
-
-        .projects-table tbody tr:last-child td {
-            border-bottom: none;
-        }
-
-        .project-name {
-            font-weight: 700;
-            color: var(--navy);
-        }
-
-        .project-name a {
-            color: inherit;
-            text-decoration: none;
-        }
-
-        .project-name a:hover {
-            color: var(--green);
-        }
-
-        .amount {
-            font-weight: 700;
-        }
-
-        .positive {
-            color: var(--green);
-        }
-
-        .negative {
-            color: #D9534F;
-        }
-
-        .project-status,
-        .status {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            padding: 6px 11px;
-            border-radius: 20px;
-            font-size: 10px;
-            font-weight: 700;
-        }
-
-        .project-status.profitable,
-        .status.profitable {
-            background: #E5F6EF;
-            color: #119B75;
-        }
-
-        .project-status.loss {
-            background: #FCEAEA;
-            color: #D9534F;
-        }
-
-        .project-status.neutral,
-        .status.neutral {
-            background: #EEF2F7;
-            color: #64748B;
+          padding: 13px 10px;
+          font-size: 11px;
         }
 
         .projects-pagination {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding: 15px;
-            color: var(--muted);
-            font-size: 11px;
-            border-top: 1px solid var(--border);
+          flex-direction: column;
+          align-items: flex-start;
+          gap: 8px;
+          padding: 13px;
+          font-size: 10px;
         }
-
-        .empty-state,
-        .loading-state {
-            text-align: center;
-            padding: 40px 15px;
-            color: var(--muted);
-        }
-
-        /* Import modal */
 
         .import-modal {
-            display: none;
-            position: fixed;
-            inset: 0;
-            z-index: 1100;
-            background: rgba(25,39,50,.55);
-            align-items: center;
-            justify-content: center;
-            padding: 20px;
-        }
-
-        .import-modal.active {
-            display: flex;
+          padding: 12px;
+          overflow-y: auto;
         }
 
         .import-card {
-            background: white;
-            width: 100%;
-            max-width: 480px;
-            border-radius: 16px;
-            padding: 28px;
-            position: relative;
-            box-shadow: 0 15px 50px rgba(0,0,0,.15);
+          width: 100%;
+          max-width: 450px;
+          max-height: 90dvh;
+          overflow-y: auto;
+          padding: 23px 16px;
+          border-radius: 13px;
         }
 
         .import-card h2 {
-            font-size: 19px;
-            margin: 0 0 8px;
+          font-size: 17px;
         }
 
         .import-description {
-            color: var(--muted);
-            font-size: 12px;
-            line-height: 2;
-            margin-bottom: 22px;
-        }
-
-        .close-button {
-            position: absolute;
-            left: 18px;
-            top: 15px;
-            border: none;
-            background: #F1F4F6;
-            color: #64748B;
-            width: 32px;
-            height: 32px;
-            border-radius: 8px;
-            font-size: 21px;
+          font-size: 11px;
         }
 
         .upload-area {
-            border: 2px dashed #C9D8D1;
-            background: #F8FBF9;
-            border-radius: 12px;
-            padding: 28px 15px;
-            text-align: center;
-            margin-bottom: 18px;
-        }
-
-        .upload-area input {
-            display: none;
-        }
-
-        .upload-area label {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 10px;
-            cursor: pointer;
-        }
-
-        .upload-icon {
-            font-size: 36px;
-        }
-
-        .upload-area strong {
-            font-size: 13px;
-        }
-
-        .upload-area small {
-            color: var(--muted);
-            font-size: 11px;
+          padding: 22px 12px;
         }
 
         .submit-import {
-            width: 100%;
-            padding: 13px;
-            background: var(--green);
-            color: white;
-            border: none;
-            border-radius: 9px;
-            font-size: 13px;
+          min-height: 45px;
+        }
+      }
+
+      @media (max-width: 520px) {
+        .projects-main {
+          padding: 12px 10px;
         }
 
-        .submit-import:disabled {
-            opacity: .6;
-            cursor: wait;
+        .topbar-user {
+          font-size: 10px;
         }
 
-        .import-result {
-            margin: 15px 0;
-            font-size: 12px;
-            line-height: 2;
-            max-height: 180px;
-            overflow-y: auto;
+        .projects-header h1 {
+          font-size: 17px;
         }
 
-        .success-result {
-            background: #E8F7F0;
-            color: #16845B;
-            padding: 12px;
-            border-radius: 9px;
+        .project-stat-card {
+          padding: 11px;
         }
 
-        .error-result {
-            background: #FCEAEA;
-            color: #D9534F;
-            padding: 12px;
-            border-radius: 9px;
+        .project-stat-card span {
+          font-size: 10px;
         }
 
-        .error-list {
-            color: #D9534F;
-            margin-top: 10px;
+        .project-stat-card strong {
+          font-size: 17px;
+        }
+      }
+
+      @media (max-width: 360px) {
+        .project-stats {
+          grid-template-columns: 1fr;
         }
 
-        /* Tablet */
-
-        @media (max-width: 1100px) {
-            .project-stats {
-                grid-template-columns: repeat(2, minmax(0, 1fr));
-            }
-
-            .projects-toolbar {
-                flex-wrap: wrap;
-            }
+        .topbar-title {
+          font-size: 14px;
         }
 
-        /* Mobile */
-
-        @media (max-width: 800px) {
-
-            .projects-sidebar {
-                position: fixed;
-                top: 0;
-                right: 0;
-                bottom: 0;
-                width: 270px;
-                max-width: 85vw;
-                z-index: 1002;
-                padding: 22px 15px;
-                overflow-y: auto;
-                transform: translateX(110%);
-                transition: transform .25s ease;
-                box-shadow: -8px 0 30px rgba(0,0,0,.15);
-            }
-
-            .projects-sidebar.is-open {
-                transform: translateX(0);
-            }
-
-            .projects-brand h2 {
-                font-size: 22px;
-            }
-
-            .projects-sidebar .sidebar-menu a {
-                text-align: right;
-                font-size: 13px;
-                padding: 14px 12px;
-            }
-
-            .mobile-menu-button {
-                display: inline-flex;
-                align-items: center;
-                justify-content: center;
-            }
-
-            .mobile-menu-overlay {
-                display: block;
-                position: fixed;
-                inset: 0;
-                background: rgba(12,25,40,.45);
-                z-index: 1001;
-                opacity: 0;
-                visibility: hidden;
-                transition: .2s;
-            }
-
-            .mobile-menu-overlay.is-visible {
-                opacity: 1;
-                visibility: visible;
-            }
-
-            .projects-main {
-                width: 100%;
-                padding: 15px 12px;
-            }
-
-            .projects-topbar {
-                margin-bottom: 16px;
-            }
-
-            .topbar-title {
-                font-size: 16px;
-                gap: 8px;
-            }
-
-            .projects-header {
-                margin-bottom: 17px;
-            }
-
-            .projects-header h1 {
-                font-size: 18px;
-            }
-
-            .projects-header p {
-                font-size: 11px;
-                line-height: 1.8;
-            }
-
-            .project-stats {
-                grid-template-columns: repeat(2, minmax(0, 1fr));
-                gap: 9px;
-                margin-bottom: 15px;
-            }
-
-            .project-stat-card {
-                min-height: 105px;
-                padding: 13px;
-                border-radius: 10px;
-            }
-
-            .project-stat-card span {
-                font-size: 11px;
-            }
-
-            .project-stat-card strong {
-                font-size: 20px;
-            }
-
-            .projects-toolbar {
-                flex-direction: column;
-                align-items: stretch;
-                gap: 9px;
-                padding: 12px;
-                margin-bottom: 13px;
-            }
-
-            .projects-toolbar input,
-            .projects-toolbar select,
-            .projects-toolbar button {
-                width: 100%;
-                min-width: 0;
-                height: 44px;
-                flex: none;
-                font-size: 12px;
-            }
-
-            .search-box {
-                min-width: 0;
-            }
-
-            .projects-table {
-                min-width: 850px;
-            }
-
-            .projects-table th,
-            .projects-table td {
-                padding: 13px 10px;
-                font-size: 11px;
-            }
-
-            .projects-pagination {
-                flex-direction: column;
-                align-items: flex-start;
-                gap: 8px;
-                padding: 13px;
-                font-size: 10px;
-            }
-
-            .import-modal {
-                padding: 12px;
-                overflow-y: auto;
-            }
-
-            .import-card {
-                width: 100%;
-                max-width: 450px;
-                max-height: 90dvh;
-                overflow-y: auto;
-                padding: 23px 16px;
-                border-radius: 13px;
-            }
-
-            .import-card h2 {
-                font-size: 17px;
-            }
-
-            .import-description {
-                font-size: 11px;
-            }
-
-            .upload-area {
-                padding: 22px 12px;
-            }
-
-            .submit-import {
-                min-height: 45px;
-            }
+        .mobile-menu-button {
+          width: 38px;
+          height: 38px;
         }
-
-        @media (max-width: 520px) {
-            .projects-main {
-                padding: 12px 10px;
-            }
-
-            .topbar-user {
-                font-size: 10px;
-            }
-
-            .projects-header h1 {
-                font-size: 17px;
-            }
-
-            .project-stat-card {
-                padding: 11px;
-            }
-
-            .project-stat-card span {
-                font-size: 10px;
-            }
-
-            .project-stat-card strong {
-                font-size: 17px;
-            }
-        }
-
-        @media (max-width: 360px) {
-            .project-stats {
-                grid-template-columns: 1fr;
-            }
-
-            .topbar-title {
-                font-size: 14px;
-            }
-
-            .mobile-menu-button {
-                width: 38px;
-                height: 38px;
-            }
-        }
+      }
     </style>
-</head>
+  </head>
 
-<body>
+  <body>
+    <div class="projects-layout">
+      <!-- Sidebar -->
 
-<div class="projects-layout">
-
-    <!-- Sidebar -->
-
-    <aside class="projects-sidebar" id="projectsSidebar">
-
+      <aside class="projects-sidebar" id="projectsSidebar">
         <div class="projects-brand">
-            <div class="brand">
-            <img src="/static/images/logo.png" alt="KCE Logo">
-        </div>
+          <div class="brand">
+            <img src="/static/images/logo.png" alt="KCE Logo" />
+          </div>
         </div>
 
         <nav class="sidebar-menu">
+          <a href="/">
+            <svg viewBox="0 0 24 24">
+              <rect x="3" y="3" width="7" height="7" rx="1" />
+              <rect x="14" y="3" width="7" height="7" rx="1" />
+              <rect x="14" y="14" width="7" height="7" rx="1" />
+              <rect x="3" y="14" width="7" height="7" rx="1" />
+            </svg>
+            <span>داشبورد</span>
+          </a>
 
-            <a href="/">
-                <svg viewBox="0 0 24 24">
-                    <rect x="3" y="3" width="7" height="7" rx="1"/>
-                    <rect x="14" y="3" width="7" height="7" rx="1"/>
-                    <rect x="14" y="14" width="7" height="7" rx="1"/>
-                    <rect x="3" y="14" width="7" height="7" rx="1"/>
-                </svg>
-                <span>داشبورد</span>
-            </a>
-
-            <a href="/projects" class="active">
-                <svg viewBox="0 0 24 24">
-                    <path d="M3 7a2 2 0 0 1 2-2h5l2 2h7a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
-                </svg>
-                <span>لیست پروژه‌ها</span>
-            </a>
-
+          <a href="/projects" class="active">
+            <svg viewBox="0 0 24 24">
+              <path
+                d="M3 7a2 2 0 0 1 2-2h5l2 2h7a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"
+              />
+            </svg>
+            <span>لیست پروژه‌ها</span>
+          </a>
         </nav>
 
         <div class="sidebar-note">
-            مدیریت هوشمند
-            <br>
-            موفقیت پایدار
+          مدیریت هوشمند
+          <br />
+          موفقیت پایدار
         </div>
+      </aside>
 
-    </aside>
+      <!-- Mobile overlay -->
 
-    <!-- Mobile overlay -->
-
-    <div
+      <div
         class="mobile-menu-overlay"
         id="mobileMenuOverlay"
-        onclick="closeMobileMenu()">
-    </div>
+        onclick="closeMobileMenu()"
+      ></div>
 
-    <!-- Main -->
+      <!-- Main -->
 
-    <main class="projects-main">
-
+      <main class="projects-main">
         <!-- Topbar -->
 
         <header class="projects-topbar">
+          <div style="display: flex; align-items: center; gap: 10px">
+            <button
+              class="mobile-menu-button"
+              id="mobileMenuButton"
+              onclick="toggleMobileMenu()"
+              aria-label="باز کردن منو"
+              aria-expanded="false"
+            >
+              ☰
+            </button>
 
-            <div style="display:flex;align-items:center;gap:10px;">
+            <div class="topbar-title">مدیریت پروژه‌ها</div>
+          </div>
 
-                <button
-                    class="mobile-menu-button"
-                    id="mobileMenuButton"
-                    onclick="toggleMobileMenu()"
-                    aria-label="باز کردن منو"
-                    aria-expanded="false">
-                    ☰
-                </button>
-
-                <div class="topbar-title">
-                    
-                    مدیریت پروژه‌ها
-                </div>
-
-            </div>
-
-            <div class="topbar-user">مدیر سیستم</div>
-
+          <div class="topbar-user">مدیر سیستم</div>
         </header>
-
 
         <!-- Statistics -->
 
         <section class="project-stats">
+          <div class="project-stat-card">
+            <span>کل پروژه‌ها</span>
+            <strong id="totalProjects">۰</strong>
+          </div>
 
-            <div class="project-stat-card">
-                <span>کل پروژه‌ها</span>
-                <strong id="totalProjects">۰</strong>
-            </div>
+          <div class="project-stat-card">
+            <span>پروژه‌های سودده</span>
+            <strong id="profitableProjects">۰</strong>
+          </div>
 
-            <div class="project-stat-card">
-                <span>پروژه‌های سودده</span>
-                <strong id="profitableProjects">۰</strong>
-            </div>
+          <div class="project-stat-card">
+            <span>پروژه‌های زیان‌ده</span>
+            <strong id="lossProjects">۰</strong>
+          </div>
 
-            <div class="project-stat-card">
-                <span>پروژه‌های زیان‌ده</span>
-                <strong id="lossProjects">۰</strong>
-            </div>
-
-            <div class="project-stat-card">
-                <span>پروژه‌های متعادل</span>
-                <strong id="neutralProjects">۰</strong>
-            </div>
-
+          <div class="project-stat-card">
+            <span>پروژه‌های متعادل</span>
+            <strong id="neutralProjects">۰</strong>
+          </div>
         </section>
 
         <!-- Toolbar -->
 
         <section class="projects-toolbar">
+          <input
+            type="text"
+            id="projectSearch"
+            class="search-box"
+            placeholder="جستجوی نام پروژه..."
+          />
 
-            <input
-                type="text"
-                id="projectSearch"
-                class="search-box"
-                placeholder="جستجوی نام پروژه..."
-            >
+          <select id="statusFilter">
+            <option value="all">تمام وضعیت‌ها</option>
+            <option value="profitable">سودده</option>
+            <option value="loss">زیان‌ده</option>
+            <option value="neutral">متعادل</option>
+          </select>
 
-            <select id="statusFilter">
-                <option value="all">تمام وضعیت‌ها</option>
-                <option value="profitable">سودده</option>
-                <option value="loss">زیان‌ده</option>
-                <option value="neutral">متعادل</option>
-            </select>
+          <button
+            class="refresh-projects"
+            onclick="loadProjects()"
+            type="button"
+          >
+            ↻ بروزرسانی
+          </button>
 
-            <button
-                class="refresh-projects"
-                onclick="loadProjects()"
-                type="button">
-                ↻ بروزرسانی
-            </button>
-
-            <button
-                class="import-button"
-                onclick="openImportModal()"
-                type="button">
-                ＋ ورود اطلاعات از اکسل
-            </button>
-
+          <button
+            class="import-button"
+            onclick="openImportModal()"
+            type="button"
+          >
+            ＋ ورود اطلاعات از اکسل
+          </button>
         </section>
 
         <!-- Projects table -->
 
         <section class="projects-table-section">
+          <div class="table-responsive">
+            <table class="projects-table">
+              <thead>
+                <tr>
+                  <th>ردیف</th>
+                  <th>نام پروژه</th>
+                  <th>مجموع دریافتی</th>
+                  <th>مجموع هزینه‌ها</th>
+                  <th>سود / زیان</th>
+                  <th>وضعیت مالی</th>
+                  <th>وضعیت پروژه</th>
+                </tr>
+              </thead>
 
-            <div class="table-responsive">
+              <tbody id="projectsTableBody">
+                <tr>
+                  <td colspan="7">
+                    <div class="loading-state">در حال دریافت اطلاعات...</div>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
 
-                <table class="projects-table">
-
-                    <thead>
-                        <tr>
-                            <th>ردیف</th>
-                            <th>نام پروژه</th>
-                            <th>مجموع دریافتی</th>
-                            <th>مجموع هزینه‌ها</th>
-                            <th>سود / زیان</th>
-                            <th>وضعیت مالی</th>
-                            <th>وضعیت پروژه</th>
-                        </tr>
-                    </thead>
-
-                    <tbody id="projectsTableBody">
-                        <tr>
-                            <td colspan="7">
-                                <div class="loading-state">
-                                    در حال دریافت اطلاعات...
-                                </div>
-                            </td>
-                        </tr>
-                    </tbody>
-
-                </table>
-
-            </div>
-
-            <div class="projects-pagination">
-                <span id="projectsCount">۰ پروژه</span>
-                <span>واحد مبالغ: واحد پول ثابت سیستم</span>
-            </div>
-
+          <div class="projects-pagination">
+            <span id="projectsCount">۰ پروژه</span>
+            <span>واحد مبالغ: واحد پول ثابت سیستم</span>
+          </div>
         </section>
+      </main>
+    </div>
 
-    </main>
+    <!-- Excel import modal -->
 
-</div>
-
-<!-- Excel import modal -->
-
-<div class="import-modal" id="importModal">
-
-    <div class="import-card">
-
+    <div class="import-modal" id="importModal">
+      <div class="import-card">
         <button
-            class="close-button"
-            onclick="closeImportModal()"
-            type="button"
-            aria-label="بستن">
-            ×
+          class="close-button"
+          onclick="closeImportModal()"
+          type="button"
+          aria-label="بستن"
+        >
+          ×
         </button>
 
         <h2>ورود اطلاعات از اکسل</h2>
 
         <p class="import-description">
-            فایل اکسل تراکنش‌های KCE را انتخاب کنید.
-            پروژه‌های جدید به‌صورت خودکار شناسایی و ایجاد می‌شوند.
+          فایل اکسل تراکنش‌های KCE را انتخاب کنید. پروژه‌های جدید به‌صورت خودکار
+          شناسایی و ایجاد می‌شوند.
         </p>
 
         <div class="upload-area">
+          <input type="file" id="excelFile" accept=".xlsx" />
 
-            <input
-                type="file"
-                id="excelFile"
-                accept=".xlsx"
-            >
-
-            <label for="excelFile">
-                <span class="upload-icon">📁</span>
-                <strong>برای انتخاب فایل کلیک کنید</strong>
-                <small id="fileName">فرمت مجاز XLSX</small>
-            </label>
-
+          <label for="excelFile">
+            <span class="upload-icon">📁</span>
+            <strong>برای انتخاب فایل کلیک کنید</strong>
+            <small id="fileName">فرمت مجاز XLSX</small>
+          </label>
         </div>
 
         <div id="importResult" class="import-result"></div>
 
         <button
-            class="submit-import"
-            id="submitImport"
-            onclick="uploadExcel()"
-            type="button">
-            شروع ورود اطلاعات
+          class="submit-import"
+          id="submitImport"
+          onclick="uploadExcel()"
+          type="button"
+        >
+          شروع ورود اطلاعات
         </button>
-
+      </div>
     </div>
 
-</div>
+    <script>
+      let allProjects = [];
 
-<script>
+      /* Mobile menu */
 
-let allProjects = [];
+      const sidebar = document.getElementById("projectsSidebar");
+      const menuOverlay = document.getElementById("mobileMenuOverlay");
+      const menuButton = document.getElementById("mobileMenuButton");
 
-/* Mobile menu */
+      function toggleMobileMenu() {
+        const isOpen = sidebar.classList.contains("is-open");
 
-const sidebar = document.getElementById("projectsSidebar");
-const menuOverlay = document.getElementById("mobileMenuOverlay");
-const menuButton = document.getElementById("mobileMenuButton");
+        if (isOpen) {
+          closeMobileMenu();
+        } else {
+          openMobileMenu();
+        }
+      }
 
-function toggleMobileMenu() {
-    const isOpen = sidebar.classList.contains("is-open");
+      function openMobileMenu() {
+        sidebar.classList.add("is-open");
+        menuOverlay.classList.add("is-visible");
 
-    if (isOpen) {
-        closeMobileMenu();
-    } else {
-        openMobileMenu();
-    }
-}
+        menuButton.textContent = "×";
+        menuButton.setAttribute("aria-expanded", "true");
+        menuButton.setAttribute("aria-label", "بستن منو");
 
-function openMobileMenu() {
-    sidebar.classList.add("is-open");
-    menuOverlay.classList.add("is-visible");
+        document.body.style.overflow = "hidden";
+      }
 
-    menuButton.textContent = "×";
-    menuButton.setAttribute("aria-expanded", "true");
-    menuButton.setAttribute("aria-label", "بستن منو");
+      function closeMobileMenu() {
+        sidebar.classList.remove("is-open");
+        menuOverlay.classList.remove("is-visible");
 
-    document.body.style.overflow = "hidden";
-}
+        menuButton.textContent = "☰";
+        menuButton.setAttribute("aria-expanded", "false");
+        menuButton.setAttribute("aria-label", "باز کردن منو");
 
-function closeMobileMenu() {
-    sidebar.classList.remove("is-open");
-    menuOverlay.classList.remove("is-visible");
+        document.body.style.overflow = "";
+      }
 
-    menuButton.textContent = "☰";
-    menuButton.setAttribute("aria-expanded", "false");
-    menuButton.setAttribute("aria-label", "باز کردن منو");
+      window.addEventListener("resize", function () {
+        if (window.innerWidth > 800) {
+          closeMobileMenu();
+        }
+      });
 
-    document.body.style.overflow = "";
-}
+      document.addEventListener("keydown", function (event) {
+        if (event.key === "Escape") {
+          closeMobileMenu();
+          closeImportModal();
+        }
+      });
 
-window.addEventListener("resize", function() {
-    if (window.innerWidth > 800) {
-        closeMobileMenu();
-    }
-});
+      /* Helpers */
 
-document.addEventListener("keydown", function(event) {
-    if (event.key === "Escape") {
-        closeMobileMenu();
-        closeImportModal();
-    }
-});
+      function toPersianNumber(value) {
+        return Number(value || 0).toLocaleString("fa-IR");
+      }
 
-/* Helpers */
+      function escapeHtml(value) {
+        return String(value ?? "").replace(
+          /[&<>"']/g,
+          (char) =>
+            ({
+              "&": "&amp;",
+              "<": "&lt;",
+              ">": "&gt;",
+              '"': "&quot;",
+              "'": "&#039;",
+            })[char],
+        );
+      }
 
-function toPersianNumber(value) {
-    return Number(value || 0).toLocaleString("fa-IR");
-}
+      /* Excel modal */
 
-function escapeHtml(value) {
-    return String(value ?? "").replace(/[&<>"']/g, char => ({
-        "&": "&amp;",
-        "<": "&lt;",
-        ">": "&gt;",
-        '"': "&quot;",
-        "'": "&#039;"
-    })[char]);
-}
+      function openImportModal() {
+        document.getElementById("importModal").classList.add("active");
+      }
 
-/* Excel modal */
+      function closeImportModal() {
+        document.getElementById("importModal").classList.remove("active");
+      }
 
-function openImportModal() {
-    document.getElementById("importModal").classList.add("active");
-}
+      document
+        .getElementById("excelFile")
+        .addEventListener("change", function () {
+          const file = this.files[0];
 
-function closeImportModal() {
-    document.getElementById("importModal").classList.remove("active");
-}
+          document.getElementById("fileName").textContent = file
+            ? file.name
+            : "فرمت مجاز XLSX";
 
-document.getElementById("excelFile").addEventListener("change", function() {
+          document.getElementById("importResult").innerHTML = "";
+        });
 
-    const file = this.files[0];
+      async function uploadExcel() {
+        const fileInput = document.getElementById("excelFile");
+        const result = document.getElementById("importResult");
+        const button = document.getElementById("submitImport");
 
-    document.getElementById("fileName").textContent =
-        file ? file.name : "فرمت مجاز XLSX";
-
-    document.getElementById("importResult").innerHTML = "";
-
-});
-
-async function uploadExcel() {
-
-    const fileInput = document.getElementById("excelFile");
-    const result = document.getElementById("importResult");
-    const button = document.getElementById("submitImport");
-
-    if (!fileInput.files.length) {
-
-        result.innerHTML = `
+        if (!fileInput.files.length) {
+          result.innerHTML = `
             <div class="error-result">
                 لطفاً ابتدا فایل اکسل را انتخاب کنید.
             </div>
         `;
 
-        return;
-    }
+          return;
+        }
 
-    const file = fileInput.files[0];
+        const file = fileInput.files[0];
 
-    if (!file.name.toLowerCase().endsWith(".xlsx")) {
-
-        result.innerHTML = `
+        if (!file.name.toLowerCase().endsWith(".xlsx")) {
+          result.innerHTML = `
             <div class="error-result">
                 فقط فایل با فرمت XLSX مجاز است.
             </div>
         `;
 
-        return;
-    }
-
-    const formData = new FormData();
-    formData.append("file", file);
-
-    button.disabled = true;
-    button.textContent = "در حال پردازش...";
-
-    result.textContent = "لطفاً منتظر بمانید...";
-
-    try {
-
-        const response = await fetch("/api/import/excel", {
-            method: "POST",
-            body: formData
-        });
-
-        const data = await response.json();
-
-        if (!response.ok) {
-            throw new Error(data.detail || "خطا در ورود اطلاعات");
+          return;
         }
 
-        const errors = Array.isArray(data.errors) ? data.errors : [];
+        const formData = new FormData();
+        formData.append("file", file);
 
-        result.innerHTML = `
+        button.disabled = true;
+        button.textContent = "در حال پردازش...";
+
+        result.textContent = "لطفاً منتظر بمانید...";
+
+        try {
+          const response = await fetch("/api/import/excel", {
+            method: "POST",
+            body: formData,
+          });
+
+          const data = await response.json();
+
+          if (!response.ok) {
+            throw new Error(data.detail || "خطا در ورود اطلاعات");
+          }
+
+          const errors = Array.isArray(data.errors) ? data.errors : [];
+
+          result.innerHTML = `
             <div class="success-result">
 
                 <strong>ورود اطلاعات انجام شد.</strong>
@@ -1158,50 +1063,45 @@ async function uploadExcel() {
             </div>
         `;
 
-        if (errors.length) {
-
+          if (errors.length) {
             result.innerHTML += `
                 <div class="error-list">
                     <strong>خطاهای فایل:</strong>
 
-                    ${errors.map(error => `
+                    ${errors
+                      .map(
+                        (error) => `
                         <p>
                             ردیف ${toPersianNumber(error.row)}:
                             ${escapeHtml(error.message)}
                         </p>
-                    `).join("")}
+                    `,
+                      )
+                      .join("")}
 
                 </div>
             `;
+          }
 
-        }
-
-        await loadProjects();
-
-    } catch (error) {
-
-        result.innerHTML = `
+          await loadProjects();
+        } catch (error) {
+          result.innerHTML = `
             <div class="error-result">
                 ${escapeHtml(error.message)}
             </div>
         `;
+        } finally {
+          button.disabled = false;
+          button.textContent = "شروع ورود اطلاعات";
+        }
+      }
 
-    } finally {
+      /* Projects */
 
-        button.disabled = false;
-        button.textContent = "شروع ورود اطلاعات";
+      async function loadProjects() {
+        const tbody = document.getElementById("projectsTableBody");
 
-    }
-
-}
-
-/* Projects */
-
-async function loadProjects() {
-
-    const tbody = document.getElementById("projectsTableBody");
-
-    tbody.innerHTML = `
+        tbody.innerHTML = `
         <tr>
             <td colspan="7">
                 <div class="loading-state">
@@ -1211,22 +1111,19 @@ async function loadProjects() {
         </tr>
     `;
 
-    try {
+        try {
+          const response = await fetch("/api/projects/");
 
-        const response = await fetch("/api/projects/");
-
-        if (!response.ok) {
+          if (!response.ok) {
             throw new Error("خطا در دریافت پروژه‌ها");
-        }
+          }
 
-        allProjects = await response.json();
+          allProjects = await response.json();
 
-        updateStatistics();
-        renderProjects();
-
-    } catch (error) {
-
-        tbody.innerHTML = `
+          updateStatistics();
+          renderProjects();
+        } catch (error) {
+          tbody.innerHTML = `
             <tr>
                 <td colspan="7">
                     <div class="empty-state">
@@ -1235,61 +1132,56 @@ async function loadProjects() {
                 </td>
             </tr>
         `;
+        }
+      }
 
-    }
-
-}
-
-function updateStatistics() {
-
-    document.getElementById("totalProjects").textContent =
-        toPersianNumber(allProjects.length);
-
-    document.getElementById("profitableProjects").textContent =
-        toPersianNumber(
-            allProjects.filter(p => p.financial_status === "profitable").length
+      function updateStatistics() {
+        document.getElementById("totalProjects").textContent = toPersianNumber(
+          allProjects.length,
         );
 
-    document.getElementById("lossProjects").textContent =
-        toPersianNumber(
-            allProjects.filter(p => p.financial_status === "loss").length
+        document.getElementById("profitableProjects").textContent =
+          toPersianNumber(
+            allProjects.filter((p) => p.financial_status === "profitable")
+              .length,
+          );
+
+        document.getElementById("lossProjects").textContent = toPersianNumber(
+          allProjects.filter((p) => p.financial_status === "loss").length,
         );
 
-    document.getElementById("neutralProjects").textContent =
-        toPersianNumber(
-            allProjects.filter(p => p.financial_status === "neutral").length
-        );
+        document.getElementById("neutralProjects").textContent =
+          toPersianNumber(
+            allProjects.filter((p) => p.financial_status === "neutral").length,
+          );
 
-    document.getElementById("projectsCount").textContent =
-        `${toPersianNumber(allProjects.length)} پروژه`;
+        document.getElementById("projectsCount").textContent =
+          `${toPersianNumber(allProjects.length)} پروژه`;
+      }
 
-}
+      function renderProjects() {
+        const tbody = document.getElementById("projectsTableBody");
 
-function renderProjects() {
+        const search = document
+          .getElementById("projectSearch")
+          .value.trim()
+          .toLowerCase();
 
-    const tbody = document.getElementById("projectsTableBody");
+        const filter = document.getElementById("statusFilter").value;
 
-    const search = document.getElementById("projectSearch")
-        .value.trim().toLowerCase();
-
-    const filter = document.getElementById("statusFilter").value;
-
-    const filtered = allProjects.filter(project => {
-
-        const matchesSearch = String(project.name || "")
+        const filtered = allProjects.filter((project) => {
+          const matchesSearch = String(project.name || "")
             .toLowerCase()
             .includes(search);
 
-        const matchesStatus = filter === "all" ||
-            project.financial_status === filter;
+          const matchesStatus =
+            filter === "all" || project.financial_status === filter;
 
-        return matchesSearch && matchesStatus;
+          return matchesSearch && matchesStatus;
+        });
 
-    });
-
-    if (!filtered.length) {
-
-        tbody.innerHTML = `
+        if (!filtered.length) {
+          tbody.innerHTML = `
             <tr>
                 <td colspan="7">
                     <div class="empty-state">
@@ -1299,31 +1191,30 @@ function renderProjects() {
             </tr>
         `;
 
-        return;
+          return;
+        }
 
-    }
+        tbody.innerHTML = filtered
+          .map((project, index) => {
+            const statusLabels = {
+              profitable: "سودده",
+              loss: "زیان‌ده",
+              neutral: "متعادل",
+            };
 
-    tbody.innerHTML = filtered.map((project, index) => {
+            const profitClass =
+              project.profit > 0
+                ? "positive"
+                : project.profit < 0
+                  ? "negative"
+                  : "";
 
-        const statusLabels = {
-            profitable: "سودده",
-            loss: "زیان‌ده",
-            neutral: "متعادل"
-        };
+            const statusClass = project.financial_status || "neutral";
 
-        const profitClass = project.profit > 0
-            ? "positive"
-            : project.profit < 0
-                ? "negative"
-                : "";
+            const projectStatus =
+              project.status === "active" ? "فعال" : "غیرفعال";
 
-        const statusClass = project.financial_status || "neutral";
-
-        const projectStatus = project.status === "active"
-            ? "فعال"
-            : "غیرفعال";
-
-        return `
+            return `
             <tr>
 
                 <td>${toPersianNumber(index + 1)}</td>
@@ -1360,41 +1251,33 @@ function renderProjects() {
 
             </tr>
         `;
+          })
+          .join("");
+      }
 
-    }).join("");
+      /* Search and filter */
 
-}
+      document
+        .getElementById("projectSearch")
+        .addEventListener("input", renderProjects);
 
-/* Search and filter */
+      document
+        .getElementById("statusFilter")
+        .addEventListener("change", renderProjects);
 
-document.getElementById("projectSearch").addEventListener(
-    "input",
-    renderProjects
-);
+      /* Modal interactions */
 
-document.getElementById("statusFilter").addEventListener(
-    "change",
-    renderProjects
-);
-
-/* Modal interactions */
-
-document.getElementById("importModal").addEventListener(
-    "click",
-    function(event) {
-
-        if (event.target === this) {
+      document
+        .getElementById("importModal")
+        .addEventListener("click", function (event) {
+          if (event.target === this) {
             closeImportModal();
-        }
+          }
+        });
 
-    }
-);
+      /* Initial load */
 
-/* Initial load */
-
-loadProjects();
-
-</script>
-
-</body>
+      loadProjects();
+    </script>
+  </body>
 </html>

@@ -1,1544 +1,1483 @@
-
-<!DOCTYPE html>
+<!doctype html>
 <html lang="fa" dir="rtl">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>جزئیات پروژه | KCE</title>
-    <link rel="stylesheet" href="/static/css/style.css">
+    <link rel="stylesheet" href="/static/css/style.css" />
 
     <style>
-        :root {
-            --navy: #172F49;
-            --green: #119B75;
-            --blue: #287AC7;
-            --bg: #F3F6FA;
-            --muted: #718096;
-            --border: #E5EAF0;
-        }
+      body {
+        margin: 0;
+        background: var(--bg);
+        font-family: Vazirmatn, sans-serif;
+        color: #263746;
+      }
 
-        * { box-sizing: border-box; }
+      .detail-layout {
+        min-height: 100vh;
+        display: flex;
+      }
 
-        body {
-            margin: 0;
-            background: var(--bg);
-            font-family: Vazirmatn, sans-serif;
-            color: #263746;
-        }
+      /* Sidebar */
 
-        button, input, select {
-            font-family: inherit;
-        }
+      .detail-sidebar {
+        width: 230px;
+        flex-shrink: 0;
+        background: var(--navy);
+        color: white;
+        padding: 24px 15px;
+        display: flex;
+        flex-direction: column;
+      }
 
-        button { cursor: pointer; }
+      .detail-brand {
+        text-align: center;
+        padding: 5px 0 35px;
+      }
 
-        .detail-layout {
-            min-height: 100vh;
-            display: flex;
-        }
+      .detail-brand-icon {
+        font-size: 42px;
+        color: #12c69a;
+      }
 
-        /* Sidebar */
+      .detail-brand h2 {
+        font-size: 22px;
+        margin: 4px 0;
+      }
 
-        .detail-sidebar {
-            width: 230px;
-            flex-shrink: 0;
-            background: var(--navy);
-            color: white;
-            padding: 24px 15px;
-            display: flex;
-            flex-direction: column;
-        }
+      .detail-brand p {
+        font-size: 10px;
+        color: #afc1d3;
+      }
 
-        .detail-brand {
-            text-align: center;
-            padding: 5px 0 35px;
-        }
+      .detail-menu {
+        display: flex;
+        flex-direction: column;
+        gap: 9px;
+      }
 
-        .detail-brand-icon {
-            font-size: 42px;
-            color: #12C69A;
-        }
+      .detail-menu a {
+        text-decoration: none;
+        color: #d8e3ef;
+        padding: 14px 12px;
+        border-radius: 10px;
+        font-size: 13px;
+        transition: 0.2s;
+      }
 
-        .detail-brand h2 {
-            font-size: 22px;
-            margin: 4px 0;
-        }
+      .detail-menu a:hover,
+      .detail-menu a.active {
+        background: var(--green);
+        color: white;
+      }
 
-        .detail-brand p {
-            font-size: 10px;
-            color: #AFC1D3;
-        }
+      .detail-main {
+        flex: 1;
+        min-width: 0;
+        padding: 22px 26px;
+      }
 
-        .detail-menu {
-            display: flex;
-            flex-direction: column;
-            gap: 9px;
-        }
+      /* Topbar */
 
-        .detail-menu a {
-            text-decoration: none;
-            color: #D8E3EF;
-            padding: 14px 12px;
-            border-radius: 10px;
-            font-size: 13px;
-            transition: .2s;
-        }
+      .detail-topbar {
+        min-height: 48px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 22px;
+      }
 
-        .detail-menu a:hover,
-        .detail-menu a.active {
-            background: var(--green);
-            color: white;
-        }
+      /* Project hero */
 
-        .sidebar-note {
-            margin-top: auto;
-            border: 1px solid #31506C;
-            border-radius: 12px;
-            padding: 18px 10px;
-            text-align: center;
-            color: #C6D5E4;
-            font-size: 12px;
-            line-height: 2;
-        }
+      .project-hero {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 15px;
+        background: linear-gradient(110deg, #e8f0fa, #ddeceb);
+        border-radius: 15px;
+        padding: 23px 25px;
+        margin-bottom: 18px;
+      }
 
-        .mobile-menu-overlay {
-            display: none;
-        }
+      .project-hero h1 {
+        font-size: 23px;
+        margin: 0 0 10px;
+        overflow-wrap: anywhere;
+      }
 
-        .detail-main {
-            flex: 1;
-            min-width: 0;
-            padding: 22px 26px;
-        }
+      .project-hero p {
+        font-size: 12px;
+        color: var(--muted);
+        margin: 0;
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 12px;
+      }
 
-        /* Topbar */
+      .project-status {
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+        font-size: 12px;
+        font-weight: 700;
+      }
 
-        .detail-topbar {
-            min-height: 48px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            gap: 12px;
-            margin-bottom: 22px;
-        }
+      .status-dot {
+        width: 9px;
+        height: 9px;
+        border-radius: 50%;
+        background: var(--green);
+      }
 
-        .topbar-title {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            font-size: 19px;
-            font-weight: 800;
-        }
+      .status-inactive .status-dot {
+        background: #e59b39;
+      }
 
-        .topbar-user {
-            color: var(--muted);
-            font-size: 12px;
-        }
+      .back-button {
+        background: white;
+        border: 1px solid var(--border);
+        border-radius: 9px;
+        padding: 11px 17px;
+        cursor: pointer;
+        color: var(--navy);
+        white-space: nowrap;
+        font-size: 12px;
+      }
 
-        .mobile-menu-button {
-            display: none;
-            width: 42px;
-            height: 42px;
-            flex-shrink: 0;
-            border: 1px solid var(--border);
-            border-radius: 10px;
-            background: white;
-            color: var(--navy);
-            font-size: 22px;
-        }
+      /* KPI */
 
-        /* Project hero */
+      .kpi-grid {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 13px;
+        margin-bottom: 18px;
+      }
 
-        .project-hero {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 15px;
-            background: linear-gradient(110deg, #E8F0FA, #DDECEB);
-            border-radius: 15px;
-            padding: 23px 25px;
-            margin-bottom: 18px;
-        }
+      .kpi-card {
+        background: white;
+        border: 1px solid var(--border);
+        border-radius: 13px;
+        padding: 18px;
+        min-width: 0;
+        box-shadow: 0 2px 8px rgba(20, 40, 60, 0.025);
+      }
 
-        .project-hero h1 {
-            font-size: 23px;
-            margin: 0 0 10px;
-            overflow-wrap: anywhere;
-        }
+      .kpi-label {
+        color: var(--muted);
+        font-size: 12px;
+        margin-bottom: 13px;
+      }
 
-        .project-hero p {
-            font-size: 12px;
-            color: var(--muted);
-            margin: 0;
-            display: flex;
-            align-items: center;
-            flex-wrap: wrap;
-            gap: 12px;
-        }
+      .kpi-value {
+        font-size: 21px;
+        font-weight: 800;
+        overflow-wrap: anywhere;
+      }
 
-        .project-status {
-            display: inline-flex;
-            align-items: center;
-            gap: 7px;
-            font-size: 12px;
-            font-weight: 700;
-        }
+      .kpi-card.green .kpi-value {
+        color: var(--green);
+      }
+      .kpi-card.blue .kpi-value {
+        color: var(--blue);
+      }
+      .kpi-card.red .kpi-value {
+        color: #d9534f;
+      }
+      .kpi-card.navy .kpi-value {
+        color: var(--navy);
+      }
 
-        .status-dot {
-            width: 9px;
-            height: 9px;
-            border-radius: 50%;
-            background: var(--green);
-        }
+      /* Tabs */
 
-        .status-inactive .status-dot {
-            background: #E59B39;
-        }
+      .detail-tabs {
+        display: flex;
+        gap: 10px;
+        margin-bottom: 18px;
+        overflow-x: auto;
+        padding-bottom: 4px;
+        scrollbar-width: thin;
+      }
 
-        .back-button {
-            background: white;
-            border: 1px solid var(--border);
-            border-radius: 9px;
-            padding: 11px 17px;
-            cursor: pointer;
-            color: var(--navy);
-            white-space: nowrap;
-            font-size: 12px;
-        }
+      .detail-tab {
+        background: white;
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        padding: 13px 20px;
+        color: #455a70;
+        font-size: 12px;
+        font-weight: 700;
+        white-space: nowrap;
+        flex-shrink: 0;
+      }
 
-        /* KPI */
+      .detail-tab.active {
+        background: var(--green);
+        color: white;
+        border-color: var(--green);
+      }
 
-        .kpi-grid {
-            display: grid;
-            grid-template-columns: repeat(4, minmax(0, 1fr));
-            gap: 13px;
-            margin-bottom: 18px;
-        }
+      /* Dashboard */
 
-        .kpi-card {
-            background: white;
-            border: 1px solid var(--border);
-            border-radius: 13px;
-            padding: 18px;
-            min-width: 0;
-            box-shadow: 0 2px 8px rgba(20, 40, 60, .025);
-        }
+      .dashboard-grid {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) 245px;
+        gap: 13px;
+        align-items: start;
+      }
 
-        .kpi-label {
-            color: var(--muted);
-            font-size: 12px;
-            margin-bottom: 13px;
-        }
+      .panel {
+        background: white;
+        border: 1px solid var(--border);
+        border-radius: 13px;
+        padding: 17px;
+        min-width: 0;
+        box-shadow: 0 2px 8px rgba(20, 40, 60, 0.025);
+      }
 
-        .kpi-value {
-            font-size: 21px;
-            font-weight: 800;
-            overflow-wrap: anywhere;
-        }
+      .panel-title {
+        font-size: 14px;
+        font-weight: 800;
+        margin: 0 0 18px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        flex-wrap: wrap;
+      }
 
-        .kpi-card.green .kpi-value { color: var(--green); }
-        .kpi-card.blue .kpi-value { color: var(--blue); }
-        .kpi-card.red .kpi-value { color: #D9534F; }
-        .kpi-card.navy .kpi-value { color: var(--navy); }
+      .panel-title small {
+        font-size: 10px;
+        color: var(--muted);
+        font-weight: 400;
+      }
 
-        /* Tabs */
+      .chart-panel {
+        min-height: 280px;
+      }
 
-        .detail-tabs {
-            display: flex;
-            gap: 10px;
-            margin-bottom: 18px;
-            overflow-x: auto;
-            padding-bottom: 4px;
-            scrollbar-width: thin;
-        }
+      .chart-container {
+        width: 100%;
+        height: 205px;
+        position: relative;
+      }
 
-        .detail-tab {
-            background: white;
-            border: 1px solid var(--border);
-            border-radius: 10px;
-            padding: 13px 20px;
-            color: #455A70;
-            font-size: 12px;
-            font-weight: 700;
-            white-space: nowrap;
-            flex-shrink: 0;
-        }
+      .chart-container svg {
+        width: 100%;
+        height: 100%;
+        overflow: visible;
+      }
 
-        .detail-tab.active {
-            background: var(--green);
-            color: white;
-            border-color: var(--green);
-        }
+      .chart-empty {
+        display: flex;
+        height: 190px;
+        align-items: center;
+        justify-content: center;
+        color: var(--muted);
+        font-size: 12px;
+        text-align: center;
+      }
 
-        /* Dashboard */
+      .info-panel {
+        grid-column: 3;
+        grid-row: 1 / span 2;
+      }
 
+      .info-row {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        gap: 10px;
+        padding: 13px 0;
+        border-bottom: 1px solid #f0f2f5;
+        font-size: 11px;
+      }
+
+      .info-row span {
+        color: var(--muted);
+        flex-shrink: 0;
+      }
+
+      .info-row strong {
+        text-align: left;
+        max-width: 65%;
+        overflow-wrap: anywhere;
+      }
+
+      .progress-heading {
+        margin-top: 20px;
+        font-size: 12px;
+        font-weight: 700;
+      }
+
+      .progress-track {
+        height: 10px;
+        background: #e8edf3;
+        border-radius: 20px;
+        margin-top: 12px;
+        overflow: hidden;
+      }
+
+      .progress-fill {
+        height: 100%;
+        background: var(--green);
+        width: 0;
+        border-radius: 20px;
+      }
+
+      /* Tables */
+
+      .table-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 13px;
+        margin-top: 14px;
+        align-items: start;
+      }
+
+      .table-wrap {
+        width: 100%;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+      }
+
+      .detail-table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 11px;
+        white-space: nowrap;
+      }
+
+      .detail-table th {
+        background: #f0f3f7;
+        color: #42546a;
+        padding: 12px 9px;
+        font-weight: 700;
+      }
+
+      .detail-table td {
+        padding: 12px 9px;
+        border-bottom: 1px solid var(--border);
+        text-align: center;
+      }
+
+      .income-text {
+        color: var(--green);
+        font-weight: 700;
+      }
+      .expense-text {
+        color: #d9534f;
+        font-weight: 700;
+      }
+
+      .profit-row {
+        background: #e8f7ef;
+        font-weight: 800;
+      }
+
+      .transaction-type {
+        font-weight: 700;
+      }
+
+      .filter-row {
+        display: flex;
+        gap: 8px;
+        align-items: center;
+      }
+
+      .filter-row select {
+        padding: 7px 9px;
+        border: 1px solid var(--border);
+        border-radius: 7px;
+        background: white;
+        font-size: 11px;
+        max-width: 110px;
+      }
+
+      .loading {
+        padding: 60px 20px;
+        text-align: center;
+        color: var(--muted);
+      }
+
+      .error-message {
+        background: #fceaea;
+        color: #b83c3c;
+        padding: 18px;
+        border-radius: 10px;
+        line-height: 2;
+      }
+
+      .pagination {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 10px;
+        padding-top: 15px;
+        font-size: 11px;
+        color: var(--muted);
+      }
+
+      .pagination-actions {
+        display: flex;
+        gap: 6px;
+      }
+
+      .pagination button {
+        background: white;
+        border: 1px solid var(--border);
+        border-radius: 7px;
+        padding: 7px 12px;
+        cursor: pointer;
+        font-size: 11px;
+      }
+
+      .pagination button:disabled {
+        opacity: 0.4;
+        cursor: not-allowed;
+      }
+
+      /* Tablet */
+
+      @media (max-width: 1200px) {
         .dashboard-grid {
-            display: grid;
-            grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) 245px;
-            gap: 13px;
-            align-items: start;
-        }
-
-        .panel {
-            background: white;
-            border: 1px solid var(--border);
-            border-radius: 13px;
-            padding: 17px;
-            min-width: 0;
-            box-shadow: 0 2px 8px rgba(20, 40, 60, .025);
-        }
-
-        .panel-title {
-            font-size: 14px;
-            font-weight: 800;
-            margin: 0 0 18px;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 8px;
-            flex-wrap: wrap;
-        }
-
-        .panel-title small {
-            font-size: 10px;
-            color: var(--muted);
-            font-weight: 400;
-        }
-
-        .chart-panel {
-            min-height: 280px;
-        }
-
-        .chart-container {
-            width: 100%;
-            height: 205px;
-            position: relative;
-        }
-
-        .chart-container svg {
-            width: 100%;
-            height: 100%;
-            overflow: visible;
-        }
-
-        .chart-empty {
-            display: flex;
-            height: 190px;
-            align-items: center;
-            justify-content: center;
-            color: var(--muted);
-            font-size: 12px;
-            text-align: center;
+          grid-template-columns: 1fr 1fr;
         }
 
         .info-panel {
-            grid-column: 3;
-            grid-row: 1 / span 2;
+          grid-column: 1 / -1;
+          grid-row: auto;
         }
 
-        .info-row {
-            display: flex;
-            justify-content: space-between;
-            align-items: flex-start;
-            gap: 10px;
-            padding: 13px 0;
-            border-bottom: 1px solid #F0F2F5;
-            font-size: 11px;
+        .kpi-grid {
+          grid-template-columns: repeat(2, 1fr);
+        }
+      }
+
+      @media (max-width: 900px) {
+        .detail-main {
+          padding: 18px 14px;
         }
 
-        .info-row span {
-            color: var(--muted);
-            flex-shrink: 0;
-        }
-
-        .info-row strong {
-            text-align: left;
-            max-width: 65%;
-            overflow-wrap: anywhere;
-        }
-
-        .progress-heading {
-            margin-top: 20px;
-            font-size: 12px;
-            font-weight: 700;
-        }
-
-        .progress-track {
-            height: 10px;
-            background: #E8EDF3;
-            border-radius: 20px;
-            margin-top: 12px;
-            overflow: hidden;
-        }
-
-        .progress-fill {
-            height: 100%;
-            background: var(--green);
-            width: 0;
-            border-radius: 20px;
-        }
-
-        /* Tables */
-
+        .dashboard-grid,
         .table-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 13px;
-            margin-top: 14px;
-            align-items: start;
+          grid-template-columns: 1fr 1fr;
         }
 
-        .table-wrap {
-            width: 100%;
-            overflow-x: auto;
-            -webkit-overflow-scrolling: touch;
+        .info-panel {
+          grid-column: 1 / -1;
+        }
+      }
+
+      /* Mobile */
+
+      @media (max-width: 800px) {
+        .detail-sidebar {
+          position: fixed;
+          top: 0;
+          right: 0;
+          bottom: 0;
+          width: 270px;
+          max-width: 85vw;
+          z-index: 1002;
+          padding: 22px 15px;
+          overflow-y: auto;
+          transform: translateX(110%);
+          transition: transform 0.25s ease;
+          box-shadow: -8px 0 30px rgba(0, 0, 0, 0.15);
         }
 
-        .detail-table {
-            width: 100%;
-            border-collapse: collapse;
-            font-size: 11px;
-            white-space: nowrap;
+        .detail-sidebar.is-open {
+          transform: translateX(0);
         }
 
-        .detail-table th {
-            background: #F0F3F7;
-            color: #42546A;
-            padding: 12px 9px;
-            font-weight: 700;
+        .detail-brand h2 {
+          font-size: 22px;
         }
 
-        .detail-table td {
-            padding: 12px 9px;
-            border-bottom: 1px solid var(--border);
-            text-align: center;
+        .detail-brand p,
+        .detail-menu a span,
+        .sidebar-note {
+          display: block;
         }
 
-        .income-text { color: var(--green); font-weight: 700; }
-        .expense-text { color: #D9534F; font-weight: 700; }
-
-        .profit-row {
-            background: #E8F7EF;
-            font-weight: 800;
+        .detail-menu a {
+          text-align: right;
+          font-size: 13px;
+          padding: 14px 12px;
         }
 
-        .transaction-type {
-            font-weight: 700;
+        .mobile-menu-button {
+          display: inline-flex;
+          align-items: center;
+          justify-content: center;
         }
 
-        .filter-row {
-            display: flex;
-            gap: 8px;
-            align-items: center;
+        .mobile-menu-overlay {
+          display: block;
+          position: fixed;
+          inset: 0;
+          background: rgba(12, 25, 40, 0.45);
+          z-index: 1001;
+          opacity: 0;
+          visibility: hidden;
+          transition: 0.2s;
         }
 
-        .filter-row select {
-            padding: 7px 9px;
-            border: 1px solid var(--border);
-            border-radius: 7px;
-            background: white;
-            font-size: 11px;
-            max-width: 110px;
+        .mobile-menu-overlay.is-visible {
+          opacity: 1;
+          visibility: visible;
         }
 
-        .loading {
-            padding: 60px 20px;
-            text-align: center;
-            color: var(--muted);
+        .detail-main {
+          width: 100%;
+          padding: 15px 12px;
         }
 
-        .error-message {
-            background: #FCEAEA;
-            color: #B83C3C;
-            padding: 18px;
-            border-radius: 10px;
-            line-height: 2;
+        .detail-topbar {
+          margin-bottom: 16px;
+        }
+
+        .topbar-title {
+          font-size: 16px;
+          gap: 8px;
+        }
+
+        .dashboard-grid,
+        .table-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .info-panel {
+          grid-column: auto;
+          grid-row: auto;
+        }
+
+        .project-hero h1 {
+          font-size: 18px;
+        }
+
+        .kpi-value {
+          font-size: 17px;
+        }
+
+        .chart-panel {
+          min-height: auto;
+        }
+      }
+
+      @media (max-width: 520px) {
+        .detail-main {
+          padding: 12px 10px;
+        }
+
+        .topbar-user {
+          font-size: 10px;
+        }
+
+        .project-hero {
+          padding: 16px;
+          align-items: flex-start;
+          flex-direction: column;
+        }
+
+        .project-hero h1 {
+          font-size: 17px;
+          line-height: 1.8;
+        }
+
+        .back-button {
+          width: 100%;
+          padding: 11px;
+        }
+
+        .kpi-grid {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+          gap: 8px;
+        }
+
+        .kpi-card {
+          padding: 13px 11px;
+        }
+
+        .kpi-label {
+          font-size: 10px;
+          margin-bottom: 9px;
+        }
+
+        .kpi-value {
+          font-size: 15px;
+        }
+
+        .detail-tabs {
+          gap: 7px;
+        }
+
+        .detail-tab {
+          padding: 11px 14px;
+          font-size: 11px;
+        }
+
+        .panel {
+          padding: 13px;
+        }
+
+        .panel-title {
+          font-size: 12px;
+        }
+
+        .chart-container {
+          height: 180px;
         }
 
         .pagination {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            gap: 10px;
-            padding-top: 15px;
-            font-size: 11px;
-            color: var(--muted);
+          align-items: flex-start;
+          flex-direction: column;
         }
 
         .pagination-actions {
-            display: flex;
-            gap: 6px;
+          width: 100%;
         }
 
         .pagination button {
-            background: white;
-            border: 1px solid var(--border);
-            border-radius: 7px;
-            padding: 7px 12px;
-            cursor: pointer;
-            font-size: 11px;
+          flex: 1;
         }
 
-        .pagination button:disabled {
-            opacity: .4;
-            cursor: not-allowed;
+        .filter-row select {
+          max-width: 100px;
+        }
+      }
+
+      @media (max-width: 360px) {
+        .kpi-grid {
+          grid-template-columns: 1fr;
         }
 
-        /* Tablet */
-
-        @media (max-width: 1200px) {
-            .dashboard-grid {
-                grid-template-columns: 1fr 1fr;
-            }
-
-            .info-panel {
-                grid-column: 1 / -1;
-                grid-row: auto;
-            }
-
-            .kpi-grid {
-                grid-template-columns: repeat(2, 1fr);
-            }
+        .topbar-title {
+          font-size: 14px;
         }
 
-        @media (max-width: 900px) {
-            .detail-main {
-                padding: 18px 14px;
-            }
-
-            .dashboard-grid,
-            .table-grid {
-                grid-template-columns: 1fr 1fr;
-            }
-
-            .info-panel {
-                grid-column: 1 / -1;
-            }
+        .mobile-menu-button {
+          width: 38px;
+          height: 38px;
         }
+      }
 
-        /* Mobile */
+      /* منوی عمودی صفحه جزئیات پروژه */
+      .detail-sidebar .sidebar-menu {
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: stretch !important;
+        width: 100% !important;
+        gap: 6px !important;
+      }
 
-        @media (max-width: 800px) {
-            .detail-sidebar {
-                position: fixed;
-                top: 0;
-                right: 0;
-                bottom: 0;
-                width: 270px;
-                max-width: 85vw;
-                z-index: 1002;
-                padding: 22px 15px;
-                overflow-y: auto;
-                transform: translateX(110%);
-                transition: transform .25s ease;
-                box-shadow: -8px 0 30px rgba(0,0,0,.15);
-            }
+      .detail-sidebar .sidebar-menu .menu-item {
+        display: flex !important;
+        flex-direction: row !important;
+        align-items: center !important;
+        justify-content: flex-start !important;
+        width: 100% !important;
+        box-sizing: border-box !important;
+      }
 
-            .detail-sidebar.is-open {
-                transform: translateX(0);
-            }
-
-            .detail-brand h2 { font-size: 22px; }
-
-            .detail-brand p,
-            .detail-menu a span,
-            .sidebar-note {
-                display: block;
-            }
-
-            .detail-menu a {
-                text-align: right;
-                font-size: 13px;
-                padding: 14px 12px;
-            }
-
-            .mobile-menu-button {
-                display: inline-flex;
-                align-items: center;
-                justify-content: center;
-            }
-
-            .mobile-menu-overlay {
-                display: block;
-                position: fixed;
-                inset: 0;
-                background: rgba(12, 25, 40, .45);
-                z-index: 1001;
-                opacity: 0;
-                visibility: hidden;
-                transition: .2s;
-            }
-
-            .mobile-menu-overlay.is-visible {
-                opacity: 1;
-                visibility: visible;
-            }
-
-            .detail-main {
-                width: 100%;
-                padding: 15px 12px;
-            }
-
-            .detail-topbar {
-                margin-bottom: 16px;
-            }
-
-            .topbar-title {
-                font-size: 16px;
-                gap: 8px;
-            }
-
-            .dashboard-grid,
-            .table-grid {
-                grid-template-columns: 1fr;
-            }
-
-            .info-panel {
-                grid-column: auto;
-                grid-row: auto;
-            }
-
-            .project-hero h1 {
-                font-size: 18px;
-            }
-
-            .kpi-value {
-                font-size: 17px;
-            }
-
-            .chart-panel {
-                min-height: auto;
-            }
-        }
-
-        @media (max-width: 520px) {
-            .detail-main {
-                padding: 12px 10px;
-            }
-
-            .topbar-user {
-                font-size: 10px;
-            }
-
-            .project-hero {
-                padding: 16px;
-                align-items: flex-start;
-                flex-direction: column;
-            }
-
-            .project-hero h1 {
-                font-size: 17px;
-                line-height: 1.8;
-            }
-
-            .back-button {
-                width: 100%;
-                padding: 11px;
-            }
-
-            .kpi-grid {
-                grid-template-columns: repeat(2, minmax(0, 1fr));
-                gap: 8px;
-            }
-
-            .kpi-card {
-                padding: 13px 11px;
-            }
-
-            .kpi-label {
-                font-size: 10px;
-                margin-bottom: 9px;
-            }
-
-            .kpi-value {
-                font-size: 15px;
-            }
-
-            .detail-tabs {
-                gap: 7px;
-            }
-
-            .detail-tab {
-                padding: 11px 14px;
-                font-size: 11px;
-            }
-
-            .panel {
-                padding: 13px;
-            }
-
-            .panel-title {
-                font-size: 12px;
-            }
-
-            .chart-container {
-                height: 180px;
-            }
-
-            .pagination {
-                align-items: flex-start;
-                flex-direction: column;
-            }
-
-            .pagination-actions {
-                width: 100%;
-            }
-
-            .pagination button {
-                flex: 1;
-            }
-
-            .filter-row select {
-                max-width: 100px;
-            }
-        }
-
-        @media (max-width: 360px) {
-            .kpi-grid {
-                grid-template-columns: 1fr;
-            }
-
-            .topbar-title {
-                font-size: 14px;
-            }
-
-            .mobile-menu-button {
-                width: 38px;
-                height: 38px;
-            }
-        }
-
-/* منوی عمودی صفحه جزئیات پروژه */
-.detail-sidebar .sidebar-menu {
-    display: flex !important;
-    flex-direction: column !important;
-    align-items: stretch !important;
-    width: 100% !important;
-    gap: 6px !important;
-}
-
-.detail-sidebar .sidebar-menu .menu-item {
-    display: flex !important;
-    flex-direction: row !important;
-    align-items: center !important;
-    justify-content: flex-start !important;
-    width: 100% !important;
-    box-sizing: border-box !important;
-}
-
-.detail-sidebar .sidebar-menu .menu-item span {
-    display: inline-block !important;
-    flex: 1;
-    text-align: right;
-}
-
+      .detail-sidebar .sidebar-menu .menu-item span {
+        display: inline-block !important;
+        flex: 1;
+        text-align: right;
+      }
     </style>
-</head>
+  </head>
 
-<body>
-
-<div class="detail-layout">
-
-    <aside class="detail-sidebar" id="detailSidebar">
-
+  <body>
+    <div class="detail-layout">
+      <aside class="detail-sidebar" id="detailSidebar">
         <div class="detail-brand">
-            <div class="brand">
-            <img src="/static/images/logo.png" alt="KCE Logo">
+          <div class="brand">
+            <img src="/static/images/logo.png" alt="KCE Logo" />
+          </div>
         </div>
-        </div>
 
-        
-<nav class="sidebar-menu">
+        <nav class="sidebar-menu">
+          <a href="/" class="menu-item">
+            <svg viewBox="0 0 24 24">
+              <rect x="3" y="3" width="7" height="7" rx="1" />
+              <rect x="14" y="3" width="7" height="7" rx="1" />
+              <rect x="14" y="14" width="7" height="7" rx="1" />
+              <rect x="3" y="14" width="7" height="7" rx="1" />
+            </svg>
+            <span>داشبورد</span>
+          </a>
 
-    <a href="/" class="menu-item">
-        <svg viewBox="0 0 24 24">
-            <rect x="3" y="3" width="7" height="7" rx="1"/>
-            <rect x="14" y="3" width="7" height="7" rx="1"/>
-            <rect x="14" y="14" width="7" height="7" rx="1"/>
-            <rect x="3" y="14" width="7" height="7" rx="1"/>
-        </svg>
-        <span>داشبورد</span>
-    </a>
-
-    <a href="/projects" class="menu-item">
-        <svg viewBox="0 0 24 24">
-            <path d="M3 7a2 2 0 0 1 2-2h5l2 2h7a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
-        </svg>
-        <span>لیست پروژه‌ها</span>
-    </a>
-
-</nav>
-
+          <a href="/projects" class="menu-item">
+            <svg viewBox="0 0 24 24">
+              <path
+                d="M3 7a2 2 0 0 1 2-2h5l2 2h7a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"
+              />
+            </svg>
+            <span>لیست پروژه‌ها</span>
+          </a>
+        </nav>
 
         <div class="sidebar-note">
-            مدیریت هوشمند
-            <br>
-            موفقیت پایدار
+          مدیریت هوشمند
+          <br />
+          موفقیت پایدار
         </div>
+      </aside>
 
-    </aside>
-
-    <div
+      <div
         class="mobile-menu-overlay"
         id="mobileMenuOverlay"
-        onclick="closeMobileMenu()">
-    </div>
+        onclick="closeMobileMenu()"
+      ></div>
 
-    <main class="detail-main">
-
+      <main class="detail-main">
         <header class="detail-topbar">
+          <div style="display: flex; align-items: center; gap: 10px">
+            <button
+              class="mobile-menu-button"
+              id="mobileMenuButton"
+              onclick="toggleMobileMenu()"
+              aria-label="باز کردن منو"
+              aria-expanded="false"
+            >
+              ☰
+            </button>
 
-            <div style="display:flex;align-items:center;gap:10px;">
+            <div class="topbar-title">جزئیات پروژه</div>
+          </div>
 
-                <button
-                    class="mobile-menu-button"
-                    id="mobileMenuButton"
-                    onclick="toggleMobileMenu()"
-                    aria-label="باز کردن منو"
-                    aria-expanded="false">
-                    ☰
-                </button>
-
-                <div class="topbar-title">
-                    
-                    جزئیات پروژه
-                </div>
-
-            </div>
-
-            <div class="topbar-user">مدیر سیستم</div>
-
+          <div class="topbar-user">مدیر سیستم</div>
         </header>
 
         <section id="pageContent">
-            <div class="loading">
-                در حال دریافت اطلاعات پروژه...
-            </div>
+          <div class="loading">در حال دریافت اطلاعات پروژه...</div>
         </section>
+      </main>
+    </div>
 
-    </main>
+    <script>
+      const PROJECT_ID = {{ project_id | tojson }};
+      const API_URL = `/api/projects/${PROJECT_ID}`;
 
-</div>
+      let projectData = null;
+      let transactionOffset = 0;
+      let transactionType = "";
+      let transactionHasMore = false;
 
-<script>
-const PROJECT_ID = {{ project_id | tojson }};
-const API_URL = `/api/projects/${PROJECT_ID}`;
+      const transactionLimit = 20;
+      const numberFormat = new Intl.NumberFormat("fa-IR");
 
-let projectData = null;
-let transactionOffset = 0;
-let transactionType = "";
-let transactionHasMore = false;
+      function number(value) {
+          return numberFormat.format(Number(value || 0));
+      }
 
-const transactionLimit = 20;
-const numberFormat = new Intl.NumberFormat("fa-IR");
+      function escapeHtml(value) {
+          return String(value ?? "").replace(/[&<>"']/g, char => ({
+              "&": "&amp;",
+              "<": "&lt;",
+              ">": "&gt;",
+              '"': "&quot;",
+              "'": "&#039;"
+          })[char]);
+      }
 
-function number(value) {
-    return numberFormat.format(Number(value || 0));
-}
+      function statusLabel(status) {
+          return {
+              profitable: "سودده",
+              loss: "زیان‌ده",
+              neutral: "متعادل"
+          }[status] || "متعادل";
+      }
 
-function escapeHtml(value) {
-    return String(value ?? "").replace(/[&<>"']/g, char => ({
-        "&": "&amp;",
-        "<": "&lt;",
-        ">": "&gt;",
-        '"': "&quot;",
-        "'": "&#039;"
-    })[char]);
-}
+      /* Mobile menu */
 
-function statusLabel(status) {
-    return {
-        profitable: "سودده",
-        loss: "زیان‌ده",
-        neutral: "متعادل"
-    }[status] || "متعادل";
-}
+      function toggleMobileMenu() {
+          const sidebar = document.getElementById("detailSidebar");
+          const overlay = document.getElementById("mobileMenuOverlay");
+          const button = document.getElementById("mobileMenuButton");
 
-/* Mobile menu */
+          const isOpen = sidebar.classList.toggle("is-open");
 
-function toggleMobileMenu() {
-    const sidebar = document.getElementById("detailSidebar");
-    const overlay = document.getElementById("mobileMenuOverlay");
-    const button = document.getElementById("mobileMenuButton");
+          overlay.classList.toggle("is-visible", isOpen);
+          button.setAttribute("aria-expanded", String(isOpen));
 
-    const isOpen = sidebar.classList.toggle("is-open");
+          document.body.style.overflow = isOpen ? "hidden" : "";
+      }
 
-    overlay.classList.toggle("is-visible", isOpen);
-    button.setAttribute("aria-expanded", String(isOpen));
+      function closeMobileMenu() {
+          document.getElementById("detailSidebar").classList.remove("is-open");
+          document.getElementById("mobileMenuOverlay").classList.remove("is-visible");
+          document.getElementById("mobileMenuButton").setAttribute("aria-expanded", "false");
 
-    document.body.style.overflow = isOpen ? "hidden" : "";
-}
+          document.body.style.overflow = "";
+      }
 
-function closeMobileMenu() {
-    document.getElementById("detailSidebar").classList.remove("is-open");
-    document.getElementById("mobileMenuOverlay").classList.remove("is-visible");
-    document.getElementById("mobileMenuButton").setAttribute("aria-expanded", "false");
+      document.addEventListener("keydown", event => {
+          if (event.key === "Escape") {
+              closeMobileMenu();
+          }
+      });
 
-    document.body.style.overflow = "";
-}
+      /* Page rendering */
 
-document.addEventListener("keydown", event => {
-    if (event.key === "Escape") {
-        closeMobileMenu();
-    }
-});
+      function renderPage(data) {
 
-/* Page rendering */
+          projectData = data;
 
-function renderPage(data) {
+          const project = data.project;
+          const finance = data.financial_summary;
+          const status = project.status === "active";
 
-    projectData = data;
+          transactionHasMore = Boolean(data.transaction_pagination?.has_more);
 
-    const project = data.project;
-    const finance = data.financial_summary;
-    const status = project.status === "active";
+          document.getElementById("pageContent").innerHTML = `
 
-    transactionHasMore = Boolean(data.transaction_pagination?.has_more);
+              <section class="project-hero">
 
-    document.getElementById("pageContent").innerHTML = `
+                  <div>
+                      <h1>${escapeHtml(project.name)}</h1>
 
-        <section class="project-hero">
+                      <p>
+                          شناسه پروژه: ${number(project.id)}
 
-            <div>
-                <h1>${escapeHtml(project.name)}</h1>
+                          <span class="project-status ${status ? "" : "status-inactive"}">
+                              <span class="status-dot"></span>
+                              ${status ? "فعال" : "غیرفعال"}
+                          </span>
+                      </p>
+                  </div>
 
-                <p>
-                    شناسه پروژه: ${number(project.id)}
+                  <button class="back-button" onclick="location.href='/projects'">
+                      ← بازگشت به پروژه‌ها
+                  </button>
 
-                    <span class="project-status ${status ? "" : "status-inactive"}">
-                        <span class="status-dot"></span>
-                        ${status ? "فعال" : "غیرفعال"}
-                    </span>
-                </p>
-            </div>
+              </section>
 
-            <button class="back-button" onclick="location.href='/projects'">
-                ← بازگشت به پروژه‌ها
-            </button>
+              <section class="kpi-grid">
 
-        </section>
+                  <div class="kpi-card green">
+                      <div class="kpi-label">مجموع درآمدها</div>
+                      <div class="kpi-value">${number(finance.total_income)}</div>
+                  </div>
 
-        <section class="kpi-grid">
+                  <div class="kpi-card blue">
+                      <div class="kpi-label">مجموع هزینه‌ها</div>
+                      <div class="kpi-value">${number(finance.total_expenses)}</div>
+                  </div>
 
-            <div class="kpi-card green">
-                <div class="kpi-label">مجموع درآمدها</div>
-                <div class="kpi-value">${number(finance.total_income)}</div>
-            </div>
+                  <div class="kpi-card navy">
+                      <div class="kpi-label">سود / زیان پروژه</div>
+                      <div class="kpi-value">${number(finance.profit)}</div>
+                  </div>
 
-            <div class="kpi-card blue">
-                <div class="kpi-label">مجموع هزینه‌ها</div>
-                <div class="kpi-value">${number(finance.total_expenses)}</div>
-            </div>
+                  <div class="kpi-card ${finance.profit >= 0 ? "green" : "red"}">
+                      <div class="kpi-label">درصد سودآوری</div>
+                      <div class="kpi-value">${number(finance.profit_percent)}٪</div>
+                  </div>
 
-            <div class="kpi-card navy">
-                <div class="kpi-label">سود / زیان پروژه</div>
-                <div class="kpi-value">${number(finance.profit)}</div>
-            </div>
+              </section>
 
-            <div class="kpi-card ${finance.profit >= 0 ? "green" : "red"}">
-                <div class="kpi-label">درصد سودآوری</div>
-                <div class="kpi-value">${number(finance.profit_percent)}٪</div>
-            </div>
+              <nav class="detail-tabs">
 
-        </section>
+                  <button class="detail-tab active">نمای کلی</button>
 
-        <nav class="detail-tabs">
+                  <button class="detail-tab"
+                      onclick="scrollToSection('transactionsSection')">
+                      تراکنش‌ها
+                  </button>
 
-            <button class="detail-tab active">نمای کلی</button>
+                  <button class="detail-tab"
+                      onclick="scrollToSection('financeSection')">
+                      وضعیت مالی
+                  </button>
 
-            <button class="detail-tab"
-                onclick="scrollToSection('transactionsSection')">
-                تراکنش‌ها
-            </button>
+                  <button class="detail-tab"
+                      onclick="scrollToSection('projectInfo')">
+                      اطلاعات پروژه
+                  </button>
 
-            <button class="detail-tab"
-                onclick="scrollToSection('financeSection')">
-                وضعیت مالی
-            </button>
+              </nav>
 
-            <button class="detail-tab"
-                onclick="scrollToSection('projectInfo')">
-                اطلاعات پروژه
-            </button>
+              <section class="dashboard-grid">
 
-        </nav>
+                  <div class="panel chart-panel">
 
-        <section class="dashboard-grid">
+                      <h3 class="panel-title">
+                          روند سودآوری پروژه
+                          <small>بر اساس ماه</small>
+                      </h3>
 
-            <div class="panel chart-panel">
+                      <div class="chart-container" id="profitChart"></div>
 
-                <h3 class="panel-title">
-                    روند سودآوری پروژه
-                    <small>بر اساس ماه</small>
-                </h3>
+                  </div>
 
-                <div class="chart-container" id="profitChart"></div>
+                  <div class="panel chart-panel">
 
-            </div>
+                      <h3 class="panel-title">
+                          مقایسه درآمد و هزینه
+                          <small>بر اساس ماه</small>
+                      </h3>
 
-            <div class="panel chart-panel">
+                      <div class="chart-container" id="incomeChart"></div>
 
-                <h3 class="panel-title">
-                    مقایسه درآمد و هزینه
-                    <small>بر اساس ماه</small>
-                </h3>
+                  </div>
 
-                <div class="chart-container" id="incomeChart"></div>
+                  <div class="panel info-panel" id="projectInfo">
 
-            </div>
+                      <h3 class="panel-title">اطلاعات پروژه</h3>
 
-            <div class="panel info-panel" id="projectInfo">
+                      <div class="info-row">
+                          <span>شناسه پروژه</span>
+                          <strong>${number(project.id)}</strong>
+                      </div>
 
-                <h3 class="panel-title">اطلاعات پروژه</h3>
+                      <div class="info-row">
+                          <span>نام پروژه</span>
+                          <strong>${escapeHtml(project.name)}</strong>
+                      </div>
 
-                <div class="info-row">
-                    <span>شناسه پروژه</span>
-                    <strong>${number(project.id)}</strong>
-                </div>
+                      <div class="info-row">
+                          <span>وضعیت پروژه</span>
+                          <strong>${status ? "فعال" : "غیرفعال"}</strong>
+                      </div>
 
-                <div class="info-row">
-                    <span>نام پروژه</span>
-                    <strong>${escapeHtml(project.name)}</strong>
-                </div>
+                      <div class="info-row">
+                          <span>وضعیت مالی</span>
+                          <strong>${statusLabel(finance.financial_status)}</strong>
+                      </div>
 
-                <div class="info-row">
-                    <span>وضعیت پروژه</span>
-                    <strong>${status ? "فعال" : "غیرفعال"}</strong>
-                </div>
+                      <div class="info-row">
+                          <span>تعداد تراکنش‌ها</span>
+                          <strong>${number(project.total_transactions)}</strong>
+                      </div>
 
-                <div class="info-row">
-                    <span>وضعیت مالی</span>
-                    <strong>${statusLabel(finance.financial_status)}</strong>
-                </div>
+                      <div class="info-row">
+                          <span>تاریخ ایجاد</span>
+                          <strong>${escapeHtml(project.created_at || "-")}</strong>
+                      </div>
 
-                <div class="info-row">
-                    <span>تعداد تراکنش‌ها</span>
-                    <strong>${number(project.total_transactions)}</strong>
-                </div>
+                      <div class="info-row">
+                          <span>توضیحات</span>
+                          <strong>${escapeHtml(project.description || "ثبت نشده")}</strong>
+                      </div>
 
-                <div class="info-row">
-                    <span>تاریخ ایجاد</span>
-                    <strong>${escapeHtml(project.created_at || "-")}</strong>
-                </div>
+                      <div class="progress-heading">
+                          درصد سودآوری: ${number(finance.profit_percent)}٪
+                      </div>
 
-                <div class="info-row">
-                    <span>توضیحات</span>
-                    <strong>${escapeHtml(project.description || "ثبت نشده")}</strong>
-                </div>
+                      <div class="progress-track">
+                          <div
+                              class="progress-fill"
+                              style="width:${Math.min(Math.abs(Number(finance.profit_percent) || 0), 100)}%">
+                          </div>
+                      </div>
 
-                <div class="progress-heading">
-                    درصد سودآوری: ${number(finance.profit_percent)}٪
-                </div>
+                  </div>
 
-                <div class="progress-track">
-                    <div
-                        class="progress-fill"
-                        style="width:${Math.min(Math.abs(Number(finance.profit_percent) || 0), 100)}%">
-                    </div>
-                </div>
+              </section>
 
-            </div>
+              <section class="table-grid">
 
-        </section>
+                  <div class="panel" id="financeSection">
 
-        <section class="table-grid">
+                      <h3 class="panel-title">خلاصه وضعیت مالی پروژه</h3>
 
-            <div class="panel" id="financeSection">
+                      <div class="table-wrap">
 
-                <h3 class="panel-title">خلاصه وضعیت مالی پروژه</h3>
+                          <table class="detail-table">
 
-                <div class="table-wrap">
+                              <thead>
+                                  <tr>
+                                      <th>شرح</th>
+                                      <th>مبلغ</th>
+                                      <th>درصد از کل</th>
+                                  </tr>
+                              </thead>
 
-                    <table class="detail-table">
+                              <tbody>
 
-                        <thead>
-                            <tr>
-                                <th>شرح</th>
-                                <th>مبلغ</th>
-                                <th>درصد از کل</th>
-                            </tr>
-                        </thead>
+                                  <tr>
+                                      <td>مجموع درآمدها</td>
 
-                        <tbody>
+                                      <td class="income-text">
+                                          ${number(finance.total_income)}
+                                      </td>
 
-                            <tr>
-                                <td>مجموع درآمدها</td>
+                                      <td>
+                                          ${number(
+                                              finance.total_income + finance.total_expenses
+                                              ? finance.total_income /
+                                                  (finance.total_income + finance.total_expenses) * 100
+                                              : 0
+                                          )}٪
+                                      </td>
+                                  </tr>
 
-                                <td class="income-text">
-                                    ${number(finance.total_income)}
-                                </td>
+                                  <tr>
+                                      <td>مجموع هزینه‌ها</td>
 
-                                <td>
-                                    ${number(
-                                        finance.total_income + finance.total_expenses
-                                        ? finance.total_income /
-                                            (finance.total_income + finance.total_expenses) * 100
-                                        : 0
-                                    )}٪
-                                </td>
-                            </tr>
+                                      <td class="expense-text">
+                                          ${number(finance.total_expenses)}
+                                      </td>
 
-                            <tr>
-                                <td>مجموع هزینه‌ها</td>
+                                      <td>
+                                          ${number(
+                                              finance.total_income + finance.total_expenses
+                                              ? finance.total_expenses /
+                                                  (finance.total_income + finance.total_expenses) * 100
+                                              : 0
+                                          )}٪
+                                      </td>
+                                  </tr>
 
-                                <td class="expense-text">
-                                    ${number(finance.total_expenses)}
-                                </td>
+                                  <tr class="profit-row">
+                                      <td>سود / زیان پروژه</td>
+                                      <td>${number(finance.profit)}</td>
+                                      <td>${number(finance.profit_percent)}٪</td>
+                                  </tr>
 
-                                <td>
-                                    ${number(
-                                        finance.total_income + finance.total_expenses
-                                        ? finance.total_expenses /
-                                            (finance.total_income + finance.total_expenses) * 100
-                                        : 0
-                                    )}٪
-                                </td>
-                            </tr>
+                              </tbody>
 
-                            <tr class="profit-row">
-                                <td>سود / زیان پروژه</td>
-                                <td>${number(finance.profit)}</td>
-                                <td>${number(finance.profit_percent)}٪</td>
-                            </tr>
+                          </table>
 
-                        </tbody>
+                      </div>
 
-                    </table>
+                  </div>
 
-                </div>
+                  <div class="panel" id="transactionsSection">
 
-            </div>
+                      <h3 class="panel-title">
 
-            <div class="panel" id="transactionsSection">
+                          آخرین تراکنش‌ها
 
-                <h3 class="panel-title">
+                          <div class="filter-row">
 
-                    آخرین تراکنش‌ها
+                              <select
+                                  id="transactionFilter"
+                                  onchange="changeTransactionFilter(this.value)">
 
-                    <div class="filter-row">
+                                  <option value="">همه</option>
+                                  <option value="income">دریافتی</option>
+                                  <option value="expense">هزینه</option>
 
-                        <select
-                            id="transactionFilter"
-                            onchange="changeTransactionFilter(this.value)">
+                              </select>
 
-                            <option value="">همه</option>
-                            <option value="income">دریافتی</option>
-                            <option value="expense">هزینه</option>
+                          </div>
 
-                        </select>
+                      </h3>
 
-                    </div>
+                      <div class="table-wrap">
 
-                </h3>
+                          <table class="detail-table">
 
-                <div class="table-wrap">
+                              <thead>
+                                  <tr>
+                                      <th>تاریخ</th>
+                                      <th>نوع</th>
+                                      <th>شرح</th>
+                                      <th>مبلغ</th>
+                                  </tr>
+                              </thead>
 
-                    <table class="detail-table">
+                              <tbody id="transactionBody">
+                                  <tr>
+                                      <td colspan="4">در حال بارگذاری...</td>
+                                  </tr>
+                              </tbody>
 
-                        <thead>
-                            <tr>
-                                <th>تاریخ</th>
-                                <th>نوع</th>
-                                <th>شرح</th>
-                                <th>مبلغ</th>
-                            </tr>
-                        </thead>
+                          </table>
 
-                        <tbody id="transactionBody">
-                            <tr>
-                                <td colspan="4">در حال بارگذاری...</td>
-                            </tr>
-                        </tbody>
+                      </div>
 
-                    </table>
+                      <div class="pagination">
 
-                </div>
+                          <span id="paginationInfo"></span>
 
-                <div class="pagination">
+                          <div class="pagination-actions">
 
-                    <span id="paginationInfo"></span>
+                              <button
+                                  id="previousButton"
+                                  onclick="previousTransactions()"
+                                  disabled>
+                                  قبلی
+                              </button>
 
-                    <div class="pagination-actions">
+                              <button
+                                  id="nextButton"
+                                  onclick="nextTransactions()"
+                                  disabled>
+                                  بعدی
+                              </button>
 
-                        <button
-                            id="previousButton"
-                            onclick="previousTransactions()"
-                            disabled>
-                            قبلی
-                        </button>
+                          </div>
 
-                        <button
-                            id="nextButton"
-                            onclick="nextTransactions()"
-                            disabled>
-                            بعدی
-                        </button>
+                      </div>
 
-                    </div>
+                  </div>
 
-                </div>
+              </section>
 
-            </div>
+          `;
 
-        </section>
+          renderCharts(data.monthly_statistics || []);
 
-    `;
+          renderTransactions(
+              data.transactions || [],
+              data.transaction_pagination
+          );
 
-    renderCharts(data.monthly_statistics || []);
+          document.getElementById("transactionFilter").value = transactionType;
+      }
 
-    renderTransactions(
-        data.transactions || [],
-        data.transaction_pagination
-    );
+      function scrollToSection(id) {
+          const element = document.getElementById(id);
 
-    document.getElementById("transactionFilter").value = transactionType;
-}
+          if (element) {
+              element.scrollIntoView({
+                  behavior: "smooth",
+                  block: "start"
+              });
+          }
+      }
 
-function scrollToSection(id) {
-    const element = document.getElementById(id);
+      /* Charts */
 
-    if (element) {
-        element.scrollIntoView({
-            behavior: "smooth",
-            block: "start"
-        });
-    }
-}
+      function renderCharts(months) {
 
-/* Charts */
+          if (!months.length) {
 
-function renderCharts(months) {
+              document.getElementById("profitChart").innerHTML =
+                  '<div class="chart-empty">هنوز اطلاعات ماهانه‌ای ثبت نشده است.</div>';
 
-    if (!months.length) {
+              document.getElementById("incomeChart").innerHTML =
+                  '<div class="chart-empty">هنوز اطلاعات ماهانه‌ای ثبت نشده است.</div>';
 
-        document.getElementById("profitChart").innerHTML =
-            '<div class="chart-empty">هنوز اطلاعات ماهانه‌ای ثبت نشده است.</div>';
+              return;
+          }
 
-        document.getElementById("incomeChart").innerHTML =
-            '<div class="chart-empty">هنوز اطلاعات ماهانه‌ای ثبت نشده است.</div>';
+          const labels = months.map(item => item.month);
+          const profits = months.map(item => Number(item.profit || 0));
+          const incomes = months.map(item => Number(item.income || 0));
+          const expenses = months.map(item => Number(item.expenses || 0));
 
-        return;
-    }
+          drawLineChart("profitChart", labels, profits);
+          drawBarChart("incomeChart", labels, incomes, expenses);
+      }
 
-    const labels = months.map(item => item.month);
-    const profits = months.map(item => Number(item.profit || 0));
-    const incomes = months.map(item => Number(item.income || 0));
-    const expenses = months.map(item => Number(item.expenses || 0));
+      function drawLineChart(elementId, labels, values) {
 
-    drawLineChart("profitChart", labels, profits);
-    drawBarChart("incomeChart", labels, incomes, expenses);
-}
+          const width = 500;
+          const height = 200;
+          const left = 48;
+          const right = 15;
+          const top = 15;
+          const bottom = 35;
 
-function drawLineChart(elementId, labels, values) {
+          const max = Math.max(...values, 1);
+          const min = Math.min(...values, 0);
+          const range = Math.max(max - min, 1);
 
-    const width = 500;
-    const height = 200;
-    const left = 48;
-    const right = 15;
-    const top = 15;
-    const bottom = 35;
+          const x = i =>
+              left + i * (width - left - right) / Math.max(values.length - 1, 1);
 
-    const max = Math.max(...values, 1);
-    const min = Math.min(...values, 0);
-    const range = Math.max(max - min, 1);
+          const y = v =>
+              top + (max - v) * (height - top - bottom) / range;
 
-    const x = i =>
-        left + i * (width - left - right) / Math.max(values.length - 1, 1);
+          const points = values
+              .map((v, i) => `${x(i)},${y(v)}`)
+              .join(" ");
 
-    const y = v =>
-        top + (max - v) * (height - top - bottom) / range;
+          const area =
+              `${left},${y(0)} ${points} ${x(values.length - 1)},${y(0)}`;
 
-    const points = values
-        .map((v, i) => `${x(i)},${y(v)}`)
-        .join(" ");
+          const labelsSvg = labels.map((label, i) => `
+              <text
+                  x="${x(i)}"
+                  y="${height - 7}"
+                  text-anchor="middle"
+                  font-size="10"
+                  fill="#718096">
+                  ${escapeHtml(label)}
+              </text>
+          `).join("");
 
-    const area =
-        `${left},${y(0)} ${points} ${x(values.length - 1)},${y(0)}`;
+          const dots = values.map((v, i) => `
+              <circle
+                  cx="${x(i)}"
+                  cy="${y(v)}"
+                  r="4"
+                  fill="#119B75">
+                  <title>${number(v)}</title>
+              </circle>
+          `).join("");
 
-    const labelsSvg = labels.map((label, i) => `
-        <text
-            x="${x(i)}"
-            y="${height - 7}"
-            text-anchor="middle"
-            font-size="10"
-            fill="#718096">
-            ${escapeHtml(label)}
-        </text>
-    `).join("");
+          document.getElementById(elementId).innerHTML = `
+              <svg viewBox="0 0 ${width} ${height}"
+                   role="img"
+                   aria-label="نمودار روند سود پروژه">
 
-    const dots = values.map((v, i) => `
-        <circle
-            cx="${x(i)}"
-            cy="${y(v)}"
-            r="4"
-            fill="#119B75">
-            <title>${number(v)}</title>
-        </circle>
-    `).join("");
+                  <polygon
+                      points="${area}"
+                      fill="#119B75"
+                      opacity=".12"/>
 
-    document.getElementById(elementId).innerHTML = `
-        <svg viewBox="0 0 ${width} ${height}"
-             role="img"
-             aria-label="نمودار روند سود پروژه">
+                  <polyline
+                      points="${points}"
+                      fill="none"
+                      stroke="#119B75"
+                      stroke-width="3"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"/>
 
-            <polygon
-                points="${area}"
-                fill="#119B75"
-                opacity=".12"/>
+                  ${dots}
+                  ${labelsSvg}
 
-            <polyline
-                points="${points}"
-                fill="none"
-                stroke="#119B75"
-                stroke-width="3"
-                stroke-linecap="round"
-                stroke-linejoin="round"/>
+              </svg>
+          `;
+      }
 
-            ${dots}
-            ${labelsSvg}
+      function drawBarChart(elementId, labels, incomes, expenses) {
 
-        </svg>
-    `;
-}
+          const width = 500;
+          const height = 200;
+          const left = 10;
+          const right = 10;
+          const top = 12;
+          const bottom = 35;
 
-function drawBarChart(elementId, labels, incomes, expenses) {
+          const max = Math.max(...incomes, ...expenses, 1);
 
-    const width = 500;
-    const height = 200;
-    const left = 10;
-    const right = 10;
-    const top = 12;
-    const bottom = 35;
+          const groupWidth = (width - left - right) / labels.length;
+          const barWidth = Math.min(22, groupWidth * .28);
 
-    const max = Math.max(...incomes, ...expenses, 1);
+          let bars = "";
 
-    const groupWidth = (width - left - right) / labels.length;
-    const barWidth = Math.min(22, groupWidth * .28);
+          labels.forEach((label, i) => {
 
-    let bars = "";
+              const center = left + groupWidth * (i + .5);
 
-    labels.forEach((label, i) => {
+              const incomeHeight =
+                  incomes[i] / max * (height - top - bottom);
 
-        const center = left + groupWidth * (i + .5);
+              const expenseHeight =
+                  expenses[i] / max * (height - top - bottom);
 
-        const incomeHeight =
-            incomes[i] / max * (height - top - bottom);
+              bars += `
+                  <rect
+                      x="${center - barWidth - 2}"
+                      y="${height - bottom - incomeHeight}"
+                      width="${barWidth}"
+                      height="${incomeHeight}"
+                      rx="3"
+                      fill="#119B75">
 
-        const expenseHeight =
-            expenses[i] / max * (height - top - bottom);
+                      <title>درآمد: ${number(incomes[i])}</title>
+                  </rect>
 
-        bars += `
-            <rect
-                x="${center - barWidth - 2}"
-                y="${height - bottom - incomeHeight}"
-                width="${barWidth}"
-                height="${incomeHeight}"
-                rx="3"
-                fill="#119B75">
+                  <rect
+                      x="${center + 2}"
+                      y="${height - bottom - expenseHeight}"
+                      width="${barWidth}"
+                      height="${expenseHeight}"
+                      rx="3"
+                      fill="#287AC7">
 
-                <title>درآمد: ${number(incomes[i])}</title>
-            </rect>
+                      <title>هزینه: ${number(expenses[i])}</title>
+                  </rect>
 
-            <rect
-                x="${center + 2}"
-                y="${height - bottom - expenseHeight}"
-                width="${barWidth}"
-                height="${expenseHeight}"
-                rx="3"
-                fill="#287AC7">
+                  <text
+                      x="${center}"
+                      y="${height - 8}"
+                      text-anchor="middle"
+                      font-size="10"
+                      fill="#718096">
+                      ${escapeHtml(label)}
+                  </text>
+              `;
+          });
 
-                <title>هزینه: ${number(expenses[i])}</title>
-            </rect>
+          document.getElementById(elementId).innerHTML = `
+              <svg viewBox="0 0 ${width} ${height}"
+                   role="img"
+                   aria-label="نمودار مقایسه درآمد و هزینه">
 
-            <text
-                x="${center}"
-                y="${height - 8}"
-                text-anchor="middle"
-                font-size="10"
-                fill="#718096">
-                ${escapeHtml(label)}
-            </text>
-        `;
-    });
+                  ${bars}
 
-    document.getElementById(elementId).innerHTML = `
-        <svg viewBox="0 0 ${width} ${height}"
-             role="img"
-             aria-label="نمودار مقایسه درآمد و هزینه">
+              </svg>
+          `;
+      }
 
-            ${bars}
+      /* Transactions */
 
-        </svg>
-    `;
-}
+      function renderTransactions(transactions, pagination) {
 
-/* Transactions */
+          const body = document.getElementById("transactionBody");
 
-function renderTransactions(transactions, pagination) {
+          if (!transactions.length) {
 
-    const body = document.getElementById("transactionBody");
+              body.innerHTML = `
+                  <tr>
+                      <td colspan="4">تراکنشی برای نمایش وجود ندارد.</td>
+                  </tr>
+              `;
 
-    if (!transactions.length) {
+          } else {
 
-        body.innerHTML = `
-            <tr>
-                <td colspan="4">تراکنشی برای نمایش وجود ندارد.</td>
-            </tr>
-        `;
+              body.innerHTML = transactions.map(item => {
 
-    } else {
+                  const isIncome = item.transaction_type === "income";
 
-        body.innerHTML = transactions.map(item => {
+                  return `
+                      <tr>
 
-            const isIncome = item.transaction_type === "income";
+                          <td>${escapeHtml(item.transaction_date)}</td>
 
-            return `
-                <tr>
+                          <td class="transaction-type ${isIncome ? "income-text" : "expense-text"}">
+                              ${isIncome ? "دریافتی" : "هزینه"}
+                          </td>
 
-                    <td>${escapeHtml(item.transaction_date)}</td>
+                          <td>${escapeHtml(item.title)}</td>
 
-                    <td class="transaction-type ${isIncome ? "income-text" : "expense-text"}">
-                        ${isIncome ? "دریافتی" : "هزینه"}
-                    </td>
+                          <td class="${isIncome ? "income-text" : "expense-text"}">
+                              ${isIncome ? "+" : "-"}${number(item.amount)}
+                          </td>
 
-                    <td>${escapeHtml(item.title)}</td>
+                      </tr>
+                  `;
 
-                    <td class="${isIncome ? "income-text" : "expense-text"}">
-                        ${isIncome ? "+" : "-"}${number(item.amount)}
-                    </td>
+              }).join("");
+          }
 
-                </tr>
-            `;
+          const total = Number(pagination?.total || 0);
 
-        }).join("");
-    }
+          transactionHasMore = Boolean(pagination?.has_more);
 
-    const total = Number(pagination?.total || 0);
+          document.getElementById("paginationInfo").textContent =
+              `${number(total)} تراکنش`;
 
-    transactionHasMore = Boolean(pagination?.has_more);
+          document.getElementById("previousButton").disabled =
+              transactionOffset <= 0;
 
-    document.getElementById("paginationInfo").textContent =
-        `${number(total)} تراکنش`;
+          document.getElementById("nextButton").disabled =
+              !transactionHasMore;
+      }
 
-    document.getElementById("previousButton").disabled =
-        transactionOffset <= 0;
+      async function loadTransactions() {
 
-    document.getElementById("nextButton").disabled =
-        !transactionHasMore;
-}
+          const params = new URLSearchParams({
+              transaction_limit: transactionLimit,
+              transaction_offset: transactionOffset
+          });
 
-async function loadTransactions() {
+          if (transactionType) {
+              params.set("transaction_type", transactionType);
+          }
 
-    const params = new URLSearchParams({
-        transaction_limit: transactionLimit,
-        transaction_offset: transactionOffset
-    });
+          const body = document.getElementById("transactionBody");
 
-    if (transactionType) {
-        params.set("transaction_type", transactionType);
-    }
+          body.innerHTML = `
+              <tr>
+                  <td colspan="4">در حال دریافت اطلاعات...</td>
+              </tr>
+          `;
 
-    const body = document.getElementById("transactionBody");
+          try {
 
-    body.innerHTML = `
-        <tr>
-            <td colspan="4">در حال دریافت اطلاعات...</td>
-        </tr>
-    `;
+              const response = await fetch(`${API_URL}?${params}`);
 
-    try {
+              if (!response.ok) {
+                  throw new Error("خطا در دریافت تراکنش‌ها");
+              }
 
-        const response = await fetch(`${API_URL}?${params}`);
+              const data = await response.json();
 
-        if (!response.ok) {
-            throw new Error("خطا در دریافت تراکنش‌ها");
-        }
+              renderTransactions(
+                  data.transactions || [],
+                  data.transaction_pagination
+              );
 
-        const data = await response.json();
+          } catch (error) {
 
-        renderTransactions(
-            data.transactions || [],
-            data.transaction_pagination
-        );
+              body.innerHTML = `
+                  <tr>
+                      <td colspan="4">${escapeHtml(error.message)}</td>
+                  </tr>
+              `;
 
-    } catch (error) {
+          }
+      }
 
-        body.innerHTML = `
-            <tr>
-                <td colspan="4">${escapeHtml(error.message)}</td>
-            </tr>
-        `;
+      function changeTransactionFilter(value) {
+          transactionType = value;
+          transactionOffset = 0;
+          loadTransactions();
+      }
 
-    }
-}
+      function previousTransactions() {
 
-function changeTransactionFilter(value) {
-    transactionType = value;
-    transactionOffset = 0;
-    loadTransactions();
-}
+          if (transactionOffset >= transactionLimit) {
+              transactionOffset -= transactionLimit;
+              loadTransactions();
+          }
+      }
 
-function previousTransactions() {
+      function nextTransactions() {
 
-    if (transactionOffset >= transactionLimit) {
-        transactionOffset -= transactionLimit;
-        loadTransactions();
-    }
-}
+          if (transactionHasMore) {
+              transactionOffset += transactionLimit;
+              loadTransactions();
+          }
+      }
 
-function nextTransactions() {
+      /* Load project */
 
-    if (transactionHasMore) {
-        transactionOffset += transactionLimit;
-        loadTransactions();
-    }
-}
+      async function loadProject() {
 
-/* Load project */
+          try {
 
-async function loadProject() {
+              const response = await fetch(API_URL);
 
-    try {
+              if (!response.ok) {
+                  throw new Error(
+                      response.status === 404
+                          ? "پروژه مورد نظر پیدا نشد."
+                          : "خطا در دریافت اطلاعات پروژه."
+                  );
+              }
 
-        const response = await fetch(API_URL);
+              const data = await response.json();
 
-        if (!response.ok) {
-            throw new Error(
-                response.status === 404
-                    ? "پروژه مورد نظر پیدا نشد."
-                    : "خطا در دریافت اطلاعات پروژه."
-            );
-        }
+              renderPage(data);
 
-        const data = await response.json();
+          } catch (error) {
 
-        renderPage(data);
+              document.getElementById("pageContent").innerHTML = `
+                  <div class="error-message">
 
-    } catch (error) {
+                      ${escapeHtml(error.message)}
 
-        document.getElementById("pageContent").innerHTML = `
-            <div class="error-message">
+                      <br><br>
 
-                ${escapeHtml(error.message)}
+                      <button
+                          class="back-button"
+                          onclick="location.href='/projects'">
 
-                <br><br>
+                          بازگشت به لیست پروژه‌ها
 
-                <button
-                    class="back-button"
-                    onclick="location.href='/projects'">
+                      </button>
 
-                    بازگشت به لیست پروژه‌ها
+                  </div>
+              `;
 
-                </button>
+          }
+      }
 
-            </div>
-        `;
-
-    }
-}
-
-loadProject();
-</script>
-
-</body>
+      loadProject();
+    </script>
+  </body>
 </html>

@@ -1,4 +1,3 @@
-
 import sqlite3
 
 from fastapi import APIRouter, HTTPException, Query
@@ -6,11 +5,7 @@ from pydantic import BaseModel, Field
 
 from ..database.connection import get_connection
 
-
-router = APIRouter(
-    prefix="/api/projects",
-    tags=["Projects"]
-)
+router = APIRouter(prefix="/api/projects", tags=["Projects"])
 
 
 class ProjectCreate(BaseModel):
@@ -28,10 +23,7 @@ class ProjectUpdate(BaseModel):
 def calculate_financials(income, expenses):
     profit = income - expenses
 
-    profit_percent = (
-        round((profit / expenses) * 100, 2)
-        if expenses > 0 else 0
-    )
+    profit_percent = round((profit / expenses) * 100, 2) if expenses > 0 else 0
 
     if profit > 0:
         financial_status = "profitable"
@@ -59,14 +51,13 @@ def create_project(project: ProjectCreate):
             INSERT INTO projects (name, description, status)
             VALUES (?, ?, ?)
             """,
-            (project.name, project.description, project.status)
+            (project.name, project.description, project.status),
         )
 
         connection.commit()
 
         row = connection.execute(
-            "SELECT * FROM projects WHERE id = ?",
-            (cursor.lastrowid,)
+            "SELECT * FROM projects WHERE id = ?", (cursor.lastrowid,)
         ).fetchone()
 
         return dict(row)
@@ -118,8 +109,7 @@ def get_projects():
             project = dict(row)
 
             financials = calculate_financials(
-                project["total_income"],
-                project["total_expenses"]
+                project["total_income"], project["total_expenses"]
             )
 
             project.update(financials)
@@ -137,7 +127,7 @@ def get_project(
     project_id: int,
     transaction_limit: int = Query(default=20, ge=1, le=100),
     transaction_offset: int = Query(default=0, ge=0),
-    transaction_type: str | None = Query(default=None)
+    transaction_type: str | None = Query(default=None),
 ):
     connection = get_connection()
 
@@ -148,14 +138,11 @@ def get_project(
             FROM projects
             WHERE id = ?
             """,
-            (project_id,)
+            (project_id,),
         ).fetchone()
 
         if project_row is None:
-            raise HTTPException(
-                status_code=404,
-                detail="Project not found"
-            )
+            raise HTTPException(status_code=404, detail="Project not found")
 
         project = dict(project_row)
 
@@ -182,12 +169,11 @@ def get_project(
             FROM transactions
             WHERE project_id = ?
             """,
-            (project_id,)
+            (project_id,),
         ).fetchone()
 
         financials = calculate_financials(
-            financial_row["total_income"],
-            financial_row["total_expenses"]
+            financial_row["total_income"], financial_row["total_expenses"]
         )
 
         project.update(financials)
@@ -221,7 +207,7 @@ def get_project(
 
             ORDER BY month ASC
             """,
-            (project_id,)
+            (project_id,),
         ).fetchall()
 
         monthly_statistics = []
@@ -235,10 +221,7 @@ def get_project(
 
         # Transaction filters
         if transaction_type not in (None, "income", "expense"):
-            raise HTTPException(
-                status_code=400,
-                detail="Invalid transaction type"
-            )
+            raise HTTPException(status_code=400, detail="Invalid transaction type")
 
         transaction_query = """
             SELECT
@@ -275,29 +258,20 @@ def get_project(
             count_query += " AND transaction_type = ?"
             count_params.append(transaction_type)
 
-        filtered_count = connection.execute(
-            count_query,
-            count_params
-        ).fetchone()[0]
+        filtered_count = connection.execute(count_query, count_params).fetchone()[0]
 
         transaction_query += """
             ORDER BY transaction_date DESC, id DESC
             LIMIT ? OFFSET ?
         """
 
-        transaction_params.extend([
-            transaction_limit,
-            transaction_offset
-        ])
+        transaction_params.extend([transaction_limit, transaction_offset])
 
         transaction_rows = connection.execute(
-            transaction_query,
-            transaction_params
+            transaction_query, transaction_params
         ).fetchall()
 
-        transactions = [
-            dict(row) for row in transaction_rows
-        ]
+        transactions = [dict(row) for row in transaction_rows]
 
         return {
             "project": project,
@@ -308,11 +282,8 @@ def get_project(
                 "total": filtered_count,
                 "limit": transaction_limit,
                 "offset": transaction_offset,
-                "has_more": (
-                    transaction_offset + len(transactions)
-                    < filtered_count
-                )
-            }
+                "has_more": (transaction_offset + len(transactions) < filtered_count),
+            },
         }
 
     finally:
@@ -324,56 +295,39 @@ def update_project(project_id: int, project: ProjectUpdate):
     updates = project.model_dump(exclude_unset=True)
 
     if not updates:
-        raise HTTPException(
-            status_code=400,
-            detail="No fields provided"
-        )
+        raise HTTPException(status_code=400, detail="No fields provided")
 
     allowed_fields = {"name", "description", "status"}
 
     if not set(updates).issubset(allowed_fields):
-        raise HTTPException(
-            status_code=400,
-            detail="Invalid fields"
-        )
+        raise HTTPException(status_code=400, detail="Invalid fields")
 
     if "status" in updates and updates["status"] not in ("active", "inactive"):
-        raise HTTPException(
-            status_code=400,
-            detail="Invalid project status"
-        )
+        raise HTTPException(status_code=400, detail="Invalid project status")
 
     fields = list(updates.keys())
     values = list(updates.values())
 
-    query = ", ".join(
-        f"{field} = ?" for field in fields
-    )
+    query = ", ".join(f"{field} = ?" for field in fields)
 
     connection = get_connection()
 
     try:
         existing = connection.execute(
-            "SELECT id FROM projects WHERE id = ?",
-            (project_id,)
+            "SELECT id FROM projects WHERE id = ?", (project_id,)
         ).fetchone()
 
         if existing is None:
-            raise HTTPException(
-                status_code=404,
-                detail="Project not found"
-            )
+            raise HTTPException(status_code=404, detail="Project not found")
 
         connection.execute(
-            f"UPDATE projects SET {query} WHERE id = ?",
-            (*values, project_id)
+            f"UPDATE projects SET {query} WHERE id = ?", (*values, project_id)
         )
 
         connection.commit()
 
         row = connection.execute(
-            "SELECT * FROM projects WHERE id = ?",
-            (project_id,)
+            "SELECT * FROM projects WHERE id = ?", (project_id,)
         ).fetchone()
 
         return dict(row)
@@ -388,31 +342,22 @@ def delete_project(project_id: int):
 
     try:
         existing = connection.execute(
-            "SELECT id FROM projects WHERE id = ?",
-            (project_id,)
+            "SELECT id FROM projects WHERE id = ?", (project_id,)
         ).fetchone()
 
         if existing is None:
-            raise HTTPException(
-                status_code=404,
-                detail="Project not found"
-            )
+            raise HTTPException(status_code=404, detail="Project not found")
 
-        connection.execute(
-            "DELETE FROM projects WHERE id = ?",
-            (project_id,)
-        )
+        connection.execute("DELETE FROM projects WHERE id = ?", (project_id,))
 
         connection.commit()
 
-        return {
-            "message": "Project deleted successfully"
-        }
+        return {"message": "Project deleted successfully"}
 
     except sqlite3.IntegrityError:
         raise HTTPException(
             status_code=409,
-            detail="This project has transactions and cannot be deleted"
+            detail="This project has transactions and cannot be deleted",
         )
 
     finally:

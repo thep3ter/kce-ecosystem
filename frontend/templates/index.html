@@ -1,1370 +1,1449 @@
-
-<!DOCTYPE html>
+<!doctype html>
 <html lang="fa" dir="rtl">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="theme-color" content="#172F49">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#172F49" />
     <title>{{ title }} | KCE</title>
 
-    <link rel="stylesheet" href="/static/css/style.css">
+    <link rel="stylesheet" href="/static/css/style.css" />
 
     <style>
-        :root {
-            --navy: #172F49;
-            --green: #119B75;
-            --bg: #F3F6FA;
-            --muted: #718096;
-            --border: #E5EAF0;
-        }
+      :root {
+        --navy: #172f49;
+        --green: #119b75;
+        --bg: #f3f6fa;
+        --muted: #718096;
+        --border: #e5eaf0;
+      }
 
-        * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        background: var(--bg);
+        font-family: Vazirmatn, sans-serif;
+      }
 
-        body {
-            margin: 0;
-            background: var(--bg);
-            font-family: Vazirmatn, sans-serif;
-        }
+      .dashboard {
+        min-height: 100vh;
+        min-width: 0;
+        overflow-x: hidden;
+      }
 
-        .dashboard {
-            min-height: 100vh;
-            min-width: 0;
-            overflow-x: hidden;
-        }
+      .main-content {
+        flex: 1;
+        min-width: 0;
+        padding: 22px 26px;
+      }
 
-        .main-content {
-            flex: 1;
-            min-width: 0;
-            padding: 22px 26px;
-        }
+      /* Sidebar */
 
-        /* Sidebar */
+      .dashboard > .sidebar {
+        width: 230px;
+        flex-shrink: 0;
+        background: var(--navy);
+        color: white;
+        padding: 24px 15px;
+        display: flex;
+        flex-direction: column;
+      }
 
-        .dashboard > .sidebar {
-            width: 230px;
-            flex-shrink: 0;
-            background: var(--navy);
-            color: white;
-            padding: 24px 15px;
-            display: flex;
-            flex-direction: column;
-        }
+      .dashboard > .sidebar .brand {
+        text-align: center;
+        padding: 5px 0 35px;
+      }
 
-        .dashboard > .sidebar .brand {
-            text-align: center;
-            padding: 5px 0 35px;
-        }
+      .dashboard > .sidebar .brand-icon {
+        width: 42px;
+        height: 42px;
+        margin: 0 auto 8px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #12c69a;
+        font-size: 35px;
+      }
 
-        .dashboard > .sidebar .brand-icon {
-            width: 42px;
-            height: 42px;
-            margin: 0 auto 8px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: #12C69A;
-            font-size: 35px;
-        }
+      .dashboard > .sidebar .brand h2 {
+        font-size: 22px;
+        margin: 4px 0;
+        color: white;
+      }
 
-        .dashboard > .sidebar .brand h2 {
-            font-size: 22px;
-            margin: 4px 0;
-            color: white;
-        }
+      .dashboard > .sidebar .brand p {
+        font-size: 10px;
+        color: #afc1d3;
+        margin: 0;
+      }
 
-        .dashboard > .sidebar .brand p {
-            font-size: 10px;
-            color: #AFC1D3;
-            margin: 0;
-        }
+      .dashboard > .sidebar .sidebar-menu {
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 9px;
+        width: 100%;
+      }
 
-        .dashboard > .sidebar .sidebar-menu {
-            display: flex;
-            flex-direction: column;
-            align-items: stretch;
-            gap: 9px;
-            width: 100%;
-        }
+      .dashboard > .sidebar .sidebar-menu .menu-item {
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        gap: 12px;
+        width: 100%;
+        padding: 14px 12px;
+        border-radius: 10px;
+        color: #d8e3ef;
+        font-size: 13px;
+        text-decoration: none;
+        transition: 0.2s;
+      }
 
-        .dashboard > .sidebar .sidebar-menu .menu-item {
-            display: flex;
-            flex-direction: row;
-            align-items: center;
-            gap: 12px;
-            width: 100%;
-            padding: 14px 12px;
-            border-radius: 10px;
-            color: #D8E3EF;
-            font-size: 13px;
-            text-decoration: none;
-            transition: .2s;
-        }
+      .dashboard > .sidebar .sidebar-menu .menu-item:hover,
+      .dashboard > .sidebar .sidebar-menu .menu-item.active {
+        background: var(--green);
+        color: white;
+      }
 
-        .dashboard > .sidebar .sidebar-menu .menu-item:hover,
-        .dashboard > .sidebar .sidebar-menu .menu-item.active {
-            background: var(--green);
-            color: white;
-        }
+      .dashboard > .sidebar .sidebar-menu svg {
+        width: 20px;
+        height: 20px;
+        flex-shrink: 0;
+        fill: none;
+        stroke: currentColor;
+        stroke-width: 1.8;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
 
-        .dashboard > .sidebar .sidebar-menu svg {
-            width: 20px;
-            height: 20px;
-            flex-shrink: 0;
-            fill: none;
-            stroke: currentColor;
-            stroke-width: 1.8;
-            stroke-linecap: round;
-            stroke-linejoin: round;
-        }
+      .dashboard > .sidebar .sidebar-footer {
+        margin-top: auto;
+        border: 1px solid #31506c;
+        border-radius: 12px;
+        padding: 18px 10px;
+        text-align: center;
+        color: #c6d5e4;
+      }
 
-        .dashboard > .sidebar .sidebar-footer {
-            margin-top: auto;
-            border: 1px solid #31506C;
-            border-radius: 12px;
-            padding: 18px 10px;
-            text-align: center;
-            color: #C6D5E4;
-        }
+      .dashboard > .sidebar .sidebar-footer .footer-chart {
+        font-size: 22px;
+        margin-bottom: 8px;
+      }
 
-        .dashboard > .sidebar .sidebar-footer .footer-chart {
-            font-size: 22px;
-            margin-bottom: 8px;
-        }
+      .dashboard > .sidebar .sidebar-footer h3 {
+        font-size: 12px;
+        margin: 0 0 5px;
+        color: white;
+      }
 
-        .dashboard > .sidebar .sidebar-footer h3 {
-            font-size: 12px;
-            margin: 0 0 5px;
-            color: white;
-        }
+      .dashboard > .sidebar .sidebar-footer p {
+        font-size: 11px;
+        margin: 0;
+        color: #c6d5e4;
+      }
 
-        .dashboard > .sidebar .sidebar-footer p {
-            font-size: 11px;
-            margin: 0;
-            color: #C6D5E4;
-        }
+      /* Header */
 
-        /* Header */
+      .dashboard .top-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 15px;
+        margin-bottom: 22px;
+        padding: 5px 0;
+      }
 
-        .dashboard .top-header {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 15px;
-            margin-bottom: 22px;
-            padding: 5px 0;
-        }
+      .dashboard .header-start {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        min-width: 0;
+      }
 
-        .dashboard .header-start {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            min-width: 0;
-        }
+      .dashboard .page-title {
+        min-width: 0;
+      }
 
-        .dashboard .page-title { min-width: 0; }
+      .dashboard .page-title h1 {
+        font-size: 20px;
+        margin: 0 0 6px;
+        font-weight: 800;
+      }
 
-        .dashboard .page-title h1 {
-            font-size: 20px;
-            margin: 0 0 6px;
-            font-weight: 800;
-        }
+      .dashboard .page-title p {
+        font-size: 12px;
+        color: var(--muted);
+        margin: 0;
+      }
 
-        .dashboard .page-title p {
-            font-size: 12px;
-            color: var(--muted);
-            margin: 0;
-        }
+      .dashboard .header-actions {
+        display: flex;
+        align-items: center;
+        gap: 15px;
+      }
 
-        .dashboard .header-actions {
-            display: flex;
-            align-items: center;
-            gap: 15px;
-        }
+      .dashboard .user-profile {
+        display: flex;
+        align-items: center;
+        gap: 9px;
+        font-size: 12px;
+        color: #475569;
+        white-space: nowrap;
+      }
 
-        .dashboard .user-profile {
-            display: flex;
-            align-items: center;
-            gap: 9px;
-            font-size: 12px;
-            color: #475569;
-            white-space: nowrap;
-        }
+      .dashboard .user-avatar {
+        width: 37px;
+        height: 37px;
+        border-radius: 50%;
+        background: #e8eef5;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 17px;
+      }
 
-        .dashboard .user-avatar {
-            width: 37px;
-            height: 37px;
-            border-radius: 50%;
-            background: #E8EEF5;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 17px;
-        }
+      .dashboard .refresh-button {
+        background: var(--navy);
+        color: white;
+        border: none;
+        border-radius: 9px;
+        padding: 10px 15px;
+        font-size: 12px;
+        font-family: inherit;
+        cursor: pointer;
+        white-space: nowrap;
+      }
 
-        .dashboard .refresh-button {
-            background: var(--navy);
-            color: white;
-            border: none;
-            border-radius: 9px;
-            padding: 10px 15px;
-            font-size: 12px;
-            font-family: inherit;
-            cursor: pointer;
-            white-space: nowrap;
-        }
+      .dashboard .refresh-button:disabled {
+        opacity: 0.6;
+        cursor: wait;
+      }
 
-        .dashboard .refresh-button:disabled {
-            opacity: .6;
-            cursor: wait;
-        }
+      .dashboard .last-update {
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+        color: var(--muted);
+        font-size: 10px;
+        white-space: nowrap;
+      }
 
-        .dashboard .last-update {
-            display: flex;
-            flex-direction: column;
-            gap: 4px;
-            color: var(--muted);
-            font-size: 10px;
-            white-space: nowrap;
-        }
+      .dashboard .last-update strong {
+        color: #475569;
+        font-size: 11px;
+      }
 
-        .dashboard .last-update strong {
-            color: #475569;
-            font-size: 11px;
-        }
+      .mobile-menu-button {
+        display: none;
+        align-items: center;
+        justify-content: center;
+        width: 42px;
+        height: 42px;
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        background: white;
+        color: var(--navy);
+        font-size: 22px;
+        cursor: pointer;
+        flex-shrink: 0;
+      }
 
-        .mobile-menu-button {
-            display: none;
-            align-items: center;
-            justify-content: center;
-            width: 42px;
-            height: 42px;
-            border: 1px solid var(--border);
-            border-radius: 10px;
-            background: white;
-            color: var(--navy);
-            font-size: 22px;
-            cursor: pointer;
-            flex-shrink: 0;
-        }
+      /* Statistics */
 
-        .mobile-menu-overlay { display: none; }
+      .dashboard .stats-grid {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 16px;
+        margin-bottom: 22px;
+      }
 
-        /* Statistics */
+      .dashboard .stat-card {
+        min-width: 0;
+      }
 
-        .dashboard .stats-grid {
-            display: grid;
-            grid-template-columns: repeat(4, minmax(0, 1fr));
-            gap: 16px;
-            margin-bottom: 22px;
-        }
+      .dashboard .stat-card h2 {
+        overflow-wrap: anywhere;
+        direction: rtl;
+      }
 
-        .dashboard .stat-card { min-width: 0; }
+      /* Charts layout */
 
-        .dashboard .stat-card h2 {
-            overflow-wrap: anywhere;
-            direction: rtl;
-        }
+      .dashboard .charts-grid {
+        display: grid;
+        grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+        gap: 18px;
+        margin-bottom: 22px;
+      }
 
-        /* Charts layout */
+      .dashboard .bottom-grid {
+        display: grid;
+        grid-template-columns: minmax(0, 1.7fr) minmax(260px, 1fr);
+        gap: 18px;
+        margin-bottom: 22px;
+      }
 
-        .dashboard .charts-grid {
-            display: grid;
-            grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
-            gap: 18px;
-            margin-bottom: 22px;
-        }
+      .dashboard .panel {
+        min-width: 0;
+      }
 
-        .dashboard .bottom-grid {
-            display: grid;
-            grid-template-columns: minmax(0, 1.7fr) minmax(260px, 1fr);
-            gap: 18px;
-            margin-bottom: 22px;
-        }
+      .dashboard .panel-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+      }
 
-        .dashboard .panel { min-width: 0; }
+      .dashboard .panel-header h3 {
+        margin: 0;
+      }
 
-        .dashboard .panel-header {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 12px;
-        }
+      .dashboard .chart-legend {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
 
-        .dashboard .panel-header h3 { margin: 0; }
+      .dashboard .legend-dot {
+        display: inline-block;
+        width: 9px;
+        height: 9px;
+        border-radius: 50%;
+        margin-left: 5px;
+        flex-shrink: 0;
+      }
 
-        .dashboard .chart-legend {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-        }
+      .dashboard .legend-dot.income {
+        background: #16845b;
+      }
+      .dashboard .legend-dot.expense {
+        background: #64748b;
+      }
+      .dashboard .legend-dot.blue-dot {
+        background: #64748b;
+      }
+      .dashboard .legend-dot.yellow-dot {
+        background: #e5b84b;
+      }
+      .dashboard .legend-dot.purple-dot {
+        background: #8b78b8;
+      }
 
-        .dashboard .legend-dot {
-            display: inline-block;
-            width: 9px;
-            height: 9px;
-            border-radius: 50%;
-            margin-left: 5px;
-            flex-shrink: 0;
-        }
-
-        .dashboard .legend-dot.income { background: #16845B; }
-        .dashboard .legend-dot.expense { background: #64748B; }
-        .dashboard .legend-dot.blue-dot { background: #64748B; }
-        .dashboard .legend-dot.yellow-dot { background: #E5B84B; }
-        .dashboard .legend-dot.purple-dot { background: #8B78B8; }
-
-        /* =====================================
+      /* =====================================
            Original Professional Bar Chart
         ===================================== */
 
-        .dashboard .comparison-panel {
-            overflow: hidden;
-        }
+      .dashboard .comparison-panel {
+        overflow: hidden;
+      }
 
-        .dashboard .bar-chart {
-            position: relative;
-            min-height: 260px;
-            padding: 25px 15px 10px;
-            display: flex;
-            align-items: flex-end;
-            justify-content: space-around;
-            gap: 20px;
-            background: repeating-linear-gradient(
-                to top,
-                transparent 0,
-                transparent 49px,
-                #e9edf1 50px
-            );
-            border-radius: 12px;
-            overflow-x: auto;
-        }
+      .dashboard .bar-chart {
+        position: relative;
+        min-height: 260px;
+        padding: 25px 15px 10px;
+        display: flex;
+        align-items: flex-end;
+        justify-content: space-around;
+        gap: 20px;
+        background: repeating-linear-gradient(
+          to top,
+          transparent 0,
+          transparent 49px,
+          #e9edf1 50px
+        );
+        border-radius: 12px;
+        overflow-x: auto;
+      }
 
-        .dashboard .chart-group {
-            flex: 1;
-            min-width: 65px;
-            height: 100%;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: flex-end;
-            gap: 12px;
-            text-align: center;
-        }
+      .dashboard .chart-group {
+        flex: 1;
+        min-width: 65px;
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: flex-end;
+        gap: 12px;
+        text-align: center;
+      }
 
-        .dashboard .chart-group > span {
-            font-size: 12px;
-            color: #64748B;
-            white-space: nowrap;
-            max-width: 100%;
-            overflow: hidden;
-            text-overflow: ellipsis;
-        }
+      .dashboard .chart-group > span {
+        font-size: 12px;
+        color: #64748b;
+        white-space: nowrap;
+        max-width: 100%;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
 
-        .dashboard .bars {
-            height: 190px;
-            min-height: 190px;
-            width: 100%;
-            display: flex;
-            align-items: flex-end;
-            justify-content: center;
-            gap: 8px;
-        }
+      .dashboard .bars {
+        height: 190px;
+        min-height: 190px;
+        width: 100%;
+        display: flex;
+        align-items: flex-end;
+        justify-content: center;
+        gap: 8px;
+      }
 
-        .dashboard .bar {
-            width: 24px;
-            max-width: 35%;
-            min-height: 0;
-            border-radius: 7px 7px 2px 2px;
-            transition: height .4s ease, opacity .2s ease;
-            position: relative;
-        }
+      .dashboard .bar {
+        width: 24px;
+        max-width: 35%;
+        min-height: 0;
+        border-radius: 7px 7px 2px 2px;
+        transition:
+          height 0.4s ease,
+          opacity 0.2s ease;
+        position: relative;
+      }
 
-        .dashboard .income-bar {
-            background: linear-gradient(180deg, #24a879, #16845B);
-            box-shadow: 0 3px 8px rgba(22, 132, 91, .15);
-        }
+      .dashboard .income-bar {
+        background: linear-gradient(180deg, #24a879, #16845b);
+        box-shadow: 0 3px 8px rgba(22, 132, 91, 0.15);
+      }
 
-        .dashboard .expense-bar {
-            background: linear-gradient(180deg, #8da1b3, #64748B);
-        }
+      .dashboard .expense-bar {
+        background: linear-gradient(180deg, #8da1b3, #64748b);
+      }
 
-        .dashboard .bar:hover {
-            opacity: .75;
-            transform: translateY(-3px);
-        }
+      .dashboard .bar:hover {
+        opacity: 0.75;
+        transform: translateY(-3px);
+      }
 
-        .dashboard .chart-legend {
-            display: flex;
-            align-items: center;
-            gap: 18px;
-            font-size: 12px;
-        }
+      .dashboard .chart-legend {
+        display: flex;
+        align-items: center;
+        gap: 18px;
+        font-size: 12px;
+      }
 
-        .dashboard .chart-legend .legend-dot.income {
-            background: #16845B;
-        }
+      .dashboard .chart-legend .legend-dot.income {
+        background: #16845b;
+      }
 
-        .dashboard .chart-legend .legend-dot.expense {
-            background: #64748B;
-        }
+      .dashboard .chart-legend .legend-dot.expense {
+        background: #64748b;
+      }
 
-        /* =====================================
+      /* =====================================
            Original Professional Donut Chart
         ===================================== */
 
+      .dashboard .share-content {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 30px;
+        flex-wrap: wrap;
+        padding: 20px 10px;
+      }
+
+      .dashboard .donut-chart {
+        width: 190px;
+        height: 190px;
+        min-width: 190px;
+        flex-shrink: 0;
+        border-radius: 50%;
+        background: conic-gradient(
+          #16845b 0% 25%,
+          #64748b 25% 58%,
+          #e5b84b 58% 80%,
+          #8b78b8 80% 100%
+        );
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        position: relative;
+        box-shadow: 0 5px 18px rgba(38, 55, 70, 0.1);
+      }
+
+      .dashboard .donut-chart::before {
+        content: "";
+        position: absolute;
+        width: 125px;
+        height: 125px;
+        background: white;
+        border-radius: 50%;
+      }
+
+      .dashboard .donut-center {
+        position: relative;
+        z-index: 1;
+        width: auto;
+        height: auto;
+        background: transparent;
+        border-radius: 0;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 5px;
+      }
+
+      .dashboard .donut-center strong {
+        font-size: 27px;
+        color: #263746;
+        font-weight: 800;
+      }
+
+      .dashboard .donut-center span {
+        font-size: 12px;
+        color: #64748b;
+      }
+
+      .dashboard .share-legend {
+        display: flex;
+        flex-direction: column;
+        gap: 17px;
+        min-width: 125px;
+        flex: 1;
+      }
+
+      .dashboard .share-legend p {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        color: #64748b;
+        font-size: 13px;
+        margin: 0;
+      }
+
+      .dashboard .share-legend b {
+        color: #263746;
+        margin-right: auto;
+        font-weight: 700;
+        white-space: nowrap;
+      }
+
+      /* Table */
+
+      .dashboard .table-wrapper {
+        width: 100%;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        margin-top: 15px;
+      }
+
+      .dashboard .table-wrapper table {
+        min-width: 850px;
+        width: 100%;
+      }
+
+      .dashboard .table-wrapper td {
+        white-space: nowrap;
+      }
+      .dashboard .positive {
+        color: #119b75;
+      }
+      .dashboard .negative {
+        color: #dc5454;
+      }
+      .dashboard .status {
+        display: inline-block;
+      }
+
+      /* Insights */
+
+      .dashboard .insight-item {
+        display: flex;
+        align-items: flex-start;
+        gap: 10px;
+      }
+
+      .dashboard .insight-item > span {
+        flex-shrink: 0;
+      }
+      .dashboard .insight-item p {
+        margin: 0;
+        line-height: 2;
+      }
+
+      /* Loading and error */
+
+      .dashboard .loading-state,
+      .dashboard .empty-state,
+      .dashboard .error-state {
+        width: 100%;
+        padding: 30px 15px;
+        text-align: center;
+        color: var(--muted);
+        font-size: 13px;
+      }
+
+      .dashboard .data-error {
+        display: none;
+        padding: 12px 15px;
+        margin-bottom: 15px;
+        border-radius: 9px;
+        background: #feecec;
+        color: #b42318;
+        font-size: 12px;
+      }
+
+      /* Tablet */
+
+      @media (max-width: 1100px) {
+        .dashboard .charts-grid,
+        .dashboard .bottom-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .dashboard .stats-grid {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+      }
+
+      @media (max-width: 900px) {
+        .dashboard .main-content {
+          width: 100%;
+          margin-right: 0;
+          margin-left: 0;
+        }
+
+        .dashboard .header-actions {
+          gap: 10px;
+        }
+        .dashboard .last-update {
+          display: none;
+        }
+      }
+
+      /* Mobile */
+
+      @media (max-width: 750px) {
+        .dashboard {
+          display: block;
+          width: 100%;
+          min-height: 100vh;
+        }
+
+        .dashboard > .sidebar {
+          position: fixed;
+          top: 0;
+          right: 0;
+          bottom: 0;
+          width: 270px;
+          max-width: 85vw;
+          height: 100dvh;
+          min-height: 0;
+          z-index: 1002;
+          overflow-y: auto;
+          transform: translateX(110%);
+          transition: transform 0.25s ease;
+          box-shadow: none;
+        }
+
+        .dashboard > .sidebar.is-open {
+          transform: translateX(0);
+          box-shadow: -8px 0 30px rgba(0, 0, 0, 0.15);
+        }
+
+        .dashboard > .sidebar .brand {
+          padding-bottom: 30px;
+        }
+
+        .dashboard > .sidebar .sidebar-menu {
+          flex-direction: column;
+          align-items: stretch;
+          gap: 9px;
+        }
+
+        .dashboard > .sidebar .sidebar-menu .menu-item {
+          width: 100%;
+          justify-content: flex-start;
+        }
+
+        .dashboard > .sidebar .sidebar-footer {
+          margin-top: auto;
+        }
+
+        .mobile-menu-overlay {
+          display: block;
+          position: fixed;
+          inset: 0;
+          z-index: 1001;
+          background: rgba(15, 23, 42, 0.45);
+          opacity: 0;
+          visibility: hidden;
+          transition:
+            opacity 0.25s ease,
+            visibility 0.25s ease;
+        }
+
+        .mobile-menu-overlay.is-visible {
+          opacity: 1;
+          visibility: visible;
+        }
+
+        .dashboard .main-content {
+          width: 100%;
+          padding: 15px 13px;
+          margin: 0;
+        }
+
+        .dashboard .top-header {
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          gap: 10px;
+          padding: 5px 0;
+          margin-bottom: 18px;
+        }
+
+        .dashboard .header-start {
+          display: flex;
+          align-items: center;
+          gap: 10px;
+          flex: 1;
+          width: 100%;
+          justify-content: flex-start;
+        }
+
+        .mobile-menu-button {
+          display: inline-flex;
+          margin: 0;
+        }
+
+        .dashboard .page-title {
+          flex: 1;
+          min-width: 0;
+          text-align: right;
+        }
+
+        .dashboard .page-title h1 {
+          font-size: 17px;
+          margin: 0 0 5px;
+        }
+
+        .dashboard .page-title p {
+          font-size: 10px;
+          line-height: 1.8;
+        }
+
+        .dashboard .header-actions {
+          display: flex;
+          align-items: center;
+          gap: 7px;
+          flex-shrink: 0;
+        }
+
+        .dashboard .user-profile {
+          font-size: 11px;
+          gap: 6px;
+        }
+
+        .dashboard .user-avatar {
+          width: 33px;
+          height: 33px;
+          font-size: 15px;
+        }
+
+        .dashboard .refresh-button,
+        .dashboard .last-update {
+          display: none;
+        }
+
+        .dashboard .stats-grid {
+          display: grid;
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+          gap: 10px;
+          margin-bottom: 18px;
+        }
+
+        .dashboard .stat-card {
+          min-width: 0;
+          padding: 14px;
+        }
+
+        .dashboard .stat-card h2 {
+          font-size: 19px;
+          overflow-wrap: anywhere;
+        }
+
+        .dashboard .stat-card p,
+        .dashboard .stat-top > span:first-child {
+          font-size: 11px;
+        }
+
+        .dashboard .stat-icon {
+          width: 34px;
+          height: 34px;
+          flex-shrink: 0;
+        }
+
+        .dashboard .charts-grid,
+        .dashboard .bottom-grid {
+          display: grid;
+          grid-template-columns: minmax(0, 1fr);
+          gap: 14px;
+          margin-bottom: 18px;
+        }
+
+        .dashboard .panel {
+          width: 100%;
+          min-width: 0;
+          padding: 15px;
+          overflow: hidden;
+        }
+
+        .dashboard .panel-header {
+          flex-wrap: wrap;
+          gap: 10px;
+        }
+
+        .dashboard .panel-header h3 {
+          font-size: 13px;
+          line-height: 1.9;
+        }
+
+        .dashboard .chart-legend {
+          display: flex;
+          flex-wrap: wrap;
+          gap: 10px;
+          font-size: 11px;
+        }
+
+        /* Bar chart mobile: original proportions */
+
+        .dashboard .comparison-panel {
+          overflow-x: auto;
+          -webkit-overflow-scrolling: touch;
+        }
+
+        .dashboard .comparison-panel .bar-chart {
+          width: 100%;
+          min-width: 470px;
+          min-height: 230px;
+          height: 230px;
+          gap: 8px;
+          padding: 18px 5px 10px;
+        }
+
+        .dashboard .comparison-panel .chart-group {
+          min-width: 65px;
+          height: 100%;
+          gap: 9px;
+        }
+
+        .dashboard .comparison-panel .bars {
+          height: 165px;
+          min-height: 165px;
+          gap: 4px;
+        }
+
+        .dashboard .comparison-panel .bar {
+          width: 17px;
+        }
+
+        .dashboard .comparison-panel .chart-group > span {
+          font-size: 10px;
+        }
+
+        /* Donut chart mobile */
+
         .dashboard .share-content {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 30px;
-            flex-wrap: wrap;
-            padding: 20px 10px;
+          flex-wrap: wrap;
+          justify-content: center;
+          gap: 20px;
+          padding: 12px 0;
         }
 
         .dashboard .donut-chart {
-            width: 190px;
-            height: 190px;
-            min-width: 190px;
-            flex-shrink: 0;
-            border-radius: 50%;
-            background: conic-gradient(
-                #16845B 0% 25%,
-                #64748B 25% 58%,
-                #E5B84B 58% 80%,
-                #8B78B8 80% 100%
-            );
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            position: relative;
-            box-shadow: 0 5px 18px rgba(38, 55, 70, .10);
+          width: 165px;
+          height: 165px;
+          min-width: 165px;
+          flex-shrink: 0;
         }
 
         .dashboard .donut-chart::before {
-            content: "";
-            position: absolute;
-            width: 125px;
-            height: 125px;
-            background: white;
-            border-radius: 50%;
-        }
-
-        .dashboard .donut-center {
-            position: relative;
-            z-index: 1;
-            width: auto;
-            height: auto;
-            background: transparent;
-            border-radius: 0;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            gap: 5px;
+          width: 110px;
+          height: 110px;
         }
 
         .dashboard .donut-center strong {
-            font-size: 27px;
-            color: #263746;
-            font-weight: 800;
-        }
-
-        .dashboard .donut-center span {
-            font-size: 12px;
-            color: #64748B;
+          font-size: 23px;
         }
 
         .dashboard .share-legend {
-            display: flex;
-            flex-direction: column;
-            gap: 17px;
-            min-width: 125px;
-            flex: 1;
+          width: 100%;
+          max-width: 280px;
+          min-width: 0;
         }
 
         .dashboard .share-legend p {
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            color: #64748B;
-            font-size: 13px;
-            margin: 0;
+          font-size: 12px;
         }
 
-        .dashboard .share-legend b {
-            color: #263746;
-            margin-right: auto;
-            font-weight: 700;
-            white-space: nowrap;
+        .dashboard .table-panel {
+          overflow: hidden;
         }
-
-        /* Table */
-
         .dashboard .table-wrapper {
-            width: 100%;
-            overflow-x: auto;
-            -webkit-overflow-scrolling: touch;
-            margin-top: 15px;
+          margin-top: 12px;
         }
-
-        .dashboard .table-wrapper table {
-            min-width: 850px;
-            width: 100%;
+        .dashboard .insights-panel {
+          width: 100%;
         }
-
-        .dashboard .table-wrapper td { white-space: nowrap; }
-        .dashboard .positive { color: #119B75; }
-        .dashboard .negative { color: #DC5454; }
-        .dashboard .status { display: inline-block; }
-
-        /* Insights */
 
         .dashboard .insight-item {
-            display: flex;
-            align-items: flex-start;
-            gap: 10px;
+          gap: 10px;
         }
 
-        .dashboard .insight-item > span { flex-shrink: 0; }
-        .dashboard .insight-item p { margin: 0; line-height: 2; }
+        .dashboard .insight-item p {
+          font-size: 12px;
+          line-height: 1.9;
+        }
+      }
 
-        /* Loading and error */
+      /* Small phones */
 
-        .dashboard .loading-state,
-        .dashboard .empty-state,
-        .dashboard .error-state {
-            width: 100%;
-            padding: 30px 15px;
-            text-align: center;
-            color: var(--muted);
-            font-size: 13px;
+      @media (max-width: 400px) {
+        .dashboard .main-content {
+          padding: 10px;
+        }
+        .dashboard .top-header {
+          gap: 7px;
         }
 
-        .dashboard .data-error {
-            display: none;
-            padding: 12px 15px;
-            margin-bottom: 15px;
-            border-radius: 9px;
-            background: #FEECEC;
-            color: #B42318;
-            font-size: 12px;
+        .dashboard .page-title h1 {
+          font-size: 15px;
+        }
+        .dashboard .page-title p {
+          font-size: 9px;
+        }
+        .dashboard .header-actions {
+          gap: 5px;
+        }
+        .dashboard .user-profile {
+          font-size: 10px;
         }
 
-        /* Tablet */
-
-        @media (max-width: 1100px) {
-            .dashboard .charts-grid,
-            .dashboard .bottom-grid {
-                grid-template-columns: 1fr;
-            }
-
-            .dashboard .stats-grid {
-                grid-template-columns: repeat(2, minmax(0, 1fr));
-            }
+        .dashboard .user-avatar {
+          width: 29px;
+          height: 29px;
         }
 
-        @media (max-width: 900px) {
-            .dashboard .main-content {
-                width: 100%;
-                margin-right: 0;
-                margin-left: 0;
-            }
-
-            .dashboard .header-actions { gap: 10px; }
-            .dashboard .last-update { display: none; }
+        .mobile-menu-button {
+          width: 38px;
+          height: 38px;
         }
 
-        /* Mobile */
-
-        @media (max-width: 750px) {
-            .dashboard {
-                display: block;
-                width: 100%;
-                min-height: 100vh;
-            }
-
-            .dashboard > .sidebar {
-                position: fixed;
-                top: 0;
-                right: 0;
-                bottom: 0;
-                width: 270px;
-                max-width: 85vw;
-                height: 100dvh;
-                min-height: 0;
-                z-index: 1002;
-                overflow-y: auto;
-                transform: translateX(110%);
-                transition: transform .25s ease;
-                box-shadow: none;
-            }
-
-            .dashboard > .sidebar.is-open {
-                transform: translateX(0);
-                box-shadow: -8px 0 30px rgba(0,0,0,.15);
-            }
-
-            .dashboard > .sidebar .brand { padding-bottom: 30px; }
-
-            .dashboard > .sidebar .sidebar-menu {
-                flex-direction: column;
-                align-items: stretch;
-                gap: 9px;
-            }
-
-            .dashboard > .sidebar .sidebar-menu .menu-item {
-                width: 100%;
-                justify-content: flex-start;
-            }
-
-            .dashboard > .sidebar .sidebar-footer { margin-top: auto; }
-
-            .mobile-menu-overlay {
-                display: block;
-                position: fixed;
-                inset: 0;
-                z-index: 1001;
-                background: rgba(15,23,42,.45);
-                opacity: 0;
-                visibility: hidden;
-                transition: opacity .25s ease, visibility .25s ease;
-            }
-
-            .mobile-menu-overlay.is-visible {
-                opacity: 1;
-                visibility: visible;
-            }
-
-            .dashboard .main-content {
-                width: 100%;
-                padding: 15px 13px;
-                margin: 0;
-            }
-
-            .dashboard .top-header {
-                display: flex;
-                align-items: center;
-                justify-content: space-between;
-                gap: 10px;
-                padding: 5px 0;
-                margin-bottom: 18px;
-            }
-
-            .dashboard .header-start {
-                display: flex;
-                align-items: center;
-                gap: 10px;
-                flex: 1;
-                width: 100%;
-                justify-content: flex-start;
-            }
-
-            .mobile-menu-button {
-                display: inline-flex;
-                margin: 0;
-            }
-
-            .dashboard .page-title {
-                flex: 1;
-                min-width: 0;
-                text-align: right;
-            }
-
-            .dashboard .page-title h1 {
-                font-size: 17px;
-                margin: 0 0 5px;
-            }
-
-            .dashboard .page-title p {
-                font-size: 10px;
-                line-height: 1.8;
-            }
-
-            .dashboard .header-actions {
-                display: flex;
-                align-items: center;
-                gap: 7px;
-                flex-shrink: 0;
-            }
-
-            .dashboard .user-profile {
-                font-size: 11px;
-                gap: 6px;
-            }
-
-            .dashboard .user-avatar {
-                width: 33px;
-                height: 33px;
-                font-size: 15px;
-            }
-
-            .dashboard .refresh-button,
-            .dashboard .last-update { display: none; }
-
-            .dashboard .stats-grid {
-                display: grid;
-                grid-template-columns: repeat(2, minmax(0, 1fr));
-                gap: 10px;
-                margin-bottom: 18px;
-            }
-
-            .dashboard .stat-card {
-                min-width: 0;
-                padding: 14px;
-            }
-
-            .dashboard .stat-card h2 {
-                font-size: 19px;
-                overflow-wrap: anywhere;
-            }
-
-            .dashboard .stat-card p,
-            .dashboard .stat-top > span:first-child {
-                font-size: 11px;
-            }
-
-            .dashboard .stat-icon {
-                width: 34px;
-                height: 34px;
-                flex-shrink: 0;
-            }
-
-            .dashboard .charts-grid,
-            .dashboard .bottom-grid {
-                display: grid;
-                grid-template-columns: minmax(0, 1fr);
-                gap: 14px;
-                margin-bottom: 18px;
-            }
-
-            .dashboard .panel {
-                width: 100%;
-                min-width: 0;
-                padding: 15px;
-                overflow: hidden;
-            }
-
-            .dashboard .panel-header {
-                flex-wrap: wrap;
-                gap: 10px;
-            }
-
-            .dashboard .panel-header h3 {
-                font-size: 13px;
-                line-height: 1.9;
-            }
-
-            .dashboard .chart-legend {
-                display: flex;
-                flex-wrap: wrap;
-                gap: 10px;
-                font-size: 11px;
-            }
-
-            /* Bar chart mobile: original proportions */
-
-            .dashboard .comparison-panel {
-                overflow-x: auto;
-                -webkit-overflow-scrolling: touch;
-            }
-
-            .dashboard .comparison-panel .bar-chart {
-                width: 100%;
-                min-width: 470px;
-                min-height: 230px;
-                height: 230px;
-                gap: 8px;
-                padding: 18px 5px 10px;
-            }
-
-            .dashboard .comparison-panel .chart-group {
-                min-width: 65px;
-                height: 100%;
-                gap: 9px;
-            }
-
-            .dashboard .comparison-panel .bars {
-                height: 165px;
-                min-height: 165px;
-                gap: 4px;
-            }
-
-            .dashboard .comparison-panel .bar { width: 17px; }
-
-            .dashboard .comparison-panel .chart-group > span {
-                font-size: 10px;
-            }
-
-            /* Donut chart mobile */
-
-            .dashboard .share-content {
-                flex-wrap: wrap;
-                justify-content: center;
-                gap: 20px;
-                padding: 12px 0;
-            }
-
-            .dashboard .donut-chart {
-                width: 165px;
-                height: 165px;
-                min-width: 165px;
-                flex-shrink: 0;
-            }
-
-            .dashboard .donut-chart::before {
-                width: 110px;
-                height: 110px;
-            }
-
-            .dashboard .donut-center strong { font-size: 23px; }
-
-            .dashboard .share-legend {
-                width: 100%;
-                max-width: 280px;
-                min-width: 0;
-            }
-
-            .dashboard .share-legend p { font-size: 12px; }
-
-            .dashboard .table-panel { overflow: hidden; }
-            .dashboard .table-wrapper { margin-top: 12px; }
-            .dashboard .insights-panel { width: 100%; }
-
-            .dashboard .insight-item { gap: 10px; }
-
-            .dashboard .insight-item p {
-                font-size: 12px;
-                line-height: 1.9;
-            }
+        .dashboard .stats-grid {
+          gap: 9px;
         }
 
-        /* Small phones */
-
-        @media (max-width: 400px) {
-            .dashboard .main-content { padding: 10px; }
-            .dashboard .top-header { gap: 7px; }
-
-            .dashboard .page-title h1 { font-size: 15px; }
-            .dashboard .page-title p { font-size: 9px; }
-            .dashboard .header-actions { gap: 5px; }
-            .dashboard .user-profile { font-size: 10px; }
-
-            .dashboard .user-avatar {
-                width: 29px;
-                height: 29px;
-            }
-
-            .mobile-menu-button {
-                width: 38px;
-                height: 38px;
-            }
-
-            .dashboard .stats-grid { gap: 9px; }
-
-            .dashboard .stat-card { padding: 12px; }
-            .dashboard .stat-card h2 { font-size: 16px; }
-
-            .dashboard .stat-icon {
-                width: 29px;
-                height: 29px;
-            }
-
-            .dashboard .panel { padding: 12px; }
-
-            .dashboard .donut-chart {
-                width: 145px;
-                height: 145px;
-                min-width: 145px;
-            }
-
-            .dashboard .donut-chart::before {
-                width: 96px;
-                height: 96px;
-            }
-
-            .dashboard .donut-center strong { font-size: 20px; }
+        .dashboard .stat-card {
+          padding: 12px;
         }
-        /* اصلاح چیدمان نمودار دایره‌ای و راهنما */
-.donut-chart {
-    min-width: 0;
-    flex-shrink: 0;
-}
+        .dashboard .stat-card h2 {
+          font-size: 16px;
+        }
 
-.donut-center {
-    font-size: 20px !important;
-    line-height: 1.4;
-    white-space: nowrap;
-}
+        .dashboard .stat-icon {
+          width: 29px;
+          height: 29px;
+        }
 
-.share-legend {
-    flex: 1;
-    min-width: 0;
-    width: 100%;
-    overflow: visible;
-}
+        .dashboard .panel {
+          padding: 12px;
+        }
 
-.share-legend > * {
-    min-width: 0;
-    white-space: normal;
-    overflow-wrap: break-word;
-    word-break: normal;
-}
+        .dashboard .donut-chart {
+          width: 145px;
+          height: 145px;
+          min-width: 145px;
+        }
 
-@media (max-width: 768px) {
-    .donut-center {
-        font-size: 17px !important;
-    }
+        .dashboard .donut-chart::before {
+          width: 96px;
+          height: 96px;
+        }
 
-    .share-legend {
-        font-size: 12px;
-    }
-}
-.sidebar-logo {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    padding: 18px 20px;
-}
+        .dashboard .donut-center strong {
+          font-size: 20px;
+        }
+      }
+      /* اصلاح چیدمان نمودار دایره‌ای و راهنما */
+      .donut-chart {
+        min-width: 0;
+        flex-shrink: 0;
+      }
 
-.sidebar-logo img {
-    width: 42px;
-    height: 42px;
-    object-fit: contain;
-    flex-shrink: 0;
-}
+      .donut-center {
+        font-size: 20px !important;
+        line-height: 1.4;
+        white-space: nowrap;
+      }
 
-.sidebar-logo span {
-    color: #ffffff;
-    font-size: 20px;
-    font-weight: 800;
-    letter-spacing: 1px;
-}
+      .share-legend {
+        flex: 1;
+        min-width: 0;
+        width: 100%;
+        overflow: visible;
+      }
+
+      .share-legend > * {
+        min-width: 0;
+        white-space: normal;
+        overflow-wrap: break-word;
+        word-break: normal;
+      }
+
+      @media (max-width: 768px) {
+        .donut-center {
+          font-size: 17px !important;
+        }
+
+        .share-legend {
+          font-size: 12px;
+        }
+      }
+      .sidebar-logo {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 18px 20px;
+      }
+
+      .sidebar-logo img {
+        width: 42px;
+        height: 42px;
+        object-fit: contain;
+        flex-shrink: 0;
+      }
+
+      .sidebar-logo span {
+        color: #ffffff;
+        font-size: 20px;
+        font-weight: 800;
+        letter-spacing: 1px;
+      }
     </style>
-</head>
+  </head>
 
-<body>
-
-<div class="dashboard">
-
-    <aside class="sidebar" id="dashboardSidebar">
+  <body>
+    <div class="dashboard">
+      <aside class="sidebar" id="dashboardSidebar">
         <div class="brand">
-            <img src="/static/images/logo.png" alt="KCE Logo">
+          <img src="/static/images/logo.png" alt="KCE Logo" />
         </div>
 
         <nav class="sidebar-menu">
-            <a href="/" class="menu-item active">
-                <svg viewBox="0 0 24 24">
-                    <rect x="3" y="3" width="7" height="7" rx="1"/>
-                    <rect x="14" y="3" width="7" height="7" rx="1"/>
-                    <rect x="14" y="14" width="7" height="7" rx="1"/>
-                    <rect x="3" y="14" width="7" height="7" rx="1"/>
-                </svg>
-                <span>داشبورد</span>
-            </a>
+          <a href="/" class="menu-item active">
+            <svg viewBox="0 0 24 24">
+              <rect x="3" y="3" width="7" height="7" rx="1" />
+              <rect x="14" y="3" width="7" height="7" rx="1" />
+              <rect x="14" y="14" width="7" height="7" rx="1" />
+              <rect x="3" y="14" width="7" height="7" rx="1" />
+            </svg>
+            <span>داشبورد</span>
+          </a>
 
-            <a href="/projects" class="menu-item">
-                <svg viewBox="0 0 24 24">
-                    <path d="M3 7a2 2 0 0 1 2-2h5l2 2h7a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
-                </svg>
-                <span>لیست پروژه‌ها</span>
-            </a>
+          <a href="/projects" class="menu-item">
+            <svg viewBox="0 0 24 24">
+              <path
+                d="M3 7a2 2 0 0 1 2-2h5l2 2h7a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"
+              />
+            </svg>
+            <span>لیست پروژه‌ها</span>
+          </a>
         </nav>
 
         <div class="sidebar-footer">
-            <div class="footer-chart">◈</div>
-            <h3>مدیریت هوشمند</h3>
-            <p>موفقیت پایدار</p>
+          <div class="footer-chart">◈</div>
+          <h3>مدیریت هوشمند</h3>
+          <p>موفقیت پایدار</p>
         </div>
-    </aside>
+      </aside>
 
-    <div class="mobile-menu-overlay" id="mobileMenuOverlay" onclick="closeMobileMenu()"></div>
+      <div
+        class="mobile-menu-overlay"
+        id="mobileMenuOverlay"
+        onclick="closeMobileMenu()"
+      ></div>
 
-    <main class="main-content">
-
+      <main class="main-content">
         <header class="top-header">
-            <div class="header-start">
-                <button
-                    type="button"
-                    class="mobile-menu-button"
-                    id="mobileMenuButton"
-                    aria-label="باز کردن منو"
-                    aria-expanded="false"
-                    aria-controls="dashboardSidebar"
-                    onclick="toggleMobileMenu()">
-                    ☰
-                </button>
+          <div class="header-start">
+            <button
+              type="button"
+              class="mobile-menu-button"
+              id="mobileMenuButton"
+              aria-label="باز کردن منو"
+              aria-expanded="false"
+              aria-controls="dashboardSidebar"
+              onclick="toggleMobileMenu()"
+            >
+              ☰
+            </button>
 
-                <div class="page-title">
-                    <h1>داشبورد مدیریتی</h1>
-                    <p>نمای کلی وضعیت مالی پروژه‌ها</p>
-                </div>
+            <div class="page-title">
+              <h1>داشبورد مدیریتی</h1>
+              <p>نمای کلی وضعیت مالی پروژه‌ها</p>
+            </div>
+          </div>
+
+          <div class="header-actions">
+            <div class="user-profile">
+              <span class="user-avatar">♙</span>
+              <span>مدیر سیستم</span>
             </div>
 
-            <div class="header-actions">
-                <div class="user-profile">
-                    <span class="user-avatar">♙</span>
-                    <span>مدیر سیستم</span>
-                </div>
+            <button class="refresh-button" id="refreshButton" type="button">
+              ↻ به‌روزرسانی اطلاعات
+            </button>
 
-                <button class="refresh-button" id="refreshButton" type="button">
-                    ↻ به‌روزرسانی اطلاعات
-                </button>
-
-                <div class="last-update">
-                    <span>آخرین بروزرسانی</span>
-                    <strong id="lastUpdate">در انتظار دریافت اطلاعات</strong>
-                </div>
+            <div class="last-update">
+              <span>آخرین بروزرسانی</span>
+              <strong id="lastUpdate">در انتظار دریافت اطلاعات</strong>
             </div>
+          </div>
         </header>
 
         <div class="data-error" id="dataError"></div>
 
         <section class="stats-grid">
-            <article class="stat-card blue">
-                <div class="stat-top">
-                    <span>تعداد پروژه‌ها</span>
-                    <span class="stat-icon">
-                        <svg viewBox="0 0 24 24">
-                            <rect x="3" y="3" width="8" height="8" rx="2"/>
-                            <rect x="13" y="3" width="8" height="8" rx="2"/>
-                            <rect x="3" y="13" width="8" height="8" rx="2"/>
-                            <rect x="13" y="13" width="8" height="8" rx="2"/>
-                        </svg>
-                    </span>
-                </div>
-                <h2 id="totalProjects">—</h2>
-                <p id="activeProjects">در انتظار دریافت اطلاعات</p>
-            </article>
+          <article class="stat-card blue">
+            <div class="stat-top">
+              <span>تعداد پروژه‌ها</span>
+              <span class="stat-icon">
+                <svg viewBox="0 0 24 24">
+                  <rect x="3" y="3" width="8" height="8" rx="2" />
+                  <rect x="13" y="3" width="8" height="8" rx="2" />
+                  <rect x="3" y="13" width="8" height="8" rx="2" />
+                  <rect x="13" y="13" width="8" height="8" rx="2" />
+                </svg>
+              </span>
+            </div>
+            <h2 id="totalProjects">—</h2>
+            <p id="activeProjects">در انتظار دریافت اطلاعات</p>
+          </article>
 
-            <article class="stat-card green">
-                <div class="stat-top">
-                    <span>سود کل</span>
-                    <span class="stat-icon">
-                        <svg viewBox="0 0 24 24">
-                            <path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/>
-                        </svg>
-                    </span>
-                </div>
-                <h2 id="totalProfit">—</h2>
-                <p id="profitPercent">در انتظار دریافت اطلاعات</p>
-            </article>
+          <article class="stat-card green">
+            <div class="stat-top">
+              <span>سود کل</span>
+              <span class="stat-icon">
+                <svg viewBox="0 0 24 24">
+                  <path
+                    d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"
+                  />
+                </svg>
+              </span>
+            </div>
+            <h2 id="totalProfit">—</h2>
+            <p id="profitPercent">در انتظار دریافت اطلاعات</p>
+          </article>
 
-            <article class="stat-card gray">
-                <div class="stat-top">
-                    <span>مجموع هزینه‌ها</span>
-                    <span class="stat-icon">
-                        <svg viewBox="0 0 24 24">
-                            <rect x="3" y="5" width="18" height="14" rx="2"/>
-                            <path d="M3 10h18M7 15h3"/>
-                        </svg>
-                    </span>
-                </div>
-                <h2 id="totalExpenses">—</h2>
-                <p>مجموع هزینه ثبت‌شده پروژه‌ها</p>
-            </article>
+          <article class="stat-card gray">
+            <div class="stat-top">
+              <span>مجموع هزینه‌ها</span>
+              <span class="stat-icon">
+                <svg viewBox="0 0 24 24">
+                  <rect x="3" y="5" width="18" height="14" rx="2" />
+                  <path d="M3 10h18M7 15h3" />
+                </svg>
+              </span>
+            </div>
+            <h2 id="totalExpenses">—</h2>
+            <p>مجموع هزینه ثبت‌شده پروژه‌ها</p>
+          </article>
 
-            <article class="stat-card mint">
-                <div class="stat-top">
-                    <span>مجموع درآمدها</span>
-                    <span class="stat-icon">
-                        <svg viewBox="0 0 24 24">
-                            <path d="M3 17l6-6 4 4 8-9"/>
-                            <path d="M14 6h7v7"/>
-                        </svg>
-                    </span>
-                </div>
-                <h2 id="totalIncome">—</h2>
-                <p>مجموع درآمد ثبت‌شده پروژه‌ها</p>
-            </article>
+          <article class="stat-card mint">
+            <div class="stat-top">
+              <span>مجموع درآمدها</span>
+              <span class="stat-icon">
+                <svg viewBox="0 0 24 24">
+                  <path d="M3 17l6-6 4 4 8-9" />
+                  <path d="M14 6h7v7" />
+                </svg>
+              </span>
+            </div>
+            <h2 id="totalIncome">—</h2>
+            <p>مجموع درآمد ثبت‌شده پروژه‌ها</p>
+          </article>
         </section>
 
         <section class="charts-grid">
-            <article class="panel comparison-panel">
-                <div class="panel-header">
-                    <h3>▥ مقایسه درآمد و هزینه پروژه‌ها</h3>
-                    <div class="chart-legend">
-                        <span><i class="legend-dot income"></i> درآمدها</span>
-                        <span><i class="legend-dot expense"></i> هزینه‌ها</span>
-                    </div>
-                </div>
+          <article class="panel comparison-panel">
+            <div class="panel-header">
+              <h3>▥ مقایسه درآمد و هزینه پروژه‌ها</h3>
+              <div class="chart-legend">
+                <span><i class="legend-dot income"></i> درآمدها</span>
+                <span><i class="legend-dot expense"></i> هزینه‌ها</span>
+              </div>
+            </div>
 
-                <div class="bar-chart" id="projectComparisonChart">
-                    <div class="loading-state">در حال دریافت اطلاعات نمودار...</div>
-                </div>
-            </article>
+            <div class="bar-chart" id="projectComparisonChart">
+              <div class="loading-state">در حال دریافت اطلاعات نمودار...</div>
+            </div>
+          </article>
 
-            <article class="panel share-panel">
-                <div class="panel-header">
-                    <h3>▦ سهم هر پروژه از کل درآمد</h3>
-                </div>
+          <article class="panel share-panel">
+            <div class="panel-header">
+              <h3>▦ سهم هر پروژه از کل درآمد</h3>
+            </div>
 
-                <div class="share-content">
-                    <div class="donut-chart" id="incomeDonutChart">
-                        <div class="donut-center">
-                            <strong id="donutTotal">—</strong>
-                            <span>مجموع درآمد</span>
-                        </div>
-                    </div>
-
-                    <div class="share-legend" id="incomeShareLegend">
-                        <div class="loading-state">در حال دریافت اطلاعات...</div>
-                    </div>
+            <div class="share-content">
+              <div class="donut-chart" id="incomeDonutChart">
+                <div class="donut-center">
+                  <strong id="donutTotal">—</strong>
+                  <span>مجموع درآمد</span>
                 </div>
-            </article>
+              </div>
+
+              <div class="share-legend" id="incomeShareLegend">
+                <div class="loading-state">در حال دریافت اطلاعات...</div>
+              </div>
+            </div>
+          </article>
         </section>
 
         <section class="bottom-grid">
-            <article class="panel table-panel">
-                <div class="panel-header">
-                    <h3>▤ خلاصه وضعیت مالی پروژه‌ها</h3>
-                </div>
+          <article class="panel table-panel">
+            <div class="panel-header">
+              <h3>▤ خلاصه وضعیت مالی پروژه‌ها</h3>
+            </div>
 
-                <div class="table-wrapper">
-                    <table>
-                        <thead>
-                            <tr>
-                                <th>نام پروژه</th>
-                                <th>مجموع درآمدها</th>
-                                <th>مجموع هزینه‌ها</th>
-                                <th>سود (زیان)</th>
-                                <th>درصد سودآوری</th>
-                                <th>وضعیت</th>
-                            </tr>
-                        </thead>
+            <div class="table-wrapper">
+              <table>
+                <thead>
+                  <tr>
+                    <th>نام پروژه</th>
+                    <th>مجموع درآمدها</th>
+                    <th>مجموع هزینه‌ها</th>
+                    <th>سود (زیان)</th>
+                    <th>درصد سودآوری</th>
+                    <th>وضعیت</th>
+                  </tr>
+                </thead>
 
-                        <tbody id="projectSummaryTable">
-                            <tr>
-                                <td colspan="6" class="loading-state">
-                                    در حال دریافت اطلاعات پروژه‌ها...
-                                </td>
-                            </tr>
-                        </tbody>
-                    </table>
-                </div>
-            </article>
+                <tbody id="projectSummaryTable">
+                  <tr>
+                    <td colspan="6" class="loading-state">
+                      در حال دریافت اطلاعات پروژه‌ها...
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </article>
 
-            <article class="panel insights-panel">
-                <div class="panel-header">
-                    <h3>💡 نکات کلیدی</h3>
-                </div>
+          <article class="panel insights-panel">
+            <div class="panel-header">
+              <h3>💡 نکات کلیدی</h3>
+            </div>
 
-                <div id="dashboardInsights">
-                    <div class="loading-state">در حال تحلیل اطلاعات...</div>
-                </div>
-            </article>
+            <div id="dashboardInsights">
+              <div class="loading-state">در حال تحلیل اطلاعات...</div>
+            </div>
+          </article>
         </section>
+      </main>
+    </div>
 
-    </main>
-</div>
+    <script src="/static/js/main.js"></script>
 
-<script src="/static/js/main.js"></script>
+    <script>
+      /* Mobile Sidebar */
 
-<script>
-/* Mobile Sidebar */
+      const dashboardSidebar = document.getElementById("dashboardSidebar");
+      const mobileMenuOverlay = document.getElementById("mobileMenuOverlay");
+      const mobileMenuButton = document.getElementById("mobileMenuButton");
 
-const dashboardSidebar = document.getElementById("dashboardSidebar");
-const mobileMenuOverlay = document.getElementById("mobileMenuOverlay");
-const mobileMenuButton = document.getElementById("mobileMenuButton");
+      function toggleMobileMenu() {
+        if (dashboardSidebar.classList.contains("is-open")) {
+          closeMobileMenu();
+        } else {
+          openMobileMenu();
+        }
+      }
 
-function toggleMobileMenu() {
-    if (dashboardSidebar.classList.contains("is-open")) {
-        closeMobileMenu();
-    } else {
-        openMobileMenu();
-    }
-}
+      function openMobileMenu() {
+        dashboardSidebar.classList.add("is-open");
+        mobileMenuOverlay.classList.add("is-visible");
+        mobileMenuButton.textContent = "×";
+        mobileMenuButton.setAttribute("aria-expanded", "true");
+        mobileMenuButton.setAttribute("aria-label", "بستن منو");
+        document.body.style.overflow = "hidden";
+      }
 
-function openMobileMenu() {
-    dashboardSidebar.classList.add("is-open");
-    mobileMenuOverlay.classList.add("is-visible");
-    mobileMenuButton.textContent = "×";
-    mobileMenuButton.setAttribute("aria-expanded", "true");
-    mobileMenuButton.setAttribute("aria-label", "بستن منو");
-    document.body.style.overflow = "hidden";
-}
+      function closeMobileMenu() {
+        dashboardSidebar.classList.remove("is-open");
+        mobileMenuOverlay.classList.remove("is-visible");
+        mobileMenuButton.textContent = "☰";
+        mobileMenuButton.setAttribute("aria-expanded", "false");
+        mobileMenuButton.setAttribute("aria-label", "باز کردن منو");
+        document.body.style.overflow = "";
+      }
 
-function closeMobileMenu() {
-    dashboardSidebar.classList.remove("is-open");
-    mobileMenuOverlay.classList.remove("is-visible");
-    mobileMenuButton.textContent = "☰";
-    mobileMenuButton.setAttribute("aria-expanded", "false");
-    mobileMenuButton.setAttribute("aria-label", "باز کردن منو");
-    document.body.style.overflow = "";
-}
+      window.addEventListener("resize", function () {
+        if (window.innerWidth > 750) closeMobileMenu();
+      });
 
-window.addEventListener("resize", function() {
-    if (window.innerWidth > 750) closeMobileMenu();
-});
+      document.addEventListener("keydown", function (event) {
+        if (event.key === "Escape") closeMobileMenu();
+      });
 
-document.addEventListener("keydown", function(event) {
-    if (event.key === "Escape") closeMobileMenu();
-});
+      /* Dashboard Data */
 
+      const DASHBOARD_API = "/api/dashboard/summary";
 
-/* Dashboard Data */
+      const refreshButton = document.getElementById("refreshButton");
+      const dataError = document.getElementById("dataError");
 
-const DASHBOARD_API = "/api/dashboard/summary";
+      const chartColors = [
+        "#16845B",
+        "#64748B",
+        "#E5B84B",
+        "#8B78B8",
+        "#E47C58",
+        "#35A6A6",
+        "#D16B9B",
+        "#718096",
+      ];
 
-const refreshButton = document.getElementById("refreshButton");
-const dataError = document.getElementById("dataError");
+      function formatNumber(value) {
+        return Number(value || 0).toLocaleString("fa-IR");
+      }
 
-const chartColors = [
-    "#16845B",
-    "#64748B",
-    "#E5B84B",
-    "#8B78B8",
-    "#E47C58",
-    "#35A6A6",
-    "#D16B9B",
-    "#718096"
-];
+      function formatPercent(value) {
+        return (
+          Number(value || 0).toLocaleString("fa-IR", {
+            maximumFractionDigits: 2,
+          }) + "٪"
+        );
+      }
 
-function formatNumber(value) {
-    return Number(value || 0).toLocaleString("fa-IR");
-}
+      function formatAmount(value) {
+        return formatNumber(value);
+      }
 
-function formatPercent(value) {
-    return Number(value || 0).toLocaleString("fa-IR", {
-        maximumFractionDigits: 2
-    }) + "٪";
-}
-
-function formatAmount(value) {
-    return formatNumber(value);
-}
-
-function escapeHTML(value) {
-    return String(value ?? "").replace(/[&<>"']/g, function(char) {
-        const entities = {
+      function escapeHTML(value) {
+        return String(value ?? "").replace(/[&<>"']/g, function (char) {
+          const entities = {
             "&": "&amp;",
             "<": "&lt;",
             ">": "&gt;",
             '"': "&quot;",
-            "'": "&#039;"
-        };
-        return entities[char];
-    });
-}
-
-
-/* Load Dashboard */
-
-async function loadDashboard() {
-    refreshButton.disabled = true;
-    refreshButton.textContent = "در حال دریافت...";
-    dataError.style.display = "none";
-
-    try {
-        const response = await fetch(DASHBOARD_API, {
-            method: "GET",
-            headers: { "Accept": "application/json" },
-            cache: "no-store"
+            "'": "&#039;",
+          };
+          return entities[char];
         });
+      }
 
-        if (!response.ok) {
+      /* Load Dashboard */
+
+      async function loadDashboard() {
+        refreshButton.disabled = true;
+        refreshButton.textContent = "در حال دریافت...";
+        dataError.style.display = "none";
+
+        try {
+          const response = await fetch(DASHBOARD_API, {
+            method: "GET",
+            headers: { Accept: "application/json" },
+            cache: "no-store",
+          });
+
+          if (!response.ok) {
             throw new Error("خطا در دریافت اطلاعات داشبورد");
-        }
+          }
 
-        const data = await response.json();
-        renderDashboard(data);
+          const data = await response.json();
+          renderDashboard(data);
 
-        document.getElementById("lastUpdate").textContent =
+          document.getElementById("lastUpdate").textContent =
             new Date().toLocaleTimeString("fa-IR", {
-                hour: "2-digit",
-                minute: "2-digit"
+              hour: "2-digit",
+              minute: "2-digit",
             });
+        } catch (error) {
+          console.error("Dashboard Error:", error);
 
-    } catch (error) {
-        console.error("Dashboard Error:", error);
-
-        dataError.textContent =
+          dataError.textContent =
             "دریافت اطلاعات داشبورد با خطا مواجه شد. اتصال سرور را بررسی کنید.";
 
-        dataError.style.display = "block";
+          dataError.style.display = "block";
+        } finally {
+          refreshButton.disabled = false;
+          refreshButton.textContent = "↻ به‌روزرسانی اطلاعات";
+        }
+      }
 
-    } finally {
-        refreshButton.disabled = false;
-        refreshButton.textContent = "↻ به‌روزرسانی اطلاعات";
-    }
-}
+      /* Render All Sections */
 
+      function renderDashboard(data) {
+        renderStatistics(data.totals || {});
 
-/* Render All Sections */
+        renderComparisonChart(data.project_comparison || []);
 
-function renderDashboard(data) {
-    renderStatistics(data.totals || {});
+        renderIncomeShares(
+          data.income_shares || [],
+          data.totals?.total_income || 0,
+        );
 
-    renderComparisonChart(data.project_comparison || []);
+        renderProjectTable(data.project_summaries || []);
+        renderInsights(data.insights || {}, data.totals || {});
+      }
 
-    renderIncomeShares(
-        data.income_shares || [],
-        data.totals?.total_income || 0
-    );
+      /* Statistics */
 
-    renderProjectTable(data.project_summaries || []);
-    renderInsights(data.insights || {}, data.totals || {});
-}
+      function renderStatistics(totals) {
+        document.getElementById("totalProjects").textContent = formatNumber(
+          totals.total_projects,
+        );
 
+        document.getElementById("activeProjects").textContent =
+          formatNumber(totals.active_projects) + " پروژه فعال";
 
-/* Statistics */
+        document.getElementById("totalProfit").textContent = formatAmount(
+          totals.total_profit,
+        );
 
-function renderStatistics(totals) {
-    document.getElementById("totalProjects").textContent =
-        formatNumber(totals.total_projects);
+        document.getElementById("profitPercent").textContent =
+          "درصد سودآوری: " + formatPercent(totals.profit_percent);
 
-    document.getElementById("activeProjects").textContent =
-        formatNumber(totals.active_projects) + " پروژه فعال";
+        document.getElementById("totalExpenses").textContent = formatAmount(
+          totals.total_expenses,
+        );
 
-    document.getElementById("totalProfit").textContent =
-        formatAmount(totals.total_profit);
+        document.getElementById("totalIncome").textContent = formatAmount(
+          totals.total_income,
+        );
+      }
 
-    document.getElementById("profitPercent").textContent =
-        "درصد سودآوری: " + formatPercent(totals.profit_percent);
+      /* Comparison Bar Chart */
 
-    document.getElementById("totalExpenses").textContent =
-        formatAmount(totals.total_expenses);
+      function renderComparisonChart(projects) {
+        const chart = document.getElementById("projectComparisonChart");
 
-    document.getElementById("totalIncome").textContent =
-        formatAmount(totals.total_income);
-}
-
-
-/* Comparison Bar Chart */
-
-function renderComparisonChart(projects) {
-    const chart = document.getElementById("projectComparisonChart");
-
-    if (!projects.length) {
-        chart.innerHTML =
+        if (!projects.length) {
+          chart.innerHTML =
             '<div class="empty-state">پروژه‌ای برای نمایش وجود ندارد.</div>';
-        return;
-    }
+          return;
+        }
 
-    const maxValue = Math.max(
-        ...projects.map(project =>
+        const maxValue = Math.max(
+          ...projects.map((project) =>
             Math.max(
-                Number(project.income || 0),
-                Number(project.expenses || 0)
-            )
-        ),
-        1
-    );
+              Number(project.income || 0),
+              Number(project.expenses || 0),
+            ),
+          ),
+          1,
+        );
 
-    chart.innerHTML = projects.map(project => {
-        const income = Number(project.income || 0);
-        const expenses = Number(project.expenses || 0);
+        chart.innerHTML = projects
+          .map((project) => {
+            const income = Number(project.income || 0);
+            const expenses = Number(project.expenses || 0);
 
-        const incomeHeight = income > 0
-            ? Math.max((income / maxValue) * 100, 2)
-            : 0;
+            const incomeHeight =
+              income > 0 ? Math.max((income / maxValue) * 100, 2) : 0;
 
-        const expenseHeight = expenses > 0
-            ? Math.max((expenses / maxValue) * 100, 2)
-            : 0;
+            const expenseHeight =
+              expenses > 0 ? Math.max((expenses / maxValue) * 100, 2) : 0;
 
-        const name = escapeHTML(project.project_name);
+            const name = escapeHTML(project.project_name);
 
-        return `
+            return `
             <div class="chart-group">
                 <div class="bars">
                     <div
@@ -1383,98 +1462,97 @@ function renderComparisonChart(projects) {
                 <span title="${name}">${name}</span>
             </div>
         `;
-    }).join("");
-}
+          })
+          .join("");
+      }
 
+      /* Income Share Donut Chart */
 
-/* Income Share Donut Chart */
+      function renderIncomeShares(shares, totalIncome) {
+        const donut = document.getElementById("incomeDonutChart");
+        const legend = document.getElementById("incomeShareLegend");
 
-function renderIncomeShares(shares, totalIncome) {
-    const donut = document.getElementById("incomeDonutChart");
-    const legend = document.getElementById("incomeShareLegend");
+        document.getElementById("donutTotal").textContent =
+          formatNumber(totalIncome);
 
-    document.getElementById("donutTotal").textContent =
-        formatNumber(totalIncome);
-
-    if (!shares.length || totalIncome <= 0) {
-        donut.style.background = "#E8EEF5";
-        legend.innerHTML =
+        if (!shares.length || totalIncome <= 0) {
+          donut.style.background = "#E8EEF5";
+          legend.innerHTML =
             '<div class="empty-state">هنوز درآمدی برای نمایش وجود ندارد.</div>';
-        return;
-    }
-
-    let currentPercent = 0;
-    const gradientParts = [];
-
-    shares.forEach((project, index) => {
-        const percentage = Math.max(0, Number(project.percentage || 0));
-        const nextPercent = Math.min(100, currentPercent + percentage);
-
-        if (nextPercent > currentPercent) {
-            gradientParts.push(
-                `${chartColors[index % chartColors.length]} ${currentPercent}% ${nextPercent}%`
-            );
+          return;
         }
 
-        currentPercent = nextPercent;
-    });
+        let currentPercent = 0;
+        const gradientParts = [];
 
-    if (currentPercent < 100) {
-        gradientParts.push(
-            `#E8EEF5 ${currentPercent}% 100%`
-        );
-    }
+        shares.forEach((project, index) => {
+          const percentage = Math.max(0, Number(project.percentage || 0));
+          const nextPercent = Math.min(100, currentPercent + percentage);
 
-    donut.style.background =
-        `conic-gradient(${gradientParts.join(", ")})`;
+          if (nextPercent > currentPercent) {
+            gradientParts.push(
+              `${chartColors[index % chartColors.length]} ${currentPercent}% ${nextPercent}%`,
+            );
+          }
 
-    legend.innerHTML = shares.map((project, index) => {
-        const color = chartColors[index % chartColors.length];
+          currentPercent = nextPercent;
+        });
 
-        return `
+        if (currentPercent < 100) {
+          gradientParts.push(`#E8EEF5 ${currentPercent}% 100%`);
+        }
+
+        donut.style.background = `conic-gradient(${gradientParts.join(", ")})`;
+
+        legend.innerHTML = shares
+          .map((project, index) => {
+            const color = chartColors[index % chartColors.length];
+
+            return `
             <p>
                 <i class="legend-dot" style="background:${color}"></i>
                 <span>${escapeHTML(project.project_name)}</span>
                 <b>${formatPercent(project.percentage)}</b>
             </p>
         `;
-    }).join("");
-}
+          })
+          .join("");
+      }
 
+      /* Project Financial Table */
 
-/* Project Financial Table */
+      function renderProjectTable(projects) {
+        const tableBody = document.getElementById("projectSummaryTable");
 
-function renderProjectTable(projects) {
-    const tableBody = document.getElementById("projectSummaryTable");
-
-    if (!projects.length) {
-        tableBody.innerHTML = `
+        if (!projects.length) {
+          tableBody.innerHTML = `
             <tr>
                 <td colspan="6" class="empty-state">
                     هیچ پروژه‌ای ثبت نشده است.
                 </td>
             </tr>
         `;
-        return;
-    }
-
-    tableBody.innerHTML = projects.map(project => {
-        const profit = Number(project.profit || 0);
-
-        let statusText = "بدون سود و زیان";
-        let statusClass = "neutral";
-
-        if (project.financial_status === "profitable") {
-            statusText = "سودده";
-            statusClass = "profitable";
-        } else if (project.financial_status === "loss") {
-            statusText = "زیان‌ده";
-            statusClass = "loss";
+          return;
         }
 
-        const profitClass = profit >= 0 ? "positive" : "negative";
+        tableBody.innerHTML = projects
+          .map((project) => {
+            const profit = Number(project.profit || 0);
 
-        return `
+            let statusText = "بدون سود و زیان";
+            let statusClass = "neutral";
+
+            if (project.financial_status === "profitable") {
+              statusText = "سودده";
+              statusClass = "profitable";
+            } else if (project.financial_status === "loss") {
+              statusText = "زیان‌ده";
+              statusClass = "loss";
+            }
+
+            const profitClass = profit >= 0 ? "positive" : "negative";
+
+            return `
             <tr>
                 <td>${escapeHTML(project.name)}</td>
                 <td>${formatAmount(project.total_income)}</td>
@@ -1488,31 +1566,28 @@ function renderProjectTable(projects) {
                 </td>
             </tr>
         `;
-    }).join("");
-}
+          })
+          .join("");
+      }
 
+      /* Key Insights */
 
-/* Key Insights */
+      function renderInsights(insights, totals) {
+        const container = document.getElementById("dashboardInsights");
+        const topProject = insights.top_income_project;
 
-function renderInsights(insights, totals) {
-    const container = document.getElementById("dashboardInsights");
-    const topProject = insights.top_income_project;
+        let topProjectText = "هنوز درآمدی برای پروژه‌ها ثبت نشده است.";
 
-    let topProjectText = "هنوز درآمدی برای پروژه‌ها ثبت نشده است.";
+        if (topProject) {
+          topProjectText = `${escapeHTML(topProject.name)} با سهم ${formatPercent(topProject.income_share)}، بیشترین سهم درآمد را دارد.`;
+        }
 
-    if (topProject) {
-        topProjectText =
-            `${escapeHTML(topProject.name)} با سهم ${formatPercent(topProject.income_share)}، بیشترین سهم درآمد را دارد.`;
-    }
+        const profit = Number(insights.total_profit || 0);
+        const profitText = profit < 0 ? "زیان کل مجموعه: " : "سود کل مجموعه: ";
 
-    const profit = Number(insights.total_profit || 0);
-    const profitText = profit < 0
-        ? "زیان کل مجموعه: "
-        : "سود کل مجموعه: ";
+        const profitIcon = profit < 0 ? "!" : "✓";
 
-    const profitIcon = profit < 0 ? "!" : "✓";
-
-    container.innerHTML = `
+        container.innerHTML = `
         <div class="insight-item">
             <span>${profitIcon}</span>
             <p>${profitText}${formatAmount(insights.total_profit)}</p>
@@ -1538,17 +1613,15 @@ function renderInsights(insights, totals) {
             <p>${topProjectText}</p>
         </div>
     `;
-}
+      }
 
+      /* Refresh Button */
 
-/* Refresh Button */
+      refreshButton.addEventListener("click", loadDashboard);
 
-refreshButton.addEventListener("click", loadDashboard);
+      /* Initial Load */
 
-/* Initial Load */
-
-loadDashboard();
-</script>
-
-</body>
+      loadDashboard();
+    </script>
+  </body>
 </html>
